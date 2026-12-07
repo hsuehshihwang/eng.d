@@ -11,6 +11,7 @@
   <nav class="tabs" aria-label="分頁">
     <a href="./" aria-current="page">首頁 Home</a>
     <a href="vocab/">單字 Vocab</a>
+    <a href="abplayer/">AB 複讀</a>
   </nav>
   <header>
     <p class="kicker">eng.d</p>
@@ -30,8 +31,13 @@
       <b>單字鏈 02：面試</b>
       <span>weakness → adapt → … → credential → 回到 weakness（10 個字）</span>
     </a>
+    <a class="big-link" href="abplayer/">
+      <b>AB 複讀練習器</b>
+      <span>本機檔案、YouTube、內建媒體。句子可存成段落、可匯出 JSON。</span>
+    </a>
   </div>
   <p class="foot">英文語音：Microsoft en-US-JennyNeural（−20%，約 0.8 倍速）。等級：CEFR-J 1.5（A1–B2）與 Octanove C1/C2 1.0。</p>
+  <p class="foot">要加 AB 複讀的媒體：把 mp3、m4a、wav、ogg、mp4 或 webm 放進 <code>abplayer/media/</code>（可放在子資料夾，子資料夾會分成一組）。同名的 <code>.srt</code> 或 <code>.vtt</code> 會當成字幕（例如 <code>talk01.mp3</code> 配 <code>talk01.vtt</code>），<code>talk01.zh.vtt</code> 是選用的中文。git push 到 master 之後，清單會自動更新。</p>
 </div>
 </body>
 </html>

@@ -1,0 +1,71 @@
+# Publish eng.d and refresh abplayer/media/manifest.json.
+# A commit made with GITHUB_TOKEN does not start a branch-based Pages build,
+# so this workflow publishes the site itself (GitHub Actions Pages source).
+# The manifest commit is marked [abplayer manifest] and this workflow skips
+# that commit, which stops a loop if Actions pushes ever retrigger workflows.
+name: Pages and media manifest
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: ${{ github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[abplayer manifest]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Rebuild media manifest
+        run: python3 abplayer/media/build_manifest.py
+
+      - name: Commit manifest when media changed
+        run: |
+          if git diff --quiet -- abplayer/media/manifest.json; then
+            echo "manifest unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add abplayer/media/manifest.json
+          git commit -m "Update abplayer media manifest [abplayer manifest]"
+          git push origin HEAD:master
+
+      - name: Prepare site
+        run: |
+          mkdir -p _site
+          rsync -a --delete \
+            --exclude '.git' \
+            --exclude '_site' \
+            --exclude '.github' \
+            ./ _site/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: ${{ github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[abplayer manifest]') }}
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

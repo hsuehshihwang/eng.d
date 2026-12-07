@@ -1,0 +1,28 @@
+{
+  "groups": [
+    {
+      "dir": "",
+      "items": [
+        {
+          "path": "tone.wav",
+          "name": "tone.wav",
+          "kind": "audio",
+          "subtitle": "tone.vtt",
+          "zh": "tone.zh.vtt"
+        }
+      ]
+    },
+    {
+      "dir": "samples",
+      "items": [
+        {
+          "path": "samples/01-deadline.mp4",
+          "name": "01-deadline.mp4",
+          "kind": "video",
+          "subtitle": "samples/01-deadline.vtt",
+          "zh": null
+        }
+      ]
+    }
+  ]
+}

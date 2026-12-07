@@ -13,6 +13,10 @@ assets/site.css             shared style (mobile ≤600px, 44px buttons)
 vocab/index.html            單字 Vocab tab: list of chains
 vocab/chain01/              單字鏈 01：作業與團隊 (10 words)
 vocab/chain02/              單字鏈 02：面試 (10 words, same file layout as chain01)
+abplayer/index.html         AB 複讀練習器（本機檔、YouTube、內建媒體）
+abplayer/media/             內建音檔／影片；同名 .srt/.vtt 為字幕，檔名.zh.vtt 為中文
+abplayer/media/manifest.json  媒體清單（push 到 master 後由 GitHub Actions 重寫）
+abplayer/media/build_manifest.py  本機重寫清單：python3 abplayer/media/build_manifest.py
   index.html                player page: video, word list by level, 逐句點播, 三步解釋, mind map, 5W1H
   player.js                 player logic (sentence seek / stop-at-end / repeat / auto-next / #word deep link)
   chain.json                all words + sentence timestamps (start/end, seconds)
@@ -63,3 +67,15 @@ Framing narration in chain 02 avoids non-core words ("Remember: word. short phra
 ## Adding a chain
 
 Make `vocab/chain03/` with the same files (copy `index.html` + `player.js`, new `chain.json` and level folders) and add a card to `vocab/index.html`. Bump `?v=1` → `?v=2` on changed CSS/JS/JSON/media URLs.
+
+## AB 複讀練習器
+
+https://hsuehshihwang.github.io/eng.d/abplayer/
+
+本機音檔／影片、YouTube `?v=`、段落存在這台裝置（localStorage）、載入 SRT/VTT、匯出 JSON，另外可以播放 `abplayer/media/` 裡的內建媒體。深連結：`/abplayer/?m=samples/01-deadline.mp4`。
+
+若這台裝置已經存過那個檔案改過的字幕或段落，會用裝置裡的版本，並顯示「目前字幕：這台裝置存的版本」。按「還原成 repo 字幕」會清掉裝置上的覆寫，改回 repo 裡的字幕檔。
+
+### 如何加入媒體
+
+把音檔（mp3、m4a、wav、ogg）或影片（mp4、webm）放進 `abplayer/media/`。可以放在子資料夾，子資料夾會在清單裡分成一組。若有同名的 `.srt` 或 `.vtt`（例如 `talk01.mp3` 與 `talk01.vtt`；兩者都有時用 `.vtt`），會當成字幕。`talk01.zh.vtt`（或 `.zh.srt`）是選用的中文。然後 git push 到 `master`。GitHub Actions 會重寫 `abplayer/media/manifest.json`（有變更才提交，避免來回觸發）並重新發布 Pages，清單會自動更新。本機可先執行 `python3 abplayer/media/build_manifest.py`。
