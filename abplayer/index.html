@@ -825,11 +825,22 @@ function applyRepoSubs(item){
     else setSecs([],"這個檔案沒有 repo 字幕。");
   }).catch(function(){if(S.src&&S.src.repoPath===item.path)msg("媒體已開啟，但 repo 字幕讀取失敗。");}).then(function(){S._applyingRepo=false;updateRepoHint();});
 }
+function whenControlled(){
+  if(!navigator.serviceWorker)return Promise.resolve();
+  return navigator.serviceWorker.ready.then(function(){
+    if(navigator.serviceWorker.controller)return;
+    return new Promise(function(resolve){
+      var done=function(){resolve();};
+      navigator.serviceWorker.addEventListener("controllerchange", done);
+      setTimeout(done, 1500);
+    });
+  }).catch(function(){});
+}
 function openRepo(item){
   if(!item||!item.path)return;
   var gen=++repoLoadGen, key="repo:"+item.path;
   msg("正在載入「"+item.name+"」…");
-  fetch(mediaUrl(item.path),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("media "+r.status);return r.blob();}).then(function(blob){
+  whenControlled().then(function(){return fetch(mediaUrl(item.path),{cache:"no-store"});}).then(function(r){if(!r.ok)throw new Error("media "+r.status);return r.blob();}).then(function(blob){
     if(gen!==repoLoadGen)return;
     var name=item.name||item.path.split("/").pop();
     var type=blob.type||(item.kind==="video"?"video/mp4":"audio/wav");
