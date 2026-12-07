@@ -1,0 +1,128 @@
+{
+ "id": "assignment",
+ "n": 2,
+ "word": "assignment",
+ "pos": "noun",
+ "cefr": "B1",
+ "cefr_source": "CEFR-J 1.5 (noun B1)",
+ "zh": "作業；指派的工作",
+ "video": "b1/02-assignment.mp4",
+ "vtt": "b1/02-assignment.vtt",
+ "duration": 40.89,
+ "next": "outline",
+ "prev": "deadline",
+ "steps": {
+  "what_is": "An assignment is a kind of work.",
+  "what_is_zh": "作業是一種工作。",
+  "short": "work, and your teacher gives it",
+  "short_zh": "一種工作，是老師給你的",
+  "logic": "Your teacher gives it to you, so you must do it.",
+  "logic_zh": "老師把它給你，所以你必須做。",
+  "ex1": "I must finish this assignment tonight.",
+  "ex1_zh": "我今晚必須做完這份作業。",
+  "ex2": "Before I start an assignment, I outline my ideas.",
+  "ex2_zh": "開始寫作業前，我先列出想法的大綱。"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "kind": "link_in",
+   "en": "Every assignment needs a deadline.",
+   "show": "Every assignment needs a deadline.",
+   "zh": "每份作業都需要一個截止日。",
+   "label": "接上一個字 From the last word",
+   "start": 0.25,
+   "end": 2.482
+  },
+  {
+   "i": 1,
+   "kind": "title",
+   "en": "Word 2. assignment.",
+   "show": "Word 2: assignment",
+   "zh": "作業；指派的工作",
+   "label": "新單字 New word",
+   "start": 3.57,
+   "end": 6.603
+  },
+  {
+   "i": 2,
+   "kind": "word",
+   "en": "assignment. assignment.",
+   "show": "assignment",
+   "zh": "noun · B1 · 作業；指派的工作",
+   "label": "跟著唸 Say it",
+   "start": 7.69,
+   "end": 10.773
+  },
+  {
+   "i": 3,
+   "kind": "what_is",
+   "en": "An assignment is a kind of work.",
+   "show": "An assignment is a kind of work.",
+   "zh": "作業是一種工作。",
+   "label": "① 它是什麼 What is it?",
+   "start": 11.89,
+   "end": 14.085
+  },
+  {
+   "i": 4,
+   "kind": "short",
+   "en": "In short: work, and your teacher gives it.",
+   "show": "work, and your teacher gives it",
+   "zh": "一種工作，是老師給你的",
+   "label": "② 簡單說 Say it short",
+   "start": 15.17,
+   "end": 18.531
+  },
+  {
+   "i": 5,
+   "kind": "logic",
+   "en": "Your teacher gives it to you, so you must do it.",
+   "show": "Your teacher gives it to you, so you must do it.",
+   "zh": "老師把它給你，所以你必須做。",
+   "label": "③ 怎麼用 How it works",
+   "start": 19.65,
+   "end": 22.88
+  },
+  {
+   "i": 6,
+   "kind": "ex1",
+   "en": "I must finish this assignment tonight.",
+   "show": "I must finish this assignment tonight.",
+   "zh": "我今晚必須做完這份作業。",
+   "label": "例句 1 Example",
+   "start": 23.97,
+   "end": 26.389
+  },
+  {
+   "i": 7,
+   "kind": "ex2",
+   "en": "Before I start an assignment, I outline my ideas.",
+   "show": "Before I start an assignment, I outline my ideas.",
+   "zh": "開始寫作業前，我先列出想法的大綱。",
+   "label": "例句 2 → 下一個字 outline",
+   "start": 27.49,
+   "end": 31.331
+  },
+  {
+   "i": 8,
+   "kind": "review",
+   "en": "Remember: assignment means work, and your teacher gives it.",
+   "show": "assignment = work, and your teacher gives it",
+   "zh": "一種工作，是老師給你的",
+   "label": "複習 Review",
+   "start": 32.45,
+   "end": 36.733
+  },
+  {
+   "i": 9,
+   "kind": "next",
+   "en": "Next word: outline.",
+   "show": "Next word: outline",
+   "zh": "下一個字：列大綱；概述",
+   "label": "下一個 Next",
+   "start": 37.85,
+   "end": 39.777
+  }
+ ]
+}

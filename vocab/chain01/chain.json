@@ -1,0 +1,1277 @@
+{
+ "chain": "chain01",
+ "title": "單字鏈 01：作業與團隊 Assignment chain",
+ "voice": "en-US-JennyNeural -20%",
+ "words": [
+  {
+   "id": "deadline",
+   "n": 1,
+   "word": "deadline",
+   "pos": "noun",
+   "cefr": "B1",
+   "cefr_source": "CEFR-J 1.5 (noun B1)",
+   "zh": "截止日",
+   "video": "b1/01-deadline.mp4",
+   "vtt": "b1/01-deadline.vtt",
+   "duration": 36.85,
+   "next": "assignment",
+   "prev": null,
+   "steps": {
+    "what_is": "A deadline is a kind of day.",
+    "what_is_zh": "截止日是一種日子。",
+    "short": "a day, and you must finish",
+    "short_zh": "一個日子，而你必須做完",
+    "logic": "You must finish before this day; after it, it is too late.",
+    "logic_zh": "你必須在這天之前做完；過了就太晚了。",
+    "ex1": "I must finish this work before the deadline.",
+    "ex1_zh": "我必須在截止日前做完這份工作。",
+    "ex2": "Every assignment needs a deadline.",
+    "ex2_zh": "每份作業都需要一個截止日。"
+   },
+   "sentences": [
+    {
+     "i": 0,
+     "kind": "title",
+     "en": "Word 1. deadline.",
+     "show": "Word 1: deadline",
+     "zh": "截止日",
+     "label": "新單字 New word",
+     "start": 0.25,
+     "end": 3.101
+    },
+    {
+     "i": 1,
+     "kind": "word",
+     "en": "deadline. deadline.",
+     "show": "deadline",
+     "zh": "noun · B1 · 截止日",
+     "label": "跟著唸 Say it",
+     "start": 4.21,
+     "end": 7.0
+    },
+    {
+     "i": 2,
+     "kind": "what_is",
+     "en": "A deadline is a kind of day.",
+     "show": "A deadline is a kind of day.",
+     "zh": "截止日是一種日子。",
+     "label": "① 它是什麼 What is it?",
+     "start": 8.09,
+     "end": 10.223
+    },
+    {
+     "i": 3,
+     "kind": "short",
+     "en": "In short: a day, and you must finish.",
+     "show": "a day, and you must finish",
+     "zh": "一個日子，而你必須做完",
+     "label": "② 簡單說 Say it short",
+     "start": 11.33,
+     "end": 14.627
+    },
+    {
+     "i": 4,
+     "kind": "logic",
+     "en": "You must finish before this day; after it, it is too late.",
+     "show": "You must finish before this day; after it, it is too late.",
+     "zh": "你必須在這天之前做完；過了就太晚了。",
+     "label": "③ 怎麼用 How it works",
+     "start": 15.73,
+     "end": 20.151
+    },
+    {
+     "i": 5,
+     "kind": "ex1",
+     "en": "I must finish this work before the deadline.",
+     "show": "I must finish this work before the deadline.",
+     "zh": "我必須在截止日前做完這份工作。",
+     "label": "例句 1 Example",
+     "start": 21.25,
+     "end": 24.097
+    },
+    {
+     "i": 6,
+     "kind": "ex2",
+     "en": "Every assignment needs a deadline.",
+     "show": "Every assignment needs a deadline.",
+     "zh": "每份作業都需要一個截止日。",
+     "label": "例句 2 → 下一個字 assignment",
+     "start": 25.21,
+     "end": 27.442
+    },
+    {
+     "i": 7,
+     "kind": "review",
+     "en": "Remember: deadline means a day, and you must finish.",
+     "show": "deadline = a day, and you must finish",
+     "zh": "一個日子，而你必須做完",
+     "label": "複習 Review",
+     "start": 28.53,
+     "end": 32.674
+    },
+    {
+     "i": 8,
+     "kind": "next",
+     "en": "Next word: assignment.",
+     "show": "Next word: assignment",
+     "zh": "下一個字：作業；指派的工作",
+     "label": "下一個 Next",
+     "start": 33.77,
+     "end": 35.761
+    }
+   ]
+  },
+  {
+   "id": "assignment",
+   "n": 2,
+   "word": "assignment",
+   "pos": "noun",
+   "cefr": "B1",
+   "cefr_source": "CEFR-J 1.5 (noun B1)",
+   "zh": "作業；指派的工作",
+   "video": "b1/02-assignment.mp4",
+   "vtt": "b1/02-assignment.vtt",
+   "duration": 40.89,
+   "next": "outline",
+   "prev": "deadline",
+   "steps": {
+    "what_is": "An assignment is a kind of work.",
+    "what_is_zh": "作業是一種工作。",
+    "short": "work, and your teacher gives it",
+    "short_zh": "一種工作，是老師給你的",
+    "logic": "Your teacher gives it to you, so you must do it.",
+    "logic_zh": "老師把它給你，所以你必須做。",
+    "ex1": "I must finish this assignment tonight.",
+    "ex1_zh": "我今晚必須做完這份作業。",
+    "ex2": "Before I start an assignment, I outline my ideas.",
+    "ex2_zh": "開始寫作業前，我先列出想法的大綱。"
+   },
+   "sentences": [
+    {
+     "i": 0,
+     "kind": "link_in",
+     "en": "Every assignment needs a deadline.",
+     "show": "Every assignment needs a deadline.",
+     "zh": "每份作業都需要一個截止日。",
+     "label": "接上一個字 From the last word",
+     "start": 0.25,
+     "end": 2.482
+    },
+    {
+     "i": 1,
+     "kind": "title",
+     "en": "Word 2. assignment.",
+     "show": "Word 2: assignment",
+     "zh": "作業；指派的工作",
+     "label": "新單字 New word",
+     "start": 3.57,
+     "end": 6.603
+    },
+    {
+     "i": 2,
+     "kind": "word",
+     "en": "assignment. assignment.",
+     "show": "assignment",
+     "zh": "noun · B1 · 作業；指派的工作",
+     "label": "跟著唸 Say it",
+     "start": 7.69,
+     "end": 10.773
+    },
+    {
+     "i": 3,
+     "kind": "what_is",
+     "en": "An assignment is a kind of work.",
+     "show": "An assignment is a kind of work.",
+     "zh": "作業是一種工作。",
+     "label": "① 它是什麼 What is it?",
+     "start": 11.89,
+     "end": 14.085
+    },
+    {
+     "i": 4,
+     "kind": "short",
+     "en": "In short: work, and your teacher gives it.",
+     "show": "work, and your teacher gives it",
+     "zh": "一種工作，是老師給你的",
+     "label": "② 簡單說 Say it short",
+     "start": 15.17,
+     "end": 18.531
+    },
+    {
+     "i": 5,
+     "kind": "logic",
+     "en": "Your teacher gives it to you, so you must do it.",
+     "show": "Your teacher gives it to you, so you must do it.",
+     "zh": "老師把它給你，所以你必須做。",
+     "label": "③ 怎麼用 How it works",
+     "start": 19.65,
+     "end": 22.88
+    },
+    {
+     "i": 6,
+     "kind": "ex1",
+     "en": "I must finish this assignment tonight.",
+     "show": "I must finish this assignment tonight.",
+     "zh": "我今晚必須做完這份作業。",
+     "label": "例句 1 Example",
+     "start": 23.97,
+     "end": 26.389
+    },
+    {
+     "i": 7,
+     "kind": "ex2",
+     "en": "Before I start an assignment, I outline my ideas.",
+     "show": "Before I start an assignment, I outline my ideas.",
+     "zh": "開始寫作業前，我先列出想法的大綱。",
+     "label": "例句 2 → 下一個字 outline",
+     "start": 27.49,
+     "end": 31.331
+    },
+    {
+     "i": 8,
+     "kind": "review",
+     "en": "Remember: assignment means work, and your teacher gives it.",
+     "show": "assignment = work, and your teacher gives it",
+     "zh": "一種工作，是老師給你的",
+     "label": "複習 Review",
+     "start": 32.45,
+     "end": 36.733
+    },
+    {
+     "i": 9,
+     "kind": "next",
+     "en": "Next word: outline.",
+     "show": "Next word: outline",
+     "zh": "下一個字：列大綱；概述",
+     "label": "下一個 Next",
+     "start": 37.85,
+     "end": 39.777
+    }
+   ]
+  },
+  {
+   "id": "outline",
+   "n": 3,
+   "word": "outline",
+   "pos": "verb",
+   "cefr": "B1",
+   "cefr_source": "CEFR-J 1.5 (verb B1; noun B2)",
+   "zh": "列大綱；概述",
+   "video": "b1/03-outline.mp4",
+   "vtt": "b1/03-outline.vtt",
+   "duration": 43.33,
+   "next": "progress",
+   "prev": "assignment",
+   "steps": {
+    "what_is": "To outline is to write the big ideas first.",
+    "what_is_zh": "列大綱就是先寫下大的想法。",
+    "short": "write the big ideas first",
+    "short_zh": "先寫大的想法",
+    "logic": "You write the big ideas first, so you can see all of the plan.",
+    "logic_zh": "先寫下大的想法，你就能看到整個計畫。",
+    "ex1": "We outline the story before we write it.",
+    "ex1_zh": "我們寫故事之前先列大綱。",
+    "ex2": "When I outline my work, I can see my progress.",
+    "ex2_zh": "當我替工作列出大綱，我就能看到自己的進度。"
+   },
+   "sentences": [
+    {
+     "i": 0,
+     "kind": "link_in",
+     "en": "Before I start an assignment, I outline my ideas.",
+     "show": "Before I start an assignment, I outline my ideas.",
+     "zh": "開始寫作業前，我先列出想法的大綱。",
+     "label": "接上一個字 From the last word",
+     "start": 0.25,
+     "end": 4.091
+    },
+    {
+     "i": 1,
+     "kind": "title",
+     "en": "Word 3. outline.",
+     "show": "Word 3: outline",
+     "zh": "列大綱；概述",
+     "label": "新單字 New word",
+     "start": 5.21,
+     "end": 8.053
+    },
+    {
+     "i": 2,
+     "kind": "word",
+     "en": "outline. outline.",
+     "show": "outline",
+     "zh": "verb · B1 · 列大綱；概述",
+     "label": "跟著唸 Say it",
+     "start": 9.17,
+     "end": 11.904
+    },
+    {
+     "i": 3,
+     "kind": "what_is",
+     "en": "To outline is to write the big ideas first.",
+     "show": "To outline is to write the big ideas first.",
+     "zh": "列大綱就是先寫下大的想法。",
+     "label": "① 它是什麼 What is it?",
+     "start": 13.01,
+     "end": 16.126
+    },
+    {
+     "i": 4,
+     "kind": "short",
+     "en": "In short: write the big ideas first.",
+     "show": "write the big ideas first",
+     "zh": "先寫大的想法",
+     "label": "② 簡單說 Say it short",
+     "start": 17.21,
+     "end": 20.204
+    },
+    {
+     "i": 5,
+     "kind": "logic",
+     "en": "You write the big ideas first, so you can see all of the plan.",
+     "show": "You write the big ideas first, so you can see all of the plan.",
+     "zh": "先寫下大的想法，你就能看到整個計畫。",
+     "label": "③ 怎麼用 How it works",
+     "start": 21.29,
+     "end": 25.654
+    },
+    {
+     "i": 6,
+     "kind": "ex1",
+     "en": "We outline the story before we write it.",
+     "show": "We outline the story before we write it.",
+     "zh": "我們寫故事之前先列大綱。",
+     "label": "例句 1 Example",
+     "start": 26.77,
+     "end": 29.411
+    },
+    {
+     "i": 7,
+     "kind": "ex2",
+     "en": "When I outline my work, I can see my progress.",
+     "show": "When I outline my work, I can see my progress.",
+     "zh": "當我替工作列出大綱，我就能看到自己的進度。",
+     "label": "例句 2 → 下一個字 progress",
+     "start": 30.53,
+     "end": 34.05
+    },
+    {
+     "i": 8,
+     "kind": "review",
+     "en": "Remember: outline means write the big ideas first.",
+     "show": "outline = write the big ideas first",
+     "zh": "先寫大的想法",
+     "label": "複習 Review",
+     "start": 35.17,
+     "end": 39.027
+    },
+    {
+     "i": 9,
+     "kind": "next",
+     "en": "Next word: progress.",
+     "show": "Next word: progress",
+     "zh": "下一個字：進步；進度",
+     "label": "下一個 Next",
+     "start": 40.13,
+     "end": 42.248
+    }
+   ]
+  },
+  {
+   "id": "progress",
+   "n": 4,
+   "word": "progress",
+   "pos": "noun",
+   "cefr": "B1",
+   "cefr_source": "CEFR-J 1.5 (noun B1; verb B2)",
+   "zh": "進步；進度",
+   "video": "b1/04-progress.mp4",
+   "vtt": "b1/04-progress.vtt",
+   "duration": 41.61,
+   "next": "submit",
+   "prev": "outline",
+   "steps": {
+    "what_is": "Progress is a kind of change.",
+    "what_is_zh": "進步是一種改變。",
+    "short": "getting better every day",
+    "short_zh": "每天都變得更好",
+    "logic": "You do some more every day, so you come near the end.",
+    "logic_zh": "你每天多做一點，所以越來越接近終點。",
+    "ex1": "I make progress in my school work every week.",
+    "ex1_zh": "我的課業每週都有進步。",
+    "ex2": "When I make good progress, I can submit my work early.",
+    "ex2_zh": "當我進度很好時，我就能提早交作業。"
+   },
+   "sentences": [
+    {
+     "i": 0,
+     "kind": "link_in",
+     "en": "When I outline my work, I can see my progress.",
+     "show": "When I outline my work, I can see my progress.",
+     "zh": "當我替工作列出大綱，我就能看到自己的進度。",
+     "label": "接上一個字 From the last word",
+     "start": 0.25,
+     "end": 3.77
+    },
+    {
+     "i": 1,
+     "kind": "title",
+     "en": "Word 4. progress.",
+     "show": "Word 4: progress",
+     "zh": "進步；進度",
+     "label": "新單字 New word",
+     "start": 4.89,
+     "end": 7.972
+    },
+    {
+     "i": 2,
+     "kind": "word",
+     "en": "progress. progress.",
+     "show": "progress",
+     "zh": "noun · B1 · 進步；進度",
+     "label": "跟著唸 Say it",
+     "start": 9.09,
+     "end": 12.125
+    },
+    {
+     "i": 3,
+     "kind": "what_is",
+     "en": "Progress is a kind of change.",
+     "show": "Progress is a kind of change.",
+     "zh": "進步是一種改變。",
+     "label": "① 它是什麼 What is it?",
+     "start": 13.21,
+     "end": 15.367
+    },
+    {
+     "i": 4,
+     "kind": "short",
+     "en": "In short: getting better every day.",
+     "show": "getting better every day",
+     "zh": "每天都變得更好",
+     "label": "② 簡單說 Say it short",
+     "start": 16.45,
+     "end": 19.135
+    },
+    {
+     "i": 5,
+     "kind": "logic",
+     "en": "You do some more every day, so you come near the end.",
+     "show": "You do some more every day, so you come near the end.",
+     "zh": "你每天多做一點，所以越來越接近終點。",
+     "label": "③ 怎麼用 How it works",
+     "start": 20.25,
+     "end": 23.72
+    },
+    {
+     "i": 6,
+     "kind": "ex1",
+     "en": "I make progress in my school work every week.",
+     "show": "I make progress in my school work every week.",
+     "zh": "我的課業每週都有進步。",
+     "label": "例句 1 Example",
+     "start": 24.81,
+     "end": 27.798
+    },
+    {
+     "i": 7,
+     "kind": "ex2",
+     "en": "When I make good progress, I can submit my work early.",
+     "show": "When I make good progress, I can submit my work early.",
+     "zh": "當我進度很好時，我就能提早交作業。",
+     "label": "例句 2 → 下一個字 submit",
+     "start": 28.89,
+     "end": 32.735
+    },
+    {
+     "i": 8,
+     "kind": "review",
+     "en": "Remember: progress means getting better every day.",
+     "show": "progress = getting better every day",
+     "zh": "每天都變得更好",
+     "label": "複習 Review",
+     "start": 33.85,
+     "end": 37.444
+    },
+    {
+     "i": 9,
+     "kind": "next",
+     "en": "Next word: submit.",
+     "show": "Next word: submit",
+     "zh": "下一個字：提交；繳交",
+     "label": "下一個 Next",
+     "start": 38.53,
+     "end": 40.515
+    }
+   ]
+  },
+  {
+   "id": "submit",
+   "n": 5,
+   "word": "submit",
+   "pos": "verb",
+   "cefr": "B2",
+   "cefr_source": "CEFR-J 1.5 (verb B2)",
+   "zh": "提交；繳交",
+   "video": "b2/05-submit.mp4",
+   "vtt": "b2/05-submit.vtt",
+   "duration": 41.09,
+   "next": "feedback",
+   "prev": "progress",
+   "steps": {
+    "what_is": "To submit is to give your work to someone.",
+    "what_is_zh": "提交就是把你的作品交給某人。",
+    "short": "give your work in",
+    "short_zh": "把作品交出去",
+    "logic": "You give it to your teacher, so they can look at it.",
+    "logic_zh": "你把它交給老師，讓他們可以看。",
+    "ex1": "Please submit your assignment before the deadline.",
+    "ex1_zh": "請在截止日前繳交你的作業。",
+    "ex2": "After I submit my work, my teacher gives me feedback.",
+    "ex2_zh": "我交出作業後，老師會給我回饋。"
+   },
+   "sentences": [
+    {
+     "i": 0,
+     "kind": "link_in",
+     "en": "When I make good progress, I can submit my work early.",
+     "show": "When I make good progress, I can submit my work early.",
+     "zh": "當我進度很好時，我就能提早交作業。",
+     "label": "接上一個字 From the last word",
+     "start": 0.25,
+     "end": 4.095
+    },
+    {
+     "i": 1,
+     "kind": "title",
+     "en": "Word 5. submit.",
+     "show": "Word 5: submit",
+     "zh": "提交；繳交",
+     "label": "新單字 New word",
+     "start": 5.21,
+     "end": 8.25
+    },
+    {
+     "i": 2,
+     "kind": "word",
+     "en": "submit. submit.",
+     "show": "submit",
+     "zh": "verb · B2 · 提交；繳交",
+     "label": "跟著唸 Say it",
+     "start": 9.33,
+     "end": 12.221
+    },
+    {
+     "i": 3,
+     "kind": "what_is",
+     "en": "To submit is to give your work to someone.",
+     "show": "To submit is to give your work to someone.",
+     "zh": "提交就是把你的作品交給某人。",
+     "label": "① 它是什麼 What is it?",
+     "start": 13.33,
+     "end": 15.865
+    },
+    {
+     "i": 4,
+     "kind": "short",
+     "en": "In short: give your work in.",
+     "show": "give your work in",
+     "zh": "把作品交出去",
+     "label": "② 簡單說 Say it short",
+     "start": 16.97,
+     "end": 19.211
+    },
+    {
+     "i": 5,
+     "kind": "logic",
+     "en": "You give it to your teacher, so they can look at it.",
+     "show": "You give it to your teacher, so they can look at it.",
+     "zh": "你把它交給老師，讓他們可以看。",
+     "label": "③ 怎麼用 How it works",
+     "start": 20.33,
+     "end": 23.5
+    },
+    {
+     "i": 6,
+     "kind": "ex1",
+     "en": "Please submit your assignment before the deadline.",
+     "show": "Please submit your assignment before the deadline.",
+     "zh": "請在截止日前繳交你的作業。",
+     "label": "例句 1 Example",
+     "start": 24.61,
+     "end": 27.641
+    },
+    {
+     "i": 7,
+     "kind": "ex2",
+     "en": "After I submit my work, my teacher gives me feedback.",
+     "show": "After I submit my work, my teacher gives me feedback.",
+     "zh": "我交出作業後，老師會給我回饋。",
+     "label": "例句 2 → 下一個字 feedback",
+     "start": 28.73,
+     "end": 32.63
+    },
+    {
+     "i": 8,
+     "kind": "review",
+     "en": "Remember: submit means give your work in.",
+     "show": "submit = give your work in",
+     "zh": "把作品交出去",
+     "label": "複習 Review",
+     "start": 33.73,
+     "end": 36.787
+    },
+    {
+     "i": 9,
+     "kind": "next",
+     "en": "Next word: feedback.",
+     "show": "Next word: feedback",
+     "zh": "下一個字：回饋；意見",
+     "label": "下一個 Next",
+     "start": 37.89,
+     "end": 39.973
+    }
+   ]
+  },
+  {
+   "id": "feedback",
+   "n": 6,
+   "word": "feedback",
+   "pos": "noun",
+   "cefr": "B2",
+   "cefr_source": "CEFR-J 1.5 (noun B2)",
+   "zh": "回饋；意見",
+   "video": "b2/06-feedback.mp4",
+   "vtt": "b2/06-feedback.vtt",
+   "duration": 41.45,
+   "next": "priority",
+   "prev": "submit",
+   "steps": {
+    "what_is": "Feedback is words about your work.",
+    "what_is_zh": "回饋是關於你作品的話。",
+    "short": "words, and they help you do better",
+    "short_zh": "一些話，能幫你做得更好",
+    "logic": "People tell you this so you can do better later.",
+    "logic_zh": "別人告訴你這些，讓你之後能做得更好。",
+    "ex1": "The teacher gave me feedback on my story.",
+    "ex1_zh": "老師針對我的故事給了我回饋。",
+    "ex2": "Good feedback shows me my first priority.",
+    "ex2_zh": "好的回饋讓我看到最優先要做的事。"
+   },
+   "sentences": [
+    {
+     "i": 0,
+     "kind": "link_in",
+     "en": "After I submit my work, my teacher gives me feedback.",
+     "show": "After I submit my work, my teacher gives me feedback.",
+     "zh": "我交出作業後，老師會給我回饋。",
+     "label": "接上一個字 From the last word",
+     "start": 0.25,
+     "end": 4.15
+    },
+    {
+     "i": 1,
+     "kind": "title",
+     "en": "Word 6. feedback.",
+     "show": "Word 6: feedback",
+     "zh": "回饋；意見",
+     "label": "新單字 New word",
+     "start": 5.25,
+     "end": 8.409
+    },
+    {
+     "i": 2,
+     "kind": "word",
+     "en": "feedback. feedback.",
+     "show": "feedback",
+     "zh": "noun · B2 · 回饋；意見",
+     "label": "跟著唸 Say it",
+     "start": 9.49,
+     "end": 12.432
+    },
+    {
+     "i": 3,
+     "kind": "what_is",
+     "en": "Feedback is words about your work.",
+     "show": "Feedback is words about your work.",
+     "zh": "回饋是關於你作品的話。",
+     "label": "① 它是什麼 What is it?",
+     "start": 13.53,
+     "end": 15.822
+    },
+    {
+     "i": 4,
+     "kind": "short",
+     "en": "In short: words, and they help you do better.",
+     "show": "words, and they help you do better",
+     "zh": "一些話，能幫你做得更好",
+     "label": "② 簡單說 Say it short",
+     "start": 16.93,
+     "end": 20.25
+    },
+    {
+     "i": 5,
+     "kind": "logic",
+     "en": "People tell you this so you can do better later.",
+     "show": "People tell you this so you can do better later.",
+     "zh": "別人告訴你這些，讓你之後能做得更好。",
+     "label": "③ 怎麼用 How it works",
+     "start": 21.33,
+     "end": 24.127
+    },
+    {
+     "i": 6,
+     "kind": "ex1",
+     "en": "The teacher gave me feedback on my story.",
+     "show": "The teacher gave me feedback on my story.",
+     "zh": "老師針對我的故事給了我回饋。",
+     "label": "例句 1 Example",
+     "start": 25.21,
+     "end": 27.905
+    },
+    {
+     "i": 7,
+     "kind": "ex2",
+     "en": "Good feedback shows me my first priority.",
+     "show": "Good feedback shows me my first priority.",
+     "zh": "好的回饋讓我看到最優先要做的事。",
+     "label": "例句 2 → 下一個字 priority",
+     "start": 29.01,
+     "end": 31.775
+    },
+    {
+     "i": 8,
+     "kind": "review",
+     "en": "Remember: feedback means words, and they help you do better.",
+     "show": "feedback = words, and they help you do better",
+     "zh": "一些話，能幫你做得更好",
+     "label": "複習 Review",
+     "start": 32.89,
+     "end": 37.243
+    },
+    {
+     "i": 9,
+     "kind": "next",
+     "en": "Next word: priority.",
+     "show": "Next word: priority",
+     "zh": "下一個字：優先事項",
+     "label": "下一個 Next",
+     "start": 38.33,
+     "end": 40.364
+    }
+   ]
+  },
+  {
+   "id": "priority",
+   "n": 7,
+   "word": "priority",
+   "pos": "noun",
+   "cefr": "B2",
+   "cefr_source": "CEFR-J 1.5 (noun B2)",
+   "zh": "優先事項",
+   "video": "b2/07-priority.mp4",
+   "vtt": "b2/07-priority.vtt",
+   "duration": 42.53,
+   "next": "criteria",
+   "prev": "feedback",
+   "steps": {
+    "what_is": "A priority is a thing you must do first.",
+    "what_is_zh": "優先事項是你必須先做的事。",
+    "short": "the thing you must do first",
+    "short_zh": "必須先做的事",
+    "logic": "You do this first, because it is more important than other things.",
+    "logic_zh": "你先做這件事，因為它比其他事更重要。",
+    "ex1": "My family is my priority, so I stay with them.",
+    "ex1_zh": "家人是我的優先，所以我陪著他們。",
+    "ex2": "My first priority is to meet the criteria.",
+    "ex2_zh": "我的第一優先是符合評分標準。"
+   },
+   "sentences": [
+    {
+     "i": 0,
+     "kind": "link_in",
+     "en": "Good feedback shows me my first priority.",
+     "show": "Good feedback shows me my first priority.",
+     "zh": "好的回饋讓我看到最優先要做的事。",
+     "label": "接上一個字 From the last word",
+     "start": 0.25,
+     "end": 3.015
+    },
+    {
+     "i": 1,
+     "kind": "title",
+     "en": "Word 7. priority.",
+     "show": "Word 7: priority",
+     "zh": "優先事項",
+     "label": "新單字 New word",
+     "start": 4.13,
+     "end": 7.133
+    },
+    {
+     "i": 2,
+     "kind": "word",
+     "en": "priority. priority.",
+     "show": "priority",
+     "zh": "noun · B2 · 優先事項",
+     "label": "跟著唸 Say it",
+     "start": 8.25,
+     "end": 11.148
+    },
+    {
+     "i": 3,
+     "kind": "what_is",
+     "en": "A priority is a thing you must do first.",
+     "show": "A priority is a thing you must do first.",
+     "zh": "優先事項是你必須先做的事。",
+     "label": "① 它是什麼 What is it?",
+     "start": 12.25,
+     "end": 15.089
+    },
+    {
+     "i": 4,
+     "kind": "short",
+     "en": "In short: the thing you must do first.",
+     "show": "the thing you must do first",
+     "zh": "必須先做的事",
+     "label": "② 簡單說 Say it short",
+     "start": 16.17,
+     "end": 19.105
+    },
+    {
+     "i": 5,
+     "kind": "logic",
+     "en": "You do this first, because it is more important than other things.",
+     "show": "You do this first, because it is more important than other things.",
+     "zh": "你先做這件事，因為它比其他事更重要。",
+     "label": "③ 怎麼用 How it works",
+     "start": 20.21,
+     "end": 24.486
+    },
+    {
+     "i": 6,
+     "kind": "ex1",
+     "en": "My family is my priority, so I stay with them.",
+     "show": "My family is my priority, so I stay with them.",
+     "zh": "家人是我的優先，所以我陪著他們。",
+     "label": "例句 1 Example",
+     "start": 25.57,
+     "end": 29.004
+    },
+    {
+     "i": 7,
+     "kind": "ex2",
+     "en": "My first priority is to meet the criteria.",
+     "show": "My first priority is to meet the criteria.",
+     "zh": "我的第一優先是符合評分標準。",
+     "label": "例句 2 → 下一個字 criteria",
+     "start": 30.09,
+     "end": 33.129
+    },
+    {
+     "i": 8,
+     "kind": "review",
+     "en": "Remember: priority means the thing you must do first.",
+     "show": "priority = the thing you must do first",
+     "zh": "必須先做的事",
+     "label": "複習 Review",
+     "start": 34.21,
+     "end": 38.099
+    },
+    {
+     "i": 9,
+     "kind": "next",
+     "en": "Next word: criteria.",
+     "show": "Next word: criteria",
+     "zh": "下一個字：標準；評分準則",
+     "label": "下一個 Next",
+     "start": 39.21,
+     "end": 41.428
+    }
+   ]
+  },
+  {
+   "id": "criteria",
+   "n": 8,
+   "word": "criteria",
+   "pos": "noun (plural; one = criterion)",
+   "cefr": "C1",
+   "cefr_source": "Octanove C1/C2 Profile 1.0 (noun C1)",
+   "zh": "標準；評分準則",
+   "video": "c1/08-criteria.mp4",
+   "vtt": "c1/08-criteria.vtt",
+   "duration": 44.65,
+   "next": "elaborate",
+   "prev": "priority",
+   "steps": {
+    "what_is": "Criteria are things people look at in your work.",
+    "what_is_zh": "標準是別人在你的作品裡會看的東西。",
+    "short": "the things good work must have",
+    "short_zh": "好作品必須有的東西",
+    "logic": "If your work has them, it is good; if not, it is not good.",
+    "logic_zh": "作品有符合就是好；沒有就不夠好。",
+    "ex1": "The teacher told us the criteria for a good story.",
+    "ex1_zh": "老師告訴我們好故事的評分標準。",
+    "ex2": "The criteria say I must elaborate on my ideas.",
+    "ex2_zh": "評分標準說我必須詳細說明我的想法。"
+   },
+   "sentences": [
+    {
+     "i": 0,
+     "kind": "link_in",
+     "en": "My first priority is to meet the criteria.",
+     "show": "My first priority is to meet the criteria.",
+     "zh": "我的第一優先是符合評分標準。",
+     "label": "接上一個字 From the last word",
+     "start": 0.25,
+     "end": 3.286
+    },
+    {
+     "i": 1,
+     "kind": "title",
+     "en": "Word 8. criteria.",
+     "show": "Word 8: criteria",
+     "zh": "標準；評分準則",
+     "label": "新單字 New word",
+     "start": 4.37,
+     "end": 7.411
+    },
+    {
+     "i": 2,
+     "kind": "word",
+     "en": "criteria. criteria.",
+     "show": "criteria",
+     "zh": "noun (plural; one = criterion) · C1 · 標準；評分準則",
+     "label": "跟著唸 Say it",
+     "start": 8.53,
+     "end": 11.761
+    },
+    {
+     "i": 3,
+     "kind": "what_is",
+     "en": "Criteria are things people look at in your work.",
+     "show": "Criteria are things people look at in your work.",
+     "zh": "標準是別人在你的作品裡會看的東西。",
+     "label": "① 它是什麼 What is it?",
+     "start": 12.85,
+     "end": 15.964
+    },
+    {
+     "i": 4,
+     "kind": "short",
+     "en": "In short: the things good work must have.",
+     "show": "the things good work must have",
+     "zh": "好作品必須有的東西",
+     "label": "② 簡單說 Say it short",
+     "start": 17.05,
+     "end": 20.2
+    },
+    {
+     "i": 5,
+     "kind": "logic",
+     "en": "If your work has them, it is good; if not, it is not good.",
+     "show": "If your work has them, it is good; if not, it is not good.",
+     "zh": "作品有符合就是好；沒有就不夠好。",
+     "label": "③ 怎麼用 How it works",
+     "start": 21.29,
+     "end": 25.898
+    },
+    {
+     "i": 6,
+     "kind": "ex1",
+     "en": "The teacher told us the criteria for a good story.",
+     "show": "The teacher told us the criteria for a good story.",
+     "zh": "老師告訴我們好故事的評分標準。",
+     "label": "例句 1 Example",
+     "start": 27.01,
+     "end": 30.181
+    },
+    {
+     "i": 7,
+     "kind": "ex2",
+     "en": "The criteria say I must elaborate on my ideas.",
+     "show": "The criteria say I must elaborate on my ideas.",
+     "zh": "評分標準說我必須詳細說明我的想法。",
+     "label": "例句 2 → 下一個字 elaborate",
+     "start": 31.29,
+     "end": 35.005
+    },
+    {
+     "i": 8,
+     "kind": "review",
+     "en": "Remember: criteria means the things good work must have.",
+     "show": "criteria = the things good work must have",
+     "zh": "好作品必須有的東西",
+     "label": "複習 Review",
+     "start": 36.09,
+     "end": 40.377
+    },
+    {
+     "i": 9,
+     "kind": "next",
+     "en": "Next word: elaborate.",
+     "show": "Next word: elaborate",
+     "zh": "下一個字：詳細說明",
+     "label": "下一個 Next",
+     "start": 41.49,
+     "end": 43.564
+    }
+   ]
+  },
+  {
+   "id": "elaborate",
+   "n": 9,
+   "word": "elaborate",
+   "pos": "verb (elaborate on)",
+   "cefr": "C1",
+   "cefr_source": "Octanove C1/C2 Profile 1.0 (verb C1; adjective C1)",
+   "zh": "詳細說明",
+   "video": "c1/09-elaborate.mp4",
+   "vtt": "c1/09-elaborate.vtt",
+   "duration": 41.97,
+   "next": "collaborate",
+   "prev": "criteria",
+   "steps": {
+    "what_is": "To elaborate is to say more about an idea.",
+    "what_is_zh": "詳細說明就是對一個想法說得更多。",
+    "short": "say more about it",
+    "short_zh": "多說一些",
+    "logic": "You say more and show more, so people can know your idea well.",
+    "logic_zh": "你多說一些、多展示一些，讓別人能清楚了解你的想法。",
+    "ex1": "Can you elaborate on that, please?",
+    "ex1_zh": "可以請你說得更詳細一點嗎？",
+    "ex2": "To elaborate on hard ideas, we collaborate as a team.",
+    "ex2_zh": "為了把困難的想法說清楚，我們以團隊合作。"
+   },
+   "sentences": [
+    {
+     "i": 0,
+     "kind": "link_in",
+     "en": "The criteria say I must elaborate on my ideas.",
+     "show": "The criteria say I must elaborate on my ideas.",
+     "zh": "評分標準說我必須詳細說明我的想法。",
+     "label": "接上一個字 From the last word",
+     "start": 0.25,
+     "end": 3.965
+    },
+    {
+     "i": 1,
+     "kind": "title",
+     "en": "Word 9. elaborate.",
+     "show": "Word 9: elaborate",
+     "zh": "詳細說明",
+     "label": "新單字 New word",
+     "start": 5.05,
+     "end": 8.062
+    },
+    {
+     "i": 2,
+     "kind": "word",
+     "en": "elaborate. elaborate.",
+     "show": "elaborate",
+     "zh": "verb (elaborate on) · C1 · 詳細說明",
+     "label": "跟著唸 Say it",
+     "start": 9.17,
+     "end": 12.125
+    },
+    {
+     "i": 3,
+     "kind": "what_is",
+     "en": "To elaborate is to say more about an idea.",
+     "show": "To elaborate is to say more about an idea.",
+     "zh": "詳細說明就是對一個想法說得更多。",
+     "label": "① 它是什麼 What is it?",
+     "start": 13.21,
+     "end": 15.997
+    },
+    {
+     "i": 4,
+     "kind": "short",
+     "en": "In short: say more about it.",
+     "show": "say more about it",
+     "zh": "多說一些",
+     "label": "② 簡單說 Say it short",
+     "start": 17.09,
+     "end": 19.413
+    },
+    {
+     "i": 5,
+     "kind": "logic",
+     "en": "You say more and show more, so people can know your idea well.",
+     "show": "You say more and show more, so people can know your idea well.",
+     "zh": "你多說一些、多展示一些，讓別人能清楚了解你的想法。",
+     "label": "③ 怎麼用 How it works",
+     "start": 20.53,
+     "end": 24.661
+    },
+    {
+     "i": 6,
+     "kind": "ex1",
+     "en": "Can you elaborate on that, please?",
+     "show": "Can you elaborate on that, please?",
+     "zh": "可以請你說得更詳細一點嗎？",
+     "label": "例句 1 Example",
+     "start": 25.77,
+     "end": 28.151
+    },
+    {
+     "i": 7,
+     "kind": "ex2",
+     "en": "To elaborate on hard ideas, we collaborate as a team.",
+     "show": "To elaborate on hard ideas, we collaborate as a team.",
+     "zh": "為了把困難的想法說清楚，我們以團隊合作。",
+     "label": "例句 2 → 下一個字 collaborate",
+     "start": 29.25,
+     "end": 33.247
+    },
+    {
+     "i": 8,
+     "kind": "review",
+     "en": "Remember: elaborate means say more about it.",
+     "show": "elaborate = say more about it",
+     "zh": "多說一些",
+     "label": "複習 Review",
+     "start": 34.33,
+     "end": 37.572
+    },
+    {
+     "i": 9,
+     "kind": "next",
+     "en": "Next word: collaborate.",
+     "show": "Next word: collaborate",
+     "zh": "下一個字：合作；協作",
+     "label": "下一個 Next",
+     "start": 38.69,
+     "end": 40.885
+    }
+   ]
+  },
+  {
+   "id": "collaborate",
+   "n": 10,
+   "word": "collaborate",
+   "pos": "verb",
+   "cefr": "C1",
+   "cefr_source": "Octanove C1/C2 Profile 1.0 (verb C1)",
+   "zh": "合作；協作",
+   "video": "c1/10-collaborate.mp4",
+   "vtt": "c1/10-collaborate.vtt",
+   "duration": 46.13,
+   "next": "deadline",
+   "prev": "elaborate",
+   "steps": {
+    "what_is": "To collaborate is to work together.",
+    "what_is_zh": "合作就是一起工作。",
+    "short": "work together on one thing",
+    "short_zh": "一起做同一件事",
+    "logic": "Each person does some of it, so the team can finish the big work.",
+    "logic_zh": "每個人做一部分，團隊就能完成大的工作。",
+    "ex1": "Our two schools collaborate on a music show.",
+    "ex1_zh": "我們兩所學校合作辦一場音樂表演。",
+    "ex2": "When we collaborate, we can meet the deadline.",
+    "ex2_zh": "當我們合作時，就能趕上截止日。"
+   },
+   "sentences": [
+    {
+     "i": 0,
+     "kind": "link_in",
+     "en": "To elaborate on hard ideas, we collaborate as a team.",
+     "show": "To elaborate on hard ideas, we collaborate as a team.",
+     "zh": "為了把困難的想法說清楚，我們以團隊合作。",
+     "label": "接上一個字 From the last word",
+     "start": 0.25,
+     "end": 4.247
+    },
+    {
+     "i": 1,
+     "kind": "title",
+     "en": "Word 10. collaborate.",
+     "show": "Word 10: collaborate",
+     "zh": "合作；協作",
+     "label": "新單字 New word",
+     "start": 5.33,
+     "end": 8.387
+    },
+    {
+     "i": 2,
+     "kind": "word",
+     "en": "collaborate. collaborate.",
+     "show": "collaborate",
+     "zh": "verb · C1 · 合作；協作",
+     "label": "跟著唸 Say it",
+     "start": 9.49,
+     "end": 12.604
+    },
+    {
+     "i": 3,
+     "kind": "what_is",
+     "en": "To collaborate is to work together.",
+     "show": "To collaborate is to work together.",
+     "zh": "合作就是一起工作。",
+     "label": "① 它是什麼 What is it?",
+     "start": 13.69,
+     "end": 15.943
+    },
+    {
+     "i": 4,
+     "kind": "short",
+     "en": "In short: work together on one thing.",
+     "show": "work together on one thing",
+     "zh": "一起做同一件事",
+     "label": "② 簡單說 Say it short",
+     "start": 17.05,
+     "end": 19.969
+    },
+    {
+     "i": 5,
+     "kind": "logic",
+     "en": "Each person does some of it, so the team can finish the big work.",
+     "show": "Each person does some of it, so the team can finish the big work.",
+     "zh": "每個人做一部分，團隊就能完成大的工作。",
+     "label": "③ 怎麼用 How it works",
+     "start": 21.05,
+     "end": 25.406
+    },
+    {
+     "i": 6,
+     "kind": "ex1",
+     "en": "Our two schools collaborate on a music show.",
+     "show": "Our two schools collaborate on a music show.",
+     "zh": "我們兩所學校合作辦一場音樂表演。",
+     "label": "例句 1 Example",
+     "start": 26.49,
+     "end": 29.456
+    },
+    {
+     "i": 7,
+     "kind": "ex2",
+     "en": "When we collaborate, we can meet the deadline.",
+     "show": "When we collaborate, we can meet the deadline.",
+     "zh": "當我們合作時，就能趕上截止日。",
+     "label": "例句 2 → 下一個字 deadline",
+     "start": 30.57,
+     "end": 33.633
+    },
+    {
+     "i": 8,
+     "kind": "review",
+     "en": "Remember: collaborate means work together on one thing.",
+     "show": "collaborate = work together on one thing",
+     "zh": "一起做同一件事",
+     "label": "複習 Review",
+     "start": 34.73,
+     "end": 38.603
+    },
+    {
+     "i": 9,
+     "kind": "next",
+     "en": "Next word: deadline, again. We are back at the start.",
+     "show": "Back to: deadline",
+     "zh": "下一個字：又回到截止日。我們回到起點了。",
+     "label": "回到起點 Back to the start",
+     "start": 39.69,
+     "end": 45.036
+    }
+   ]
+  }
+ ]
+}

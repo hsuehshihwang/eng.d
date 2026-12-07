@@ -1,0 +1,118 @@
+{
+ "id": "deadline",
+ "n": 1,
+ "word": "deadline",
+ "pos": "noun",
+ "cefr": "B1",
+ "cefr_source": "CEFR-J 1.5 (noun B1)",
+ "zh": "截止日",
+ "video": "b1/01-deadline.mp4",
+ "vtt": "b1/01-deadline.vtt",
+ "duration": 36.85,
+ "next": "assignment",
+ "prev": null,
+ "steps": {
+  "what_is": "A deadline is a kind of day.",
+  "what_is_zh": "截止日是一種日子。",
+  "short": "a day, and you must finish",
+  "short_zh": "一個日子，而你必須做完",
+  "logic": "You must finish before this day; after it, it is too late.",
+  "logic_zh": "你必須在這天之前做完；過了就太晚了。",
+  "ex1": "I must finish this work before the deadline.",
+  "ex1_zh": "我必須在截止日前做完這份工作。",
+  "ex2": "Every assignment needs a deadline.",
+  "ex2_zh": "每份作業都需要一個截止日。"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "kind": "title",
+   "en": "Word 1. deadline.",
+   "show": "Word 1: deadline",
+   "zh": "截止日",
+   "label": "新單字 New word",
+   "start": 0.25,
+   "end": 3.101
+  },
+  {
+   "i": 1,
+   "kind": "word",
+   "en": "deadline. deadline.",
+   "show": "deadline",
+   "zh": "noun · B1 · 截止日",
+   "label": "跟著唸 Say it",
+   "start": 4.21,
+   "end": 7.0
+  },
+  {
+   "i": 2,
+   "kind": "what_is",
+   "en": "A deadline is a kind of day.",
+   "show": "A deadline is a kind of day.",
+   "zh": "截止日是一種日子。",
+   "label": "① 它是什麼 What is it?",
+   "start": 8.09,
+   "end": 10.223
+  },
+  {
+   "i": 3,
+   "kind": "short",
+   "en": "In short: a day, and you must finish.",
+   "show": "a day, and you must finish",
+   "zh": "一個日子，而你必須做完",
+   "label": "② 簡單說 Say it short",
+   "start": 11.33,
+   "end": 14.627
+  },
+  {
+   "i": 4,
+   "kind": "logic",
+   "en": "You must finish before this day; after it, it is too late.",
+   "show": "You must finish before this day; after it, it is too late.",
+   "zh": "你必須在這天之前做完；過了就太晚了。",
+   "label": "③ 怎麼用 How it works",
+   "start": 15.73,
+   "end": 20.151
+  },
+  {
+   "i": 5,
+   "kind": "ex1",
+   "en": "I must finish this work before the deadline.",
+   "show": "I must finish this work before the deadline.",
+   "zh": "我必須在截止日前做完這份工作。",
+   "label": "例句 1 Example",
+   "start": 21.25,
+   "end": 24.097
+  },
+  {
+   "i": 6,
+   "kind": "ex2",
+   "en": "Every assignment needs a deadline.",
+   "show": "Every assignment needs a deadline.",
+   "zh": "每份作業都需要一個截止日。",
+   "label": "例句 2 → 下一個字 assignment",
+   "start": 25.21,
+   "end": 27.442
+  },
+  {
+   "i": 7,
+   "kind": "review",
+   "en": "Remember: deadline means a day, and you must finish.",
+   "show": "deadline = a day, and you must finish",
+   "zh": "一個日子，而你必須做完",
+   "label": "複習 Review",
+   "start": 28.53,
+   "end": 32.674
+  },
+  {
+   "i": 8,
+   "kind": "next",
+   "en": "Next word: assignment.",
+   "show": "Next word: assignment",
+   "zh": "下一個字：作業；指派的工作",
+   "label": "下一個 Next",
+   "start": 33.77,
+   "end": 35.761
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "id": "outline",
+ "n": 3,
+ "word": "outline",
+ "pos": "verb",
+ "cefr": "B1",
+ "cefr_source": "CEFR-J 1.5 (verb B1; noun B2)",
+ "zh": "列大綱；概述",
+ "video": "b1/03-outline.mp4",
+ "vtt": "b1/03-outline.vtt",
+ "duration": 43.33,
+ "next": "progress",
+ "prev": "assignment",
+ "steps": {
+  "what_is": "To outline is to write the big ideas first.",
+  "what_is_zh": "列大綱就是先寫下大的想法。",
+  "short": "write the big ideas first",
+  "short_zh": "先寫大的想法",
+  "logic": "You write the big ideas first, so you can see all of the plan.",
+  "logic_zh": "先寫下大的想法，你就能看到整個計畫。",
+  "ex1": "We outline the story before we write it.",
+  "ex1_zh": "我們寫故事之前先列大綱。",
+  "ex2": "When I outline my work, I can see my progress.",
+  "ex2_zh": "當我替工作列出大綱，我就能看到自己的進度。"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "kind": "link_in",
+   "en": "Before I start an assignment, I outline my ideas.",
+   "show": "Before I start an assignment, I outline my ideas.",
+   "zh": "開始寫作業前，我先列出想法的大綱。",
+   "label": "接上一個字 From the last word",
+   "start": 0.25,
+   "end": 4.091
+  },
+  {
+   "i": 1,
+   "kind": "title",
+   "en": "Word 3. outline.",
+   "show": "Word 3: outline",
+   "zh": "列大綱；概述",
+   "label": "新單字 New word",
+   "start": 5.21,
+   "end": 8.053
+  },
+  {
+   "i": 2,
+   "kind": "word",
+   "en": "outline. outline.",
+   "show": "outline",
+   "zh": "verb · B1 · 列大綱；概述",
+   "label": "跟著唸 Say it",
+   "start": 9.17,
+   "end": 11.904
+  },
+  {
+   "i": 3,
+   "kind": "what_is",
+   "en": "To outline is to write the big ideas first.",
+   "show": "To outline is to write the big ideas first.",
+   "zh": "列大綱就是先寫下大的想法。",
+   "label": "① 它是什麼 What is it?",
+   "start": 13.01,
+   "end": 16.126
+  },
+  {
+   "i": 4,
+   "kind": "short",
+   "en": "In short: write the big ideas first.",
+   "show": "write the big ideas first",
+   "zh": "先寫大的想法",
+   "label": "② 簡單說 Say it short",
+   "start": 17.21,
+   "end": 20.204
+  },
+  {
+   "i": 5,
+   "kind": "logic",
+   "en": "You write the big ideas first, so you can see all of the plan.",
+   "show": "You write the big ideas first, so you can see all of the plan.",
+   "zh": "先寫下大的想法，你就能看到整個計畫。",
+   "label": "③ 怎麼用 How it works",
+   "start": 21.29,
+   "end": 25.654
+  },
+  {
+   "i": 6,
+   "kind": "ex1",
+   "en": "We outline the story before we write it.",
+   "show": "We outline the story before we write it.",
+   "zh": "我們寫故事之前先列大綱。",
+   "label": "例句 1 Example",
+   "start": 26.77,
+   "end": 29.411
+  },
+  {
+   "i": 7,
+   "kind": "ex2",
+   "en": "When I outline my work, I can see my progress.",
+   "show": "When I outline my work, I can see my progress.",
+   "zh": "當我替工作列出大綱，我就能看到自己的進度。",
+   "label": "例句 2 → 下一個字 progress",
+   "start": 30.53,
+   "end": 34.05
+  },
+  {
+   "i": 8,
+   "kind": "review",
+   "en": "Remember: outline means write the big ideas first.",
+   "show": "outline = write the big ideas first",
+   "zh": "先寫大的想法",
+   "label": "複習 Review",
+   "start": 35.17,
+   "end": 39.027
+  },
+  {
+   "i": 9,
+   "kind": "next",
+   "en": "Next word: progress.",
+   "show": "Next word: progress",
+   "zh": "下一個字：進步；進度",
+   "label": "下一個 Next",
+   "start": 40.13,
+   "end": 42.248
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "id": "priority",
+ "n": 7,
+ "word": "priority",
+ "pos": "noun",
+ "cefr": "B2",
+ "cefr_source": "CEFR-J 1.5 (noun B2)",
+ "zh": "優先事項",
+ "video": "b2/07-priority.mp4",
+ "vtt": "b2/07-priority.vtt",
+ "duration": 42.53,
+ "next": "criteria",
+ "prev": "feedback",
+ "steps": {
+  "what_is": "A priority is a thing you must do first.",
+  "what_is_zh": "優先事項是你必須先做的事。",
+  "short": "the thing you must do first",
+  "short_zh": "必須先做的事",
+  "logic": "You do this first, because it is more important than other things.",
+  "logic_zh": "你先做這件事，因為它比其他事更重要。",
+  "ex1": "My family is my priority, so I stay with them.",
+  "ex1_zh": "家人是我的優先，所以我陪著他們。",
+  "ex2": "My first priority is to meet the criteria.",
+  "ex2_zh": "我的第一優先是符合評分標準。"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "kind": "link_in",
+   "en": "Good feedback shows me my first priority.",
+   "show": "Good feedback shows me my first priority.",
+   "zh": "好的回饋讓我看到最優先要做的事。",
+   "label": "接上一個字 From the last word",
+   "start": 0.25,
+   "end": 3.015
+  },
+  {
+   "i": 1,
+   "kind": "title",
+   "en": "Word 7. priority.",
+   "show": "Word 7: priority",
+   "zh": "優先事項",
+   "label": "新單字 New word",
+   "start": 4.13,
+   "end": 7.133
+  },
+  {
+   "i": 2,
+   "kind": "word",
+   "en": "priority. priority.",
+   "show": "priority",
+   "zh": "noun · B2 · 優先事項",
+   "label": "跟著唸 Say it",
+   "start": 8.25,
+   "end": 11.148
+  },
+  {
+   "i": 3,
+   "kind": "what_is",
+   "en": "A priority is a thing you must do first.",
+   "show": "A priority is a thing you must do first.",
+   "zh": "優先事項是你必須先做的事。",
+   "label": "① 它是什麼 What is it?",
+   "start": 12.25,
+   "end": 15.089
+  },
+  {
+   "i": 4,
+   "kind": "short",
+   "en": "In short: the thing you must do first.",
+   "show": "the thing you must do first",
+   "zh": "必須先做的事",
+   "label": "② 簡單說 Say it short",
+   "start": 16.17,
+   "end": 19.105
+  },
+  {
+   "i": 5,
+   "kind": "logic",
+   "en": "You do this first, because it is more important than other things.",
+   "show": "You do this first, because it is more important than other things.",
+   "zh": "你先做這件事，因為它比其他事更重要。",
+   "label": "③ 怎麼用 How it works",
+   "start": 20.21,
+   "end": 24.486
+  },
+  {
+   "i": 6,
+   "kind": "ex1",
+   "en": "My family is my priority, so I stay with them.",
+   "show": "My family is my priority, so I stay with them.",
+   "zh": "家人是我的優先，所以我陪著他們。",
+   "label": "例句 1 Example",
+   "start": 25.57,
+   "end": 29.004
+  },
+  {
+   "i": 7,
+   "kind": "ex2",
+   "en": "My first priority is to meet the criteria.",
+   "show": "My first priority is to meet the criteria.",
+   "zh": "我的第一優先是符合評分標準。",
+   "label": "例句 2 → 下一個字 criteria",
+   "start": 30.09,
+   "end": 33.129
+  },
+  {
+   "i": 8,
+   "kind": "review",
+   "en": "Remember: priority means the thing you must do first.",
+   "show": "priority = the thing you must do first",
+   "zh": "必須先做的事",
+   "label": "複習 Review",
+   "start": 34.21,
+   "end": 38.099
+  },
+  {
+   "i": 9,
+   "kind": "next",
+   "en": "Next word: criteria.",
+   "show": "Next word: criteria",
+   "zh": "下一個字：標準；評分準則",
+   "label": "下一個 Next",
+   "start": 39.21,
+   "end": 41.428
+  }
+ ]
+}

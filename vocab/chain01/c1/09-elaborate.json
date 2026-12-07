@@ -1,0 +1,128 @@
+{
+ "id": "elaborate",
+ "n": 9,
+ "word": "elaborate",
+ "pos": "verb (elaborate on)",
+ "cefr": "C1",
+ "cefr_source": "Octanove C1/C2 Profile 1.0 (verb C1; adjective C1)",
+ "zh": "詳細說明",
+ "video": "c1/09-elaborate.mp4",
+ "vtt": "c1/09-elaborate.vtt",
+ "duration": 41.97,
+ "next": "collaborate",
+ "prev": "criteria",
+ "steps": {
+  "what_is": "To elaborate is to say more about an idea.",
+  "what_is_zh": "詳細說明就是對一個想法說得更多。",
+  "short": "say more about it",
+  "short_zh": "多說一些",
+  "logic": "You say more and show more, so people can know your idea well.",
+  "logic_zh": "你多說一些、多展示一些，讓別人能清楚了解你的想法。",
+  "ex1": "Can you elaborate on that, please?",
+  "ex1_zh": "可以請你說得更詳細一點嗎？",
+  "ex2": "To elaborate on hard ideas, we collaborate as a team.",
+  "ex2_zh": "為了把困難的想法說清楚，我們以團隊合作。"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "kind": "link_in",
+   "en": "The criteria say I must elaborate on my ideas.",
+   "show": "The criteria say I must elaborate on my ideas.",
+   "zh": "評分標準說我必須詳細說明我的想法。",
+   "label": "接上一個字 From the last word",
+   "start": 0.25,
+   "end": 3.965
+  },
+  {
+   "i": 1,
+   "kind": "title",
+   "en": "Word 9. elaborate.",
+   "show": "Word 9: elaborate",
+   "zh": "詳細說明",
+   "label": "新單字 New word",
+   "start": 5.05,
+   "end": 8.062
+  },
+  {
+   "i": 2,
+   "kind": "word",
+   "en": "elaborate. elaborate.",
+   "show": "elaborate",
+   "zh": "verb (elaborate on) · C1 · 詳細說明",
+   "label": "跟著唸 Say it",
+   "start": 9.17,
+   "end": 12.125
+  },
+  {
+   "i": 3,
+   "kind": "what_is",
+   "en": "To elaborate is to say more about an idea.",
+   "show": "To elaborate is to say more about an idea.",
+   "zh": "詳細說明就是對一個想法說得更多。",
+   "label": "① 它是什麼 What is it?",
+   "start": 13.21,
+   "end": 15.997
+  },
+  {
+   "i": 4,
+   "kind": "short",
+   "en": "In short: say more about it.",
+   "show": "say more about it",
+   "zh": "多說一些",
+   "label": "② 簡單說 Say it short",
+   "start": 17.09,
+   "end": 19.413
+  },
+  {
+   "i": 5,
+   "kind": "logic",
+   "en": "You say more and show more, so people can know your idea well.",
+   "show": "You say more and show more, so people can know your idea well.",
+   "zh": "你多說一些、多展示一些，讓別人能清楚了解你的想法。",
+   "label": "③ 怎麼用 How it works",
+   "start": 20.53,
+   "end": 24.661
+  },
+  {
+   "i": 6,
+   "kind": "ex1",
+   "en": "Can you elaborate on that, please?",
+   "show": "Can you elaborate on that, please?",
+   "zh": "可以請你說得更詳細一點嗎？",
+   "label": "例句 1 Example",
+   "start": 25.77,
+   "end": 28.151
+  },
+  {
+   "i": 7,
+   "kind": "ex2",
+   "en": "To elaborate on hard ideas, we collaborate as a team.",
+   "show": "To elaborate on hard ideas, we collaborate as a team.",
+   "zh": "為了把困難的想法說清楚，我們以團隊合作。",
+   "label": "例句 2 → 下一個字 collaborate",
+   "start": 29.25,
+   "end": 33.247
+  },
+  {
+   "i": 8,
+   "kind": "review",
+   "en": "Remember: elaborate means say more about it.",
+   "show": "elaborate = say more about it",
+   "zh": "多說一些",
+   "label": "複習 Review",
+   "start": 34.33,
+   "end": 37.572
+  },
+  {
+   "i": 9,
+   "kind": "next",
+   "en": "Next word: collaborate.",
+   "show": "Next word: collaborate",
+   "zh": "下一個字：合作；協作",
+   "label": "下一個 Next",
+   "start": 38.69,
+   "end": 40.885
+  }
+ ]
+}

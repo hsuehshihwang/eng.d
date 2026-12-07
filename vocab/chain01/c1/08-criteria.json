@@ -1,0 +1,128 @@
+{
+ "id": "criteria",
+ "n": 8,
+ "word": "criteria",
+ "pos": "noun (plural; one = criterion)",
+ "cefr": "C1",
+ "cefr_source": "Octanove C1/C2 Profile 1.0 (noun C1)",
+ "zh": "標準；評分準則",
+ "video": "c1/08-criteria.mp4",
+ "vtt": "c1/08-criteria.vtt",
+ "duration": 44.65,
+ "next": "elaborate",
+ "prev": "priority",
+ "steps": {
+  "what_is": "Criteria are things people look at in your work.",
+  "what_is_zh": "標準是別人在你的作品裡會看的東西。",
+  "short": "the things good work must have",
+  "short_zh": "好作品必須有的東西",
+  "logic": "If your work has them, it is good; if not, it is not good.",
+  "logic_zh": "作品有符合就是好；沒有就不夠好。",
+  "ex1": "The teacher told us the criteria for a good story.",
+  "ex1_zh": "老師告訴我們好故事的評分標準。",
+  "ex2": "The criteria say I must elaborate on my ideas.",
+  "ex2_zh": "評分標準說我必須詳細說明我的想法。"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "kind": "link_in",
+   "en": "My first priority is to meet the criteria.",
+   "show": "My first priority is to meet the criteria.",
+   "zh": "我的第一優先是符合評分標準。",
+   "label": "接上一個字 From the last word",
+   "start": 0.25,
+   "end": 3.286
+  },
+  {
+   "i": 1,
+   "kind": "title",
+   "en": "Word 8. criteria.",
+   "show": "Word 8: criteria",
+   "zh": "標準；評分準則",
+   "label": "新單字 New word",
+   "start": 4.37,
+   "end": 7.411
+  },
+  {
+   "i": 2,
+   "kind": "word",
+   "en": "criteria. criteria.",
+   "show": "criteria",
+   "zh": "noun (plural; one = criterion) · C1 · 標準；評分準則",
+   "label": "跟著唸 Say it",
+   "start": 8.53,
+   "end": 11.761
+  },
+  {
+   "i": 3,
+   "kind": "what_is",
+   "en": "Criteria are things people look at in your work.",
+   "show": "Criteria are things people look at in your work.",
+   "zh": "標準是別人在你的作品裡會看的東西。",
+   "label": "① 它是什麼 What is it?",
+   "start": 12.85,
+   "end": 15.964
+  },
+  {
+   "i": 4,
+   "kind": "short",
+   "en": "In short: the things good work must have.",
+   "show": "the things good work must have",
+   "zh": "好作品必須有的東西",
+   "label": "② 簡單說 Say it short",
+   "start": 17.05,
+   "end": 20.2
+  },
+  {
+   "i": 5,
+   "kind": "logic",
+   "en": "If your work has them, it is good; if not, it is not good.",
+   "show": "If your work has them, it is good; if not, it is not good.",
+   "zh": "作品有符合就是好；沒有就不夠好。",
+   "label": "③ 怎麼用 How it works",
+   "start": 21.29,
+   "end": 25.898
+  },
+  {
+   "i": 6,
+   "kind": "ex1",
+   "en": "The teacher told us the criteria for a good story.",
+   "show": "The teacher told us the criteria for a good story.",
+   "zh": "老師告訴我們好故事的評分標準。",
+   "label": "例句 1 Example",
+   "start": 27.01,
+   "end": 30.181
+  },
+  {
+   "i": 7,
+   "kind": "ex2",
+   "en": "The criteria say I must elaborate on my ideas.",
+   "show": "The criteria say I must elaborate on my ideas.",
+   "zh": "評分標準說我必須詳細說明我的想法。",
+   "label": "例句 2 → 下一個字 elaborate",
+   "start": 31.29,
+   "end": 35.005
+  },
+  {
+   "i": 8,
+   "kind": "review",
+   "en": "Remember: criteria means the things good work must have.",
+   "show": "criteria = the things good work must have",
+   "zh": "好作品必須有的東西",
+   "label": "複習 Review",
+   "start": 36.09,
+   "end": 40.377
+  },
+  {
+   "i": 9,
+   "kind": "next",
+   "en": "Next word: elaborate.",
+   "show": "Next word: elaborate",
+   "zh": "下一個字：詳細說明",
+   "label": "下一個 Next",
+   "start": 41.49,
+   "end": 43.564
+  }
+ ]
+}

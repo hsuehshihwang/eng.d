@@ -1,0 +1,128 @@
+{
+ "id": "feedback",
+ "n": 6,
+ "word": "feedback",
+ "pos": "noun",
+ "cefr": "B2",
+ "cefr_source": "CEFR-J 1.5 (noun B2)",
+ "zh": "回饋；意見",
+ "video": "b2/06-feedback.mp4",
+ "vtt": "b2/06-feedback.vtt",
+ "duration": 41.45,
+ "next": "priority",
+ "prev": "submit",
+ "steps": {
+  "what_is": "Feedback is words about your work.",
+  "what_is_zh": "回饋是關於你作品的話。",
+  "short": "words, and they help you do better",
+  "short_zh": "一些話，能幫你做得更好",
+  "logic": "People tell you this so you can do better later.",
+  "logic_zh": "別人告訴你這些，讓你之後能做得更好。",
+  "ex1": "The teacher gave me feedback on my story.",
+  "ex1_zh": "老師針對我的故事給了我回饋。",
+  "ex2": "Good feedback shows me my first priority.",
+  "ex2_zh": "好的回饋讓我看到最優先要做的事。"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "kind": "link_in",
+   "en": "After I submit my work, my teacher gives me feedback.",
+   "show": "After I submit my work, my teacher gives me feedback.",
+   "zh": "我交出作業後，老師會給我回饋。",
+   "label": "接上一個字 From the last word",
+   "start": 0.25,
+   "end": 4.15
+  },
+  {
+   "i": 1,
+   "kind": "title",
+   "en": "Word 6. feedback.",
+   "show": "Word 6: feedback",
+   "zh": "回饋；意見",
+   "label": "新單字 New word",
+   "start": 5.25,
+   "end": 8.409
+  },
+  {
+   "i": 2,
+   "kind": "word",
+   "en": "feedback. feedback.",
+   "show": "feedback",
+   "zh": "noun · B2 · 回饋；意見",
+   "label": "跟著唸 Say it",
+   "start": 9.49,
+   "end": 12.432
+  },
+  {
+   "i": 3,
+   "kind": "what_is",
+   "en": "Feedback is words about your work.",
+   "show": "Feedback is words about your work.",
+   "zh": "回饋是關於你作品的話。",
+   "label": "① 它是什麼 What is it?",
+   "start": 13.53,
+   "end": 15.822
+  },
+  {
+   "i": 4,
+   "kind": "short",
+   "en": "In short: words, and they help you do better.",
+   "show": "words, and they help you do better",
+   "zh": "一些話，能幫你做得更好",
+   "label": "② 簡單說 Say it short",
+   "start": 16.93,
+   "end": 20.25
+  },
+  {
+   "i": 5,
+   "kind": "logic",
+   "en": "People tell you this so you can do better later.",
+   "show": "People tell you this so you can do better later.",
+   "zh": "別人告訴你這些，讓你之後能做得更好。",
+   "label": "③ 怎麼用 How it works",
+   "start": 21.33,
+   "end": 24.127
+  },
+  {
+   "i": 6,
+   "kind": "ex1",
+   "en": "The teacher gave me feedback on my story.",
+   "show": "The teacher gave me feedback on my story.",
+   "zh": "老師針對我的故事給了我回饋。",
+   "label": "例句 1 Example",
+   "start": 25.21,
+   "end": 27.905
+  },
+  {
+   "i": 7,
+   "kind": "ex2",
+   "en": "Good feedback shows me my first priority.",
+   "show": "Good feedback shows me my first priority.",
+   "zh": "好的回饋讓我看到最優先要做的事。",
+   "label": "例句 2 → 下一個字 priority",
+   "start": 29.01,
+   "end": 31.775
+  },
+  {
+   "i": 8,
+   "kind": "review",
+   "en": "Remember: feedback means words, and they help you do better.",
+   "show": "feedback = words, and they help you do better",
+   "zh": "一些話，能幫你做得更好",
+   "label": "複習 Review",
+   "start": 32.89,
+   "end": 37.243
+  },
+  {
+   "i": 9,
+   "kind": "next",
+   "en": "Next word: priority.",
+   "show": "Next word: priority",
+   "zh": "下一個字：優先事項",
+   "label": "下一個 Next",
+   "start": 38.33,
+   "end": 40.364
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "id": "collaborate",
+ "n": 10,
+ "word": "collaborate",
+ "pos": "verb",
+ "cefr": "C1",
+ "cefr_source": "Octanove C1/C2 Profile 1.0 (verb C1)",
+ "zh": "合作；協作",
+ "video": "c1/10-collaborate.mp4",
+ "vtt": "c1/10-collaborate.vtt",
+ "duration": 46.13,
+ "next": "deadline",
+ "prev": "elaborate",
+ "steps": {
+  "what_is": "To collaborate is to work together.",
+  "what_is_zh": "合作就是一起工作。",
+  "short": "work together on one thing",
+  "short_zh": "一起做同一件事",
+  "logic": "Each person does some of it, so the team can finish the big work.",
+  "logic_zh": "每個人做一部分，團隊就能完成大的工作。",
+  "ex1": "Our two schools collaborate on a music show.",
+  "ex1_zh": "我們兩所學校合作辦一場音樂表演。",
+  "ex2": "When we collaborate, we can meet the deadline.",
+  "ex2_zh": "當我們合作時，就能趕上截止日。"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "kind": "link_in",
+   "en": "To elaborate on hard ideas, we collaborate as a team.",
+   "show": "To elaborate on hard ideas, we collaborate as a team.",
+   "zh": "為了把困難的想法說清楚，我們以團隊合作。",
+   "label": "接上一個字 From the last word",
+   "start": 0.25,
+   "end": 4.247
+  },
+  {
+   "i": 1,
+   "kind": "title",
+   "en": "Word 10. collaborate.",
+   "show": "Word 10: collaborate",
+   "zh": "合作；協作",
+   "label": "新單字 New word",
+   "start": 5.33,
+   "end": 8.387
+  },
+  {
+   "i": 2,
+   "kind": "word",
+   "en": "collaborate. collaborate.",
+   "show": "collaborate",
+   "zh": "verb · C1 · 合作；協作",
+   "label": "跟著唸 Say it",
+   "start": 9.49,
+   "end": 12.604
+  },
+  {
+   "i": 3,
+   "kind": "what_is",
+   "en": "To collaborate is to work together.",
+   "show": "To collaborate is to work together.",
+   "zh": "合作就是一起工作。",
+   "label": "① 它是什麼 What is it?",
+   "start": 13.69,
+   "end": 15.943
+  },
+  {
+   "i": 4,
+   "kind": "short",
+   "en": "In short: work together on one thing.",
+   "show": "work together on one thing",
+   "zh": "一起做同一件事",
+   "label": "② 簡單說 Say it short",
+   "start": 17.05,
+   "end": 19.969
+  },
+  {
+   "i": 5,
+   "kind": "logic",
+   "en": "Each person does some of it, so the team can finish the big work.",
+   "show": "Each person does some of it, so the team can finish the big work.",
+   "zh": "每個人做一部分，團隊就能完成大的工作。",
+   "label": "③ 怎麼用 How it works",
+   "start": 21.05,
+   "end": 25.406
+  },
+  {
+   "i": 6,
+   "kind": "ex1",
+   "en": "Our two schools collaborate on a music show.",
+   "show": "Our two schools collaborate on a music show.",
+   "zh": "我們兩所學校合作辦一場音樂表演。",
+   "label": "例句 1 Example",
+   "start": 26.49,
+   "end": 29.456
+  },
+  {
+   "i": 7,
+   "kind": "ex2",
+   "en": "When we collaborate, we can meet the deadline.",
+   "show": "When we collaborate, we can meet the deadline.",
+   "zh": "當我們合作時，就能趕上截止日。",
+   "label": "例句 2 → 下一個字 deadline",
+   "start": 30.57,
+   "end": 33.633
+  },
+  {
+   "i": 8,
+   "kind": "review",
+   "en": "Remember: collaborate means work together on one thing.",
+   "show": "collaborate = work together on one thing",
+   "zh": "一起做同一件事",
+   "label": "複習 Review",
+   "start": 34.73,
+   "end": 38.603
+  },
+  {
+   "i": 9,
+   "kind": "next",
+   "en": "Next word: deadline, again. We are back at the start.",
+   "show": "Back to: deadline",
+   "zh": "下一個字：又回到截止日。我們回到起點了。",
+   "label": "回到起點 Back to the start",
+   "start": 39.69,
+   "end": 45.036
+  }
+ ]
+}

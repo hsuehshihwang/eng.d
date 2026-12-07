@@ -1,0 +1,128 @@
+{
+ "id": "submit",
+ "n": 5,
+ "word": "submit",
+ "pos": "verb",
+ "cefr": "B2",
+ "cefr_source": "CEFR-J 1.5 (verb B2)",
+ "zh": "提交；繳交",
+ "video": "b2/05-submit.mp4",
+ "vtt": "b2/05-submit.vtt",
+ "duration": 41.09,
+ "next": "feedback",
+ "prev": "progress",
+ "steps": {
+  "what_is": "To submit is to give your work to someone.",
+  "what_is_zh": "提交就是把你的作品交給某人。",
+  "short": "give your work in",
+  "short_zh": "把作品交出去",
+  "logic": "You give it to your teacher, so they can look at it.",
+  "logic_zh": "你把它交給老師，讓他們可以看。",
+  "ex1": "Please submit your assignment before the deadline.",
+  "ex1_zh": "請在截止日前繳交你的作業。",
+  "ex2": "After I submit my work, my teacher gives me feedback.",
+  "ex2_zh": "我交出作業後，老師會給我回饋。"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "kind": "link_in",
+   "en": "When I make good progress, I can submit my work early.",
+   "show": "When I make good progress, I can submit my work early.",
+   "zh": "當我進度很好時，我就能提早交作業。",
+   "label": "接上一個字 From the last word",
+   "start": 0.25,
+   "end": 4.095
+  },
+  {
+   "i": 1,
+   "kind": "title",
+   "en": "Word 5. submit.",
+   "show": "Word 5: submit",
+   "zh": "提交；繳交",
+   "label": "新單字 New word",
+   "start": 5.21,
+   "end": 8.25
+  },
+  {
+   "i": 2,
+   "kind": "word",
+   "en": "submit. submit.",
+   "show": "submit",
+   "zh": "verb · B2 · 提交；繳交",
+   "label": "跟著唸 Say it",
+   "start": 9.33,
+   "end": 12.221
+  },
+  {
+   "i": 3,
+   "kind": "what_is",
+   "en": "To submit is to give your work to someone.",
+   "show": "To submit is to give your work to someone.",
+   "zh": "提交就是把你的作品交給某人。",
+   "label": "① 它是什麼 What is it?",
+   "start": 13.33,
+   "end": 15.865
+  },
+  {
+   "i": 4,
+   "kind": "short",
+   "en": "In short: give your work in.",
+   "show": "give your work in",
+   "zh": "把作品交出去",
+   "label": "② 簡單說 Say it short",
+   "start": 16.97,
+   "end": 19.211
+  },
+  {
+   "i": 5,
+   "kind": "logic",
+   "en": "You give it to your teacher, so they can look at it.",
+   "show": "You give it to your teacher, so they can look at it.",
+   "zh": "你把它交給老師，讓他們可以看。",
+   "label": "③ 怎麼用 How it works",
+   "start": 20.33,
+   "end": 23.5
+  },
+  {
+   "i": 6,
+   "kind": "ex1",
+   "en": "Please submit your assignment before the deadline.",
+   "show": "Please submit your assignment before the deadline.",
+   "zh": "請在截止日前繳交你的作業。",
+   "label": "例句 1 Example",
+   "start": 24.61,
+   "end": 27.641
+  },
+  {
+   "i": 7,
+   "kind": "ex2",
+   "en": "After I submit my work, my teacher gives me feedback.",
+   "show": "After I submit my work, my teacher gives me feedback.",
+   "zh": "我交出作業後，老師會給我回饋。",
+   "label": "例句 2 → 下一個字 feedback",
+   "start": 28.73,
+   "end": 32.63
+  },
+  {
+   "i": 8,
+   "kind": "review",
+   "en": "Remember: submit means give your work in.",
+   "show": "submit = give your work in",
+   "zh": "把作品交出去",
+   "label": "複習 Review",
+   "start": 33.73,
+   "end": 36.787
+  },
+  {
+   "i": 9,
+   "kind": "next",
+   "en": "Next word: feedback.",
+   "show": "Next word: feedback",
+   "zh": "下一個字：回饋；意見",
+   "label": "下一個 Next",
+   "start": 37.89,
+   "end": 39.973
+  }
+ ]
+}

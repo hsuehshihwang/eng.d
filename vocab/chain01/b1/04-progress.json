@@ -1,0 +1,128 @@
+{
+ "id": "progress",
+ "n": 4,
+ "word": "progress",
+ "pos": "noun",
+ "cefr": "B1",
+ "cefr_source": "CEFR-J 1.5 (noun B1; verb B2)",
+ "zh": "進步；進度",
+ "video": "b1/04-progress.mp4",
+ "vtt": "b1/04-progress.vtt",
+ "duration": 41.61,
+ "next": "submit",
+ "prev": "outline",
+ "steps": {
+  "what_is": "Progress is a kind of change.",
+  "what_is_zh": "進步是一種改變。",
+  "short": "getting better every day",
+  "short_zh": "每天都變得更好",
+  "logic": "You do some more every day, so you come near the end.",
+  "logic_zh": "你每天多做一點，所以越來越接近終點。",
+  "ex1": "I make progress in my school work every week.",
+  "ex1_zh": "我的課業每週都有進步。",
+  "ex2": "When I make good progress, I can submit my work early.",
+  "ex2_zh": "當我進度很好時，我就能提早交作業。"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "kind": "link_in",
+   "en": "When I outline my work, I can see my progress.",
+   "show": "When I outline my work, I can see my progress.",
+   "zh": "當我替工作列出大綱，我就能看到自己的進度。",
+   "label": "接上一個字 From the last word",
+   "start": 0.25,
+   "end": 3.77
+  },
+  {
+   "i": 1,
+   "kind": "title",
+   "en": "Word 4. progress.",
+   "show": "Word 4: progress",
+   "zh": "進步；進度",
+   "label": "新單字 New word",
+   "start": 4.89,
+   "end": 7.972
+  },
+  {
+   "i": 2,
+   "kind": "word",
+   "en": "progress. progress.",
+   "show": "progress",
+   "zh": "noun · B1 · 進步；進度",
+   "label": "跟著唸 Say it",
+   "start": 9.09,
+   "end": 12.125
+  },
+  {
+   "i": 3,
+   "kind": "what_is",
+   "en": "Progress is a kind of change.",
+   "show": "Progress is a kind of change.",
+   "zh": "進步是一種改變。",
+   "label": "① 它是什麼 What is it?",
+   "start": 13.21,
+   "end": 15.367
+  },
+  {
+   "i": 4,
+   "kind": "short",
+   "en": "In short: getting better every day.",
+   "show": "getting better every day",
+   "zh": "每天都變得更好",
+   "label": "② 簡單說 Say it short",
+   "start": 16.45,
+   "end": 19.135
+  },
+  {
+   "i": 5,
+   "kind": "logic",
+   "en": "You do some more every day, so you come near the end.",
+   "show": "You do some more every day, so you come near the end.",
+   "zh": "你每天多做一點，所以越來越接近終點。",
+   "label": "③ 怎麼用 How it works",
+   "start": 20.25,
+   "end": 23.72
+  },
+  {
+   "i": 6,
+   "kind": "ex1",
+   "en": "I make progress in my school work every week.",
+   "show": "I make progress in my school work every week.",
+   "zh": "我的課業每週都有進步。",
+   "label": "例句 1 Example",
+   "start": 24.81,
+   "end": 27.798
+  },
+  {
+   "i": 7,
+   "kind": "ex2",
+   "en": "When I make good progress, I can submit my work early.",
+   "show": "When I make good progress, I can submit my work early.",
+   "zh": "當我進度很好時，我就能提早交作業。",
+   "label": "例句 2 → 下一個字 submit",
+   "start": 28.89,
+   "end": 32.735
+  },
+  {
+   "i": 8,
+   "kind": "review",
+   "en": "Remember: progress means getting better every day.",
+   "show": "progress = getting better every day",
+   "zh": "每天都變得更好",
+   "label": "複習 Review",
+   "start": 33.85,
+   "end": 37.444
+  },
+  {
+   "i": 9,
+   "kind": "next",
+   "en": "Next word: submit.",
+   "show": "Next word: submit",
+   "zh": "下一個字：提交；繳交",
+   "label": "下一個 Next",
+   "start": 38.53,
+   "end": 40.515
+  }
+ ]
+}
