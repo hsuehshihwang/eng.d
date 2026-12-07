@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121417">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="eng.d AB">
 <title>AB 複讀練習器</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){});}</script>
 <style>
 :root{--bg:#fff;--sub:#f5f6f8;--tx:#1b1d21;--tx2:#5f6670;--bd:#d9dde3;--ac:#1d6fe8;--acs:#e8f0fd}
 @media (prefers-color-scheme:dark){:root{--bg:#121417;--sub:#1c1f24;--tx:#e9ebee;--tx2:#9aa3ad;--bd:#343a42;--ac:#5b9cff;--acs:#1c2a40}}
@@ -44,6 +53,9 @@ body.hide-zh .lb .zh{display:none}
 .repo-item{width:100%;max-width:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;text-align:left;white-space:normal;height:auto}
 .repo-item .nm{flex:1 1 160px;min-width:0;overflow-wrap:anywhere}
 .repo-item .tag{color:var(--tx2);font-size:12px}
+.repo-item .off{flex:1 1 100%;color:var(--ac);font-size:12px;font-weight:700}
+.install-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ios-hint{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 0;max-width:100%}
 .repo-item.on{background:var(--acs);border-color:var(--ac);color:var(--ac)}
 #minibar{
   display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;max-width:100%;
@@ -125,7 +137,8 @@ body.has-minibar .sec{scroll-margin-bottom:calc(var(--minibar-h, 132px) + 12px)}
 <main>
 <h1>AB 複讀練習器</h1>
 <div class="sub">載入本機音檔／影片或 YouTube，設定 A、B 點反覆播放、切換速度，並把句子存成段落逐句練習。</div>
-<div class="sub"><a href="../">回首頁</a></div>
+<div class="sub install-row"><a href="../">回首頁</a> <button type="button" id="installApp" class="hide">安裝 App</button></div>
+<p id="iosHint" class="hint ios-hint hide">按分享 → 加入主畫面 <button type="button" id="iosHintClose">關閉</button></p>
 
 <h2>內建媒體</h2>
 <div class="box" id="repoBox">
@@ -726,6 +739,7 @@ function renderRepoList(){
     var h=document.createElement("div");h.className="repo-dir";h.textContent=dirLabel(g.dir);wrap.appendChild(h);
     (g.items||[]).forEach(function(item){
       var b=document.createElement("button");b.type="button";b.className="repo-item"+(S.src&&S.src.repoPath===item.path?" on":"");
+      b.setAttribute("data-path", item.path);
       var nm=document.createElement("span");nm.className="nm";nm.textContent=(item.kind==="video"?"影片":"音檔")+" · "+item.name;
       var tag=document.createElement("span");tag.className="tag";tag.textContent=(item.subtitle||item.zh)?"有字幕":"無字幕";
       b.appendChild(nm);b.appendChild(tag);
@@ -734,6 +748,21 @@ function renderRepoList(){
     });
     box.appendChild(wrap);
   });
+  markOffline();
+}
+var MEDIA_CACHE_NAME="abplayer-media-v1";
+function markOffline(){
+  if(!window.caches||!document.querySelector(".repo-item[data-path]"))return;
+  caches.open(MEDIA_CACHE_NAME).then(function(cache){
+    Array.prototype.forEach.call(document.querySelectorAll(".repo-item[data-path]"), function(b){
+      var url=new URL(mediaUrl(b.getAttribute("data-path")), location.href).href;
+      cache.match(url).then(function(res){
+        var tag=b.querySelector(".off");
+        if(res&&res.ok){if(!tag){tag=document.createElement("span");tag.className="off";tag.textContent="已可離線";b.appendChild(tag);}}
+        else if(tag)tag.remove();
+      });
+    });
+  }).catch(function(){});
 }
 function updateRepoHint(){
   var h=$("repoHint"),b=$("repoRestore");
@@ -893,7 +922,33 @@ function watchMini(){
   }
   onMiniScroll();
 }
+function standaloneApp(){return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;}
+function setupInstall(){
+  var btn=$("installApp"), hint=$("iosHint");
+  if(standaloneApp()){if(btn)btn.classList.add("hide");if(hint)hint.classList.add("hide");return;}
+  var deferred=null;
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferred=e;
+    if(btn&&!standaloneApp())btn.classList.remove("hide");
+  });
+  window.addEventListener("appinstalled", function(){deferred=null;if(btn)btn.classList.add("hide");});
+  if(btn)btn.onclick=function(){
+    if(!deferred)return;
+    var prompt=deferred;deferred=null;
+    prompt.prompt();
+    prompt.userChoice.then(function(){if(btn)btn.classList.add("hide");});
+  };
+  var ua=navigator.userAgent||"";
+  var iOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  var safari=/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|Chrome|Android/.test(ua);
+  if(iOS&&safari&&hint&&!sget("abrep:iosHintOff"))hint.classList.remove("hide");
+  var close=$("iosHintClose");
+  if(close)close.onclick=function(){sset("abrep:iosHintOff",1);if(hint)hint.classList.add("hide");};
+  if(navigator.serviceWorker)navigator.serviceWorker.ready.then(function(){setTimeout(markOffline,400);}).catch(function(){});
+}
 function bootRepoMedia(){
+  setupInstall();
   if($("miniPrev"))$("miniPrev").onclick=function(){stepSec(-1);};
   if($("miniNext"))$("miniNext").onclick=function(){stepSec(1);};
   if($("miniPlay"))$("miniPlay").onclick=toggle;
