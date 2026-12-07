@@ -729,6 +729,20 @@ function findRepo(path){var g=(REPO&&REPO.groups)||[],i,j,items;for(i=0;i<g.leng
 function sdel(k){try{if(LS)LS.removeItem(k);}catch(e){}if(S.mem)delete S.mem[k];}
 function markRepoOverride(){if(S._applyingRepo)return;if(S.src&&S.src.repoPath){sset("abrep:override:"+S.src.key,1);updateRepoHint();}}
 function dirLabel(dir){return dir?dir:"（根目錄）";}
+function prettyTitle(filename){
+  var base=String(filename).replace(/\.(mp3|m4a|wav|ogg|mp4|webm)$/i,"");
+  var small={the:1,a:1,an:1,and:1,of:1,at:1,in:1,on:1,by:1,before:1,for:1,to:1,or:1};
+  var parts=base.split("-").filter(Boolean);
+  if(parts.length<2)return base.charAt(0).toUpperCase()+base.slice(1);
+  return parts.map(function(w,i){
+    var low=w.toLowerCase();
+    if(low==="qa")return "QA";
+    if(low==="mrt")return "MRT";
+    if(/^\d+$/.test(low))return w;
+    if(i>0&&small[low])return low;
+    return low.charAt(0).toUpperCase()+low.slice(1);
+  }).join(" ");
+}
 function renderRepoList(){
   var box=$("repoList");if(!box||!REPO)return;
   box.textContent="";
@@ -740,7 +754,7 @@ function renderRepoList(){
     (g.items||[]).forEach(function(item){
       var b=document.createElement("button");b.type="button";b.className="repo-item"+(S.src&&S.src.repoPath===item.path?" on":"");
       b.setAttribute("data-path", item.path);
-      var nm=document.createElement("span");nm.className="nm";nm.textContent=(item.kind==="video"?"影片":"音檔")+" · "+item.name;
+      var nm=document.createElement("span");nm.className="nm";nm.textContent=(item.kind==="video"?"影片":"音檔")+" · "+prettyTitle(item.name);nm.title=item.name;
       var tag=document.createElement("span");tag.className="tag";tag.textContent=(item.subtitle||item.zh)?"有字幕":"無字幕";
       b.appendChild(nm);b.appendChild(tag);
       b.onclick=function(){openRepo(item);};
