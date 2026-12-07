@@ -11,6 +11,8 @@
   <nav class="tabs" aria-label="分頁">
     <a href="../">首頁 Home</a>
     <a href="./" aria-current="page">單字 Vocab</a>
+    <a href="chain01/">單字鏈 01</a>
+    <a href="chain02/">單字鏈 02</a>
   </nav>
   <header>
     <p class="kicker">Vocab · 單字鏈</p>
@@ -24,20 +26,30 @@
         <b>開始播放 ▶</b>
         <span>4 個 B1 · 3 個 B2 · 3 個 C1，最後一個字會接回第一個字。</span>
       </a>
-      <div id="chips" class="chips" aria-label="單字"></div>
+      <div id="chips01" class="chips" aria-label="單字"></div>
+    </section>
+    <section class="card">
+      <h2>單字鏈 02：面試 <small style="color:var(--muted);font-weight:400">Job interview chain</small></h2>
+      <a class="big-link" href="chain02/">
+        <b>開始播放 ▶</b>
+        <span>4 個 B1 · 3 個 B2 · 3 個 C1，最後一個字會接回第一個字。適合練習工作面試。</span>
+      </a>
+      <div id="chips02" class="chips" aria-label="單字"></div>
     </section>
   </div>
-  <p class="foot">之後的新單字鏈會放在 <code>vocab/chain02/</code>、<code>vocab/chain03/</code>…，在這頁多加一張卡片就好。</p>
+  <p class="foot">之後的新單字鏈會放在 <code>vocab/chain03/</code>、<code>vocab/chain04/</code>…，在這頁多加一張卡片就好。</p>
 </div>
 <script>
-fetch("chain01/chain.json?v=1").then(function(r){return r.json();}).then(function(c){
-  var box=document.getElementById("chips");
-  c.words.forEach(function(w){
-    var a=document.createElement("a");a.className="chip";a.href="chain01/#"+w.id;a.style.textDecoration="none";a.style.color="inherit";
-    a.innerHTML='<span class="lv '+w.cefr+'">'+w.cefr+'</span>'+w.word;
-    box.appendChild(a);
-  });
-}).catch(function(){});
+["01","02"].forEach(function(n){
+  fetch("chain"+n+"/chain.json?v=1").then(function(r){return r.json();}).then(function(c){
+    var box=document.getElementById("chips"+n);
+    c.words.forEach(function(w){
+      var a=document.createElement("a");a.className="chip";a.href="chain"+n+"/#"+w.id;a.style.textDecoration="none";a.style.color="inherit";
+      a.innerHTML='<span class="lv '+w.cefr+'">'+w.cefr+'</span>'+w.word;
+      box.appendChild(a);
+    });
+  }).catch(function(){});
+});
 </script>
 </body>
 </html>

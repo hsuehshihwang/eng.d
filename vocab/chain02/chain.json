@@ -1,0 +1,1277 @@
+{
+ "chain": "chain02",
+ "title": "單字鏈 02：面試 Job interview chain",
+ "voice": "en-US-JennyNeural -20%",
+ "words": [
+  {
+   "id": "weakness",
+   "n": 1,
+   "word": "weakness",
+   "pos": "noun",
+   "cefr": "B1",
+   "cefr_source": "CEFR-J 1.5 (noun B1)",
+   "zh": "弱點；缺點",
+   "video": "b1/01-weakness.mp4",
+   "vtt": "b1/01-weakness.vtt",
+   "duration": 37.05,
+   "next": "adapt",
+   "prev": null,
+   "steps": {
+    "what_is": "A weakness is a thing you cannot do well.",
+    "what_is_zh": "弱點是一件你還做不好的事。",
+    "short": "a thing you cannot do well",
+    "short_zh": "一件你做不好的事",
+    "logic": "You know it, so you can work on it and get better.",
+    "logic_zh": "你知道它，所以可以努力改善，變得更好。",
+    "ex1": "My weakness is that I forget small things.",
+    "ex1_zh": "我的弱點是會忘記小事情。",
+    "ex2": "I know my weakness, so I learn to adapt.",
+    "ex2_zh": "我知道自己的弱點，所以我學著去調整適應。"
+   },
+   "sentences": [
+    {
+     "i": 0,
+     "kind": "title",
+     "en": "Word 1. weakness.",
+     "show": "Word 1: weakness",
+     "zh": "弱點；缺點",
+     "label": "新單字 New word",
+     "start": 0.25,
+     "end": 3.176
+    },
+    {
+     "i": 1,
+     "kind": "word",
+     "en": "weakness. weakness.",
+     "show": "weakness",
+     "zh": "noun · B1 · 弱點；缺點",
+     "label": "跟著唸 Say it",
+     "start": 4.29,
+     "end": 7.24
+    },
+    {
+     "i": 2,
+     "kind": "what_is",
+     "en": "A weakness is a thing you cannot do well.",
+     "show": "A weakness is a thing you cannot do well.",
+     "zh": "弱點是一件你還做不好的事。",
+     "label": "① 它是什麼 What is it?",
+     "start": 8.33,
+     "end": 10.938
+    },
+    {
+     "i": 3,
+     "kind": "short",
+     "en": "In short: a thing you cannot do well.",
+     "show": "a thing you cannot do well",
+     "zh": "一件你做不好的事",
+     "label": "② 簡單說 Say it short",
+     "start": 12.05,
+     "end": 14.767
+    },
+    {
+     "i": 4,
+     "kind": "logic",
+     "en": "You know it, so you can work on it and get better.",
+     "show": "You know it, so you can work on it and get better.",
+     "zh": "你知道它，所以可以努力改善，變得更好。",
+     "label": "③ 怎麼用 How it works",
+     "start": 15.85,
+     "end": 18.981
+    },
+    {
+     "i": 5,
+     "kind": "ex1",
+     "en": "My weakness is that I forget small things.",
+     "show": "My weakness is that I forget small things.",
+     "zh": "我的弱點是會忘記小事情。",
+     "label": "例句 1 Example",
+     "start": 20.09,
+     "end": 23.035
+    },
+    {
+     "i": 6,
+     "kind": "ex2",
+     "en": "I know my weakness, so I learn to adapt.",
+     "show": "I know my weakness, so I learn to adapt.",
+     "zh": "我知道自己的弱點，所以我學著去調整適應。",
+     "label": "例句 2 → 下一個字 adapt",
+     "start": 24.13,
+     "end": 27.185
+    },
+    {
+     "i": 7,
+     "kind": "review",
+     "en": "Remember: weakness. a thing you cannot do well.",
+     "show": "weakness = a thing you cannot do well",
+     "zh": "一件你做不好的事",
+     "label": "複習 Review",
+     "start": 28.29,
+     "end": 32.927
+    },
+    {
+     "i": 8,
+     "kind": "next",
+     "en": "Now we learn: adapt.",
+     "show": "Now: adapt",
+     "zh": "下一個字：適應；調整",
+     "label": "接著學 Now",
+     "start": 34.01,
+     "end": 35.953
+    }
+   ]
+  },
+  {
+   "id": "adapt",
+   "n": 2,
+   "word": "adapt",
+   "pos": "verb",
+   "cefr": "B1",
+   "cefr_source": "CEFR-J 1.5 (verb B1)",
+   "zh": "適應；調整",
+   "video": "b1/02-adapt.mp4",
+   "vtt": "b1/02-adapt.vtt",
+   "duration": 42.77,
+   "next": "resolve",
+   "prev": "weakness",
+   "steps": {
+    "what_is": "To adapt is to change for something new.",
+    "what_is_zh": "適應就是為了新的事物而改變。",
+    "short": "change for a new place or plan",
+    "short_zh": "為了新地方或新計畫而改變",
+    "logic": "The place or plan is new, so you change to do well in it.",
+    "logic_zh": "地方或計畫是新的，所以你改變自己，好在其中做得好。",
+    "ex1": "She can adapt to a new school fast.",
+    "ex1_zh": "她能很快適應新學校。",
+    "ex2": "When the plan changes, I adapt and resolve the problem.",
+    "ex2_zh": "當計畫改變時，我會調整並解決問題。"
+   },
+   "sentences": [
+    {
+     "i": 0,
+     "kind": "link_in",
+     "en": "I know my weakness, so I learn to adapt.",
+     "show": "I know my weakness, so I learn to adapt.",
+     "zh": "我知道自己的弱點，所以我學著去調整適應。",
+     "label": "接上一個字 From the last word",
+     "start": 0.25,
+     "end": 3.305
+    },
+    {
+     "i": 1,
+     "kind": "title",
+     "en": "Word 2. adapt.",
+     "show": "Word 2: adapt",
+     "zh": "適應；調整",
+     "label": "新單字 New word",
+     "start": 4.41,
+     "end": 7.21
+    },
+    {
+     "i": 2,
+     "kind": "word",
+     "en": "adapt. adapt.",
+     "show": "adapt",
+     "zh": "verb · B1 · 適應；調整",
+     "label": "跟著唸 Say it",
+     "start": 8.29,
+     "end": 10.932
+    },
+    {
+     "i": 3,
+     "kind": "what_is",
+     "en": "To adapt is to change for something new.",
+     "show": "To adapt is to change for something new.",
+     "zh": "適應就是為了新的事物而改變。",
+     "label": "① 它是什麼 What is it?",
+     "start": 12.05,
+     "end": 14.682
+    },
+    {
+     "i": 4,
+     "kind": "short",
+     "en": "In short: change for a new place or plan.",
+     "show": "change for a new place or plan",
+     "zh": "為了新地方或新計畫而改變",
+     "label": "② 簡單說 Say it short",
+     "start": 15.77,
+     "end": 18.944
+    },
+    {
+     "i": 5,
+     "kind": "logic",
+     "en": "The place or plan is new, so you change to do well in it.",
+     "show": "The place or plan is new, so you change to do well in it.",
+     "zh": "地方或計畫是新的，所以你改變自己，好在其中做得好。",
+     "label": "③ 怎麼用 How it works",
+     "start": 20.05,
+     "end": 23.956
+    },
+    {
+     "i": 6,
+     "kind": "ex1",
+     "en": "She can adapt to a new school fast.",
+     "show": "She can adapt to a new school fast.",
+     "zh": "她能很快適應新學校。",
+     "label": "例句 1 Example",
+     "start": 25.05,
+     "end": 27.732
+    },
+    {
+     "i": 7,
+     "kind": "ex2",
+     "en": "When the plan changes, I adapt and resolve the problem.",
+     "show": "When the plan changes, I adapt and resolve the problem.",
+     "zh": "當計畫改變時，我會調整並解決問題。",
+     "label": "例句 2 → 下一個字 resolve",
+     "start": 28.85,
+     "end": 32.533
+    },
+    {
+     "i": 8,
+     "kind": "review",
+     "en": "Remember: adapt. change for a new place or plan.",
+     "show": "adapt = change for a new place or plan",
+     "zh": "為了新地方或新計畫而改變",
+     "label": "複習 Review",
+     "start": 33.65,
+     "end": 38.573
+    },
+    {
+     "i": 9,
+     "kind": "next",
+     "en": "Now we learn: resolve.",
+     "show": "Now: resolve",
+     "zh": "下一個字：解決（問題）",
+     "label": "接著學 Now",
+     "start": 39.69,
+     "end": 41.685
+    }
+   ]
+  },
+  {
+   "id": "resolve",
+   "n": 3,
+   "word": "resolve",
+   "pos": "verb",
+   "cefr": "B1",
+   "cefr_source": "CEFR-J 1.5 (verb B1)",
+   "zh": "解決（問題）",
+   "video": "b1/03-resolve.mp4",
+   "vtt": "b1/03-resolve.vtt",
+   "duration": 42.49,
+   "next": "deliver",
+   "prev": "adapt",
+   "steps": {
+    "what_is": "To resolve is to make a problem go away.",
+    "what_is_zh": "解決就是讓問題消失。",
+    "short": "make a problem go away",
+    "short_zh": "讓問題消失",
+    "logic": "You work on the problem, so it is not a problem any more.",
+    "logic_zh": "你處理這個問題，它就不再是問題了。",
+    "ex1": "We met and resolved the problem in one hour.",
+    "ex1_zh": "我們開會，一個小時就解決了問題。",
+    "ex2": "When we resolve problems fast, we can deliver on time.",
+    "ex2_zh": "當我們很快解決問題，就能準時交付。"
+   },
+   "sentences": [
+    {
+     "i": 0,
+     "kind": "link_in",
+     "en": "When the plan changes, I adapt and resolve the problem.",
+     "show": "When the plan changes, I adapt and resolve the problem.",
+     "zh": "當計畫改變時，我會調整並解決問題。",
+     "label": "接上一個字 From the last word",
+     "start": 0.25,
+     "end": 3.933
+    },
+    {
+     "i": 1,
+     "kind": "title",
+     "en": "Word 3. resolve.",
+     "show": "Word 3: resolve",
+     "zh": "解決（問題）",
+     "label": "新單字 New word",
+     "start": 5.05,
+     "end": 7.913
+    },
+    {
+     "i": 2,
+     "kind": "word",
+     "en": "resolve. resolve.",
+     "show": "resolve",
+     "zh": "verb · B1 · 解決（問題）",
+     "label": "跟著唸 Say it",
+     "start": 9.01,
+     "end": 11.772
+    },
+    {
+     "i": 3,
+     "kind": "what_is",
+     "en": "To resolve is to make a problem go away.",
+     "show": "To resolve is to make a problem go away.",
+     "zh": "解決就是讓問題消失。",
+     "label": "① 它是什麼 What is it?",
+     "start": 12.89,
+     "end": 15.484
+    },
+    {
+     "i": 4,
+     "kind": "short",
+     "en": "In short: make a problem go away.",
+     "show": "make a problem go away",
+     "zh": "讓問題消失",
+     "label": "② 簡單說 Say it short",
+     "start": 16.57,
+     "end": 19.245
+    },
+    {
+     "i": 5,
+     "kind": "logic",
+     "en": "You work on the problem, so it is not a problem any more.",
+     "show": "You work on the problem, so it is not a problem any more.",
+     "zh": "你處理這個問題，它就不再是問題了。",
+     "label": "③ 怎麼用 How it works",
+     "start": 20.33,
+     "end": 24.072
+    },
+    {
+     "i": 6,
+     "kind": "ex1",
+     "en": "We met and resolved the problem in one hour.",
+     "show": "We met and resolved the problem in one hour.",
+     "zh": "我們開會，一個小時就解決了問題。",
+     "label": "例句 1 Example",
+     "start": 25.17,
+     "end": 27.854
+    },
+    {
+     "i": 7,
+     "kind": "ex2",
+     "en": "When we resolve problems fast, we can deliver on time.",
+     "show": "When we resolve problems fast, we can deliver on time.",
+     "zh": "當我們很快解決問題，就能準時交付。",
+     "label": "例句 2 → 下一個字 deliver",
+     "start": 28.97,
+     "end": 32.883
+    },
+    {
+     "i": 8,
+     "kind": "review",
+     "en": "Remember: resolve. make a problem go away.",
+     "show": "resolve = make a problem go away",
+     "zh": "讓問題消失",
+     "label": "複習 Review",
+     "start": 33.97,
+     "end": 38.391
+    },
+    {
+     "i": 9,
+     "kind": "next",
+     "en": "Now we learn: deliver.",
+     "show": "Now: deliver",
+     "zh": "下一個字：交付；送達",
+     "label": "接著學 Now",
+     "start": 39.49,
+     "end": 41.409
+    }
+   ]
+  },
+  {
+   "id": "deliver",
+   "n": 4,
+   "word": "deliver",
+   "pos": "verb",
+   "cefr": "B1",
+   "cefr_source": "CEFR-J 1.5 (verb B1)",
+   "zh": "交付；送達",
+   "video": "b1/04-deliver.mp4",
+   "vtt": "b1/04-deliver.vtt",
+   "duration": 42.69,
+   "next": "expectation",
+   "prev": "resolve",
+   "steps": {
+    "what_is": "To deliver is to give something to a person.",
+    "what_is_zh": "交付就是把東西給某個人。",
+    "short": "give it to them on time",
+    "short_zh": "準時把它交給對方",
+    "logic": "You finish the work and give it, so they can use it.",
+    "logic_zh": "你做完工作並交給對方，讓他們可以使用。",
+    "ex1": "The man will deliver the bag to my home.",
+    "ex1_zh": "那位先生會把袋子送到我家。",
+    "ex2": "We deliver good work, so we meet your expectations.",
+    "ex2_zh": "我們交付好的成果，所以符合您的期待。"
+   },
+   "sentences": [
+    {
+     "i": 0,
+     "kind": "link_in",
+     "en": "When we resolve problems fast, we can deliver on time.",
+     "show": "When we resolve problems fast, we can deliver on time.",
+     "zh": "當我們很快解決問題，就能準時交付。",
+     "label": "接上一個字 From the last word",
+     "start": 0.25,
+     "end": 4.163
+    },
+    {
+     "i": 1,
+     "kind": "title",
+     "en": "Word 4. deliver.",
+     "show": "Word 4: deliver",
+     "zh": "交付；送達",
+     "label": "新單字 New word",
+     "start": 5.25,
+     "end": 8.161
+    },
+    {
+     "i": 2,
+     "kind": "word",
+     "en": "deliver. deliver.",
+     "show": "deliver",
+     "zh": "verb · B1 · 交付；送達",
+     "label": "跟著唸 Say it",
+     "start": 9.25,
+     "end": 11.96
+    },
+    {
+     "i": 3,
+     "kind": "what_is",
+     "en": "To deliver is to give something to a person.",
+     "show": "To deliver is to give something to a person.",
+     "zh": "交付就是把東西給某個人。",
+     "label": "① 它是什麼 What is it?",
+     "start": 13.05,
+     "end": 15.845
+    },
+    {
+     "i": 4,
+     "kind": "short",
+     "en": "In short: give it to them on time.",
+     "show": "give it to them on time",
+     "zh": "準時把它交給對方",
+     "label": "② 簡單說 Say it short",
+     "start": 16.93,
+     "end": 19.494
+    },
+    {
+     "i": 5,
+     "kind": "logic",
+     "en": "You finish the work and give it, so they can use it.",
+     "show": "You finish the work and give it, so they can use it.",
+     "zh": "你做完工作並交給對方，讓他們可以使用。",
+     "label": "③ 怎麼用 How it works",
+     "start": 20.61,
+     "end": 23.966
+    },
+    {
+     "i": 6,
+     "kind": "ex1",
+     "en": "The man will deliver the bag to my home.",
+     "show": "The man will deliver the bag to my home.",
+     "zh": "那位先生會把袋子送到我家。",
+     "label": "例句 1 Example",
+     "start": 25.05,
+     "end": 27.549
+    },
+    {
+     "i": 7,
+     "kind": "ex2",
+     "en": "We deliver good work, so we meet your expectations.",
+     "show": "We deliver good work, so we meet your expectations.",
+     "zh": "我們交付好的成果，所以符合您的期待。",
+     "label": "例句 2 → 下一個字 expectation",
+     "start": 28.65,
+     "end": 32.6
+    },
+    {
+     "i": 8,
+     "kind": "review",
+     "en": "Remember: deliver. give it to them on time.",
+     "show": "deliver = give it to them on time",
+     "zh": "準時把它交給對方",
+     "label": "複習 Review",
+     "start": 33.69,
+     "end": 38.043
+    },
+    {
+     "i": 9,
+     "kind": "next",
+     "en": "Now we learn: expectation.",
+     "show": "Now: expectation",
+     "zh": "下一個字：期待；預期",
+     "label": "接著學 Now",
+     "start": 39.13,
+     "end": 41.581
+    }
+   ]
+  },
+  {
+   "id": "expectation",
+   "n": 5,
+   "word": "expectation",
+   "pos": "noun",
+   "cefr": "B2",
+   "cefr_source": "CEFR-J 1.5 (noun B2)",
+   "zh": "期待；預期",
+   "video": "b2/05-expectation.mp4",
+   "vtt": "b2/05-expectation.vtt",
+   "duration": 47.25,
+   "next": "initiative",
+   "prev": "deliver",
+   "steps": {
+    "what_is": "An expectation is what you think will happen.",
+    "what_is_zh": "期待是你認為會發生的事。",
+    "short": "what you think will happen",
+    "short_zh": "你認為會發生的事",
+    "logic": "You think it will be good, so you wait for it.",
+    "logic_zh": "你覺得它會很好，所以等著它。",
+    "ex1": "The game was better than my expectations.",
+    "ex1_zh": "這場比賽比我預期的更好。",
+    "ex2": "My teacher has high expectations, and I do more. That shows initiative.",
+    "ex2_zh": "老師的期待很高，而我做得更多。這就是主動性。"
+   },
+   "sentences": [
+    {
+     "i": 0,
+     "kind": "link_in",
+     "en": "We deliver good work, so we meet your expectations.",
+     "show": "We deliver good work, so we meet your expectations.",
+     "zh": "我們交付好的成果，所以符合您的期待。",
+     "label": "接上一個字 From the last word",
+     "start": 0.25,
+     "end": 4.2
+    },
+    {
+     "i": 1,
+     "kind": "title",
+     "en": "Word 5. expectation.",
+     "show": "Word 5: expectation",
+     "zh": "期待；預期",
+     "label": "新單字 New word",
+     "start": 5.29,
+     "end": 8.755
+    },
+    {
+     "i": 2,
+     "kind": "word",
+     "en": "expectation. expectation.",
+     "show": "expectation",
+     "zh": "noun · B2 · 期待；預期",
+     "label": "跟著唸 Say it",
+     "start": 9.85,
+     "end": 13.562
+    },
+    {
+     "i": 3,
+     "kind": "what_is",
+     "en": "An expectation is what you think will happen.",
+     "show": "An expectation is what you think will happen.",
+     "zh": "期待是你認為會發生的事。",
+     "label": "① 它是什麼 What is it?",
+     "start": 14.65,
+     "end": 17.61
+    },
+    {
+     "i": 4,
+     "kind": "short",
+     "en": "In short: what you think will happen.",
+     "show": "what you think will happen",
+     "zh": "你認為會發生的事",
+     "label": "② 簡單說 Say it short",
+     "start": 18.73,
+     "end": 21.355
+    },
+    {
+     "i": 5,
+     "kind": "logic",
+     "en": "You think it will be good, so you wait for it.",
+     "show": "You think it will be good, so you wait for it.",
+     "zh": "你覺得它會很好，所以等著它。",
+     "label": "③ 怎麼用 How it works",
+     "start": 22.45,
+     "end": 25.516
+    },
+    {
+     "i": 6,
+     "kind": "ex1",
+     "en": "The game was better than my expectations.",
+     "show": "The game was better than my expectations.",
+     "zh": "這場比賽比我預期的更好。",
+     "label": "例句 1 Example",
+     "start": 26.61,
+     "end": 29.487
+    },
+    {
+     "i": 7,
+     "kind": "ex2",
+     "en": "My teacher has high expectations, and I do more. That shows initiative.",
+     "show": "My teacher has high expectations, and I do more. That shows initiative.",
+     "zh": "老師的期待很高，而我做得更多。這就是主動性。",
+     "label": "例句 2 → 下一個字 initiative",
+     "start": 30.57,
+     "end": 36.868
+    },
+    {
+     "i": 8,
+     "kind": "review",
+     "en": "Remember: expectation. what you think will happen.",
+     "show": "expectation = what you think will happen",
+     "zh": "你認為會發生的事",
+     "label": "複習 Review",
+     "start": 37.97,
+     "end": 42.843
+    },
+    {
+     "i": 9,
+     "kind": "next",
+     "en": "Now we learn: initiative.",
+     "show": "Now: initiative",
+     "zh": "下一個字：主動性；主動積極",
+     "label": "接著學 Now",
+     "start": 43.93,
+     "end": 46.141
+    }
+   ]
+  },
+  {
+   "id": "initiative",
+   "n": 6,
+   "word": "initiative",
+   "pos": "noun",
+   "cefr": "B2",
+   "cefr_source": "CEFR-J 1.5 (noun B2)",
+   "zh": "主動性；主動積極",
+   "video": "b2/06-initiative.mp4",
+   "vtt": "b2/06-initiative.vtt",
+   "duration": 47.53,
+   "next": "dedication",
+   "prev": "expectation",
+   "steps": {
+    "what_is": "Initiative is when you start work and no one asks you.",
+    "what_is_zh": "主動性是沒有人要求你，你就自己開始做事。",
+    "short": "start, and no one asks you",
+    "short_zh": "開始做，而且沒人要求你",
+    "logic": "No one tells you to do it, but you see the work and you do it.",
+    "logic_zh": "沒有人叫你做，但你看到工作就去做。",
+    "ex1": "She took the initiative and cleaned the room.",
+    "ex1_zh": "她主動把房間打掃乾淨。",
+    "ex2": "Her initiative shows her dedication to the work.",
+    "ex2_zh": "她的主動性顯示了她對工作的投入。"
+   },
+   "sentences": [
+    {
+     "i": 0,
+     "kind": "link_in",
+     "en": "My teacher has high expectations, and I do more. That shows initiative.",
+     "show": "My teacher has high expectations, and I do more. That shows initiative.",
+     "zh": "老師的期待很高，而我做得更多。這就是主動性。",
+     "label": "接上一個字 From the last word",
+     "start": 0.25,
+     "end": 6.548
+    },
+    {
+     "i": 1,
+     "kind": "title",
+     "en": "Word 6. initiative.",
+     "show": "Word 6: initiative",
+     "zh": "主動性；主動積極",
+     "label": "新單字 New word",
+     "start": 7.65,
+     "end": 10.907
+    },
+    {
+     "i": 2,
+     "kind": "word",
+     "en": "initiative. initiative.",
+     "show": "initiative",
+     "zh": "noun · B2 · 主動性；主動積極",
+     "label": "跟著唸 Say it",
+     "start": 12.01,
+     "end": 15.135
+    },
+    {
+     "i": 3,
+     "kind": "what_is",
+     "en": "Initiative is when you start work and no one asks you.",
+     "show": "Initiative is when you start work and no one asks you.",
+     "zh": "主動性是沒有人要求你，你就自己開始做事。",
+     "label": "① 它是什麼 What is it?",
+     "start": 16.25,
+     "end": 19.559
+    },
+    {
+     "i": 4,
+     "kind": "short",
+     "en": "In short: start, and no one asks you.",
+     "show": "start, and no one asks you",
+     "zh": "開始做，而且沒人要求你",
+     "label": "② 簡單說 Say it short",
+     "start": 20.65,
+     "end": 23.874
+    },
+    {
+     "i": 5,
+     "kind": "logic",
+     "en": "No one tells you to do it, but you see the work and you do it.",
+     "show": "No one tells you to do it, but you see the work and you do it.",
+     "zh": "沒有人叫你做，但你看到工作就去做。",
+     "label": "③ 怎麼用 How it works",
+     "start": 24.97,
+     "end": 28.927
+    },
+    {
+     "i": 6,
+     "kind": "ex1",
+     "en": "She took the initiative and cleaned the room.",
+     "show": "She took the initiative and cleaned the room.",
+     "zh": "她主動把房間打掃乾淨。",
+     "label": "例句 1 Example",
+     "start": 30.01,
+     "end": 32.598
+    },
+    {
+     "i": 7,
+     "kind": "ex2",
+     "en": "Her initiative shows her dedication to the work.",
+     "show": "Her initiative shows her dedication to the work.",
+     "zh": "她的主動性顯示了她對工作的投入。",
+     "label": "例句 2 → 下一個字 dedication",
+     "start": 33.69,
+     "end": 36.719
+    },
+    {
+     "i": 8,
+     "kind": "review",
+     "en": "Remember: initiative. start, and no one asks you.",
+     "show": "initiative = start, and no one asks you",
+     "zh": "開始做，而且沒人要求你",
+     "label": "複習 Review",
+     "start": 37.81,
+     "end": 43.037
+    },
+    {
+     "i": 9,
+     "kind": "next",
+     "en": "Now we learn: dedication.",
+     "show": "Now: dedication",
+     "zh": "下一個字：投入；奉獻",
+     "label": "接著學 Now",
+     "start": 44.13,
+     "end": 46.438
+    }
+   ]
+  },
+  {
+   "id": "dedication",
+   "n": 7,
+   "word": "dedication",
+   "pos": "noun",
+   "cefr": "B2",
+   "cefr_source": "CEFR-J 1.5 (noun B2)",
+   "zh": "投入；奉獻",
+   "video": "b2/07-dedication.mp4",
+   "vtt": "b2/07-dedication.vtt",
+   "duration": 43.85,
+   "next": "resilience",
+   "prev": "initiative",
+   "steps": {
+    "what_is": "Dedication is a strong love for your work.",
+    "what_is_zh": "投入是對你的工作有很強的熱愛。",
+    "short": "a strong love for your work",
+    "short_zh": "對工作很強的熱愛",
+    "logic": "You give your time and try hard, so you do not stop.",
+    "logic_zh": "你付出時間、努力嘗試，所以不會停下來。",
+    "ex1": "His dedication to music is very strong.",
+    "ex1_zh": "他對音樂的投入非常強。",
+    "ex2": "Dedication gives you resilience when the work is hard.",
+    "ex2_zh": "當工作很困難時，投入會給你韌性。"
+   },
+   "sentences": [
+    {
+     "i": 0,
+     "kind": "link_in",
+     "en": "Her initiative shows her dedication to the work.",
+     "show": "Her initiative shows her dedication to the work.",
+     "zh": "她的主動性顯示了她對工作的投入。",
+     "label": "接上一個字 From the last word",
+     "start": 0.25,
+     "end": 3.279
+    },
+    {
+     "i": 1,
+     "kind": "title",
+     "en": "Word 7. dedication.",
+     "show": "Word 7: dedication",
+     "zh": "投入；奉獻",
+     "label": "新單字 New word",
+     "start": 4.37,
+     "end": 7.626
+    },
+    {
+     "i": 2,
+     "kind": "word",
+     "en": "dedication. dedication.",
+     "show": "dedication",
+     "zh": "noun · B2 · 投入；奉獻",
+     "label": "跟著唸 Say it",
+     "start": 8.73,
+     "end": 12.091
+    },
+    {
+     "i": 3,
+     "kind": "what_is",
+     "en": "Dedication is a strong love for your work.",
+     "show": "Dedication is a strong love for your work.",
+     "zh": "投入是對你的工作有很強的熱愛。",
+     "label": "① 它是什麼 What is it?",
+     "start": 13.21,
+     "end": 16.089
+    },
+    {
+     "i": 4,
+     "kind": "short",
+     "en": "In short: a strong love for your work.",
+     "show": "a strong love for your work",
+     "zh": "對工作很強的熱愛",
+     "label": "② 簡單說 Say it short",
+     "start": 17.17,
+     "end": 19.977
+    },
+    {
+     "i": 5,
+     "kind": "logic",
+     "en": "You give your time and try hard, so you do not stop.",
+     "show": "You give your time and try hard, so you do not stop.",
+     "zh": "你付出時間、努力嘗試，所以不會停下來。",
+     "label": "③ 怎麼用 How it works",
+     "start": 21.09,
+     "end": 24.728
+    },
+    {
+     "i": 6,
+     "kind": "ex1",
+     "en": "His dedication to music is very strong.",
+     "show": "His dedication to music is very strong.",
+     "zh": "他對音樂的投入非常強。",
+     "label": "例句 1 Example",
+     "start": 25.81,
+     "end": 28.797
+    },
+    {
+     "i": 7,
+     "kind": "ex2",
+     "en": "Dedication gives you resilience when the work is hard.",
+     "show": "Dedication gives you resilience when the work is hard.",
+     "zh": "當工作很困難時，投入會給你韌性。",
+     "label": "例句 2 → 下一個字 resilience",
+     "start": 29.89,
+     "end": 33.268
+    },
+    {
+     "i": 8,
+     "kind": "review",
+     "en": "Remember: dedication. a strong love for your work.",
+     "show": "dedication = a strong love for your work",
+     "zh": "對工作很強的熱愛",
+     "label": "複習 Review",
+     "start": 34.37,
+     "end": 39.375
+    },
+    {
+     "i": 9,
+     "kind": "next",
+     "en": "Now we learn: resilience.",
+     "show": "Now: resilience",
+     "zh": "下一個字：韌性；復原力",
+     "label": "接著學 Now",
+     "start": 40.49,
+     "end": 42.763
+    }
+   ]
+  },
+  {
+   "id": "resilience",
+   "n": 8,
+   "word": "resilience",
+   "pos": "noun",
+   "cefr": "C1",
+   "cefr_source": "Octanove C1/C2 Profile 1.0 (noun C1)",
+   "zh": "韌性；復原力",
+   "video": "c1/08-resilience.mp4",
+   "vtt": "c1/08-resilience.vtt",
+   "duration": 47.33,
+   "next": "versatile",
+   "prev": "dedication",
+   "steps": {
+    "what_is": "Resilience is how fast you get strong again.",
+    "what_is_zh": "韌性是你多快能再次變強。",
+    "short": "get strong again after a bad time",
+    "short_zh": "壞事過後再次變強",
+    "logic": "A bad thing happens, but you stand up and try again.",
+    "logic_zh": "壞事發生了，但你站起來再試一次。",
+    "ex1": "After the bad news, her resilience helped her try again.",
+    "ex1_zh": "聽到壞消息後，她的韌性幫助她再試一次。",
+    "ex2": "With resilience, you learn many jobs and become versatile.",
+    "ex2_zh": "有了韌性，你能學會很多工作，變得多才多藝。"
+   },
+   "sentences": [
+    {
+     "i": 0,
+     "kind": "link_in",
+     "en": "Dedication gives you resilience when the work is hard.",
+     "show": "Dedication gives you resilience when the work is hard.",
+     "zh": "當工作很困難時，投入會給你韌性。",
+     "label": "接上一個字 From the last word",
+     "start": 0.25,
+     "end": 3.628
+    },
+    {
+     "i": 1,
+     "kind": "title",
+     "en": "Word 8. resilience.",
+     "show": "Word 8: resilience",
+     "zh": "韌性；復原力",
+     "label": "新單字 New word",
+     "start": 4.73,
+     "end": 7.836
+    },
+    {
+     "i": 2,
+     "kind": "word",
+     "en": "resilience. resilience.",
+     "show": "resilience",
+     "zh": "noun · C1 · 韌性；復原力",
+     "label": "跟著唸 Say it",
+     "start": 8.93,
+     "end": 12.303
+    },
+    {
+     "i": 3,
+     "kind": "what_is",
+     "en": "Resilience is how fast you get strong again.",
+     "show": "Resilience is how fast you get strong again.",
+     "zh": "韌性是你多快能再次變強。",
+     "label": "① 它是什麼 What is it?",
+     "start": 13.41,
+     "end": 16.538
+    },
+    {
+     "i": 4,
+     "kind": "short",
+     "en": "In short: get strong again after a bad time.",
+     "show": "get strong again after a bad time",
+     "zh": "壞事過後再次變強",
+     "label": "② 簡單說 Say it short",
+     "start": 17.65,
+     "end": 21.267
+    },
+    {
+     "i": 5,
+     "kind": "logic",
+     "en": "A bad thing happens, but you stand up and try again.",
+     "show": "A bad thing happens, but you stand up and try again.",
+     "zh": "壞事發生了，但你站起來再試一次。",
+     "label": "③ 怎麼用 How it works",
+     "start": 22.37,
+     "end": 26.164
+    },
+    {
+     "i": 6,
+     "kind": "ex1",
+     "en": "After the bad news, her resilience helped her try again.",
+     "show": "After the bad news, her resilience helped her try again.",
+     "zh": "聽到壞消息後，她的韌性幫助她再試一次。",
+     "label": "例句 1 Example",
+     "start": 27.25,
+     "end": 31.294
+    },
+    {
+     "i": 7,
+     "kind": "ex2",
+     "en": "With resilience, you learn many jobs and become versatile.",
+     "show": "With resilience, you learn many jobs and become versatile.",
+     "zh": "有了韌性，你能學會很多工作，變得多才多藝。",
+     "label": "例句 2 → 下一個字 versatile",
+     "start": 32.41,
+     "end": 36.344
+    },
+    {
+     "i": 8,
+     "kind": "review",
+     "en": "Remember: resilience. get strong again after a bad time.",
+     "show": "resilience = get strong again after a bad time",
+     "zh": "壞事過後再次變強",
+     "label": "複習 Review",
+     "start": 37.45,
+     "end": 43.144
+    },
+    {
+     "i": 9,
+     "kind": "next",
+     "en": "Now we learn: versatile.",
+     "show": "Now: versatile",
+     "zh": "下一個字：多才多藝的；用途多的",
+     "label": "接著學 Now",
+     "start": 44.25,
+     "end": 46.228
+    }
+   ]
+  },
+  {
+   "id": "versatile",
+   "n": 9,
+   "word": "versatile",
+   "pos": "adjective",
+   "cefr": "C1",
+   "cefr_source": "Octanove C1/C2 Profile 1.0 (adjective C1)",
+   "zh": "多才多藝的；用途多的",
+   "video": "c1/09-versatile.mp4",
+   "vtt": "c1/09-versatile.vtt",
+   "duration": 45.61,
+   "next": "credential",
+   "prev": "resilience",
+   "steps": {
+    "what_is": "To be versatile is to do many kinds of things well.",
+    "what_is_zh": "多才多藝就是很多種事情都做得好。",
+    "short": "good at many things",
+    "short_zh": "很多事情都擅長",
+    "logic": "You can change your work, so you can help in many places.",
+    "logic_zh": "你能換不同的工作，所以能在很多地方幫忙。",
+    "ex1": "He is a versatile player; he can play many games.",
+    "ex1_zh": "他是個全能的選手，很多種比賽都能打。",
+    "ex2": "A versatile worker can do many jobs, and her credentials show it.",
+    "ex2_zh": "多才多藝的員工能做很多工作，而她的資歷證明了這一點。"
+   },
+   "sentences": [
+    {
+     "i": 0,
+     "kind": "link_in",
+     "en": "With resilience, you learn many jobs and become versatile.",
+     "show": "With resilience, you learn many jobs and become versatile.",
+     "zh": "有了韌性，你能學會很多工作，變得多才多藝。",
+     "label": "接上一個字 From the last word",
+     "start": 0.25,
+     "end": 4.184
+    },
+    {
+     "i": 1,
+     "kind": "title",
+     "en": "Word 9. versatile.",
+     "show": "Word 9: versatile",
+     "zh": "多才多藝的；用途多的",
+     "label": "新單字 New word",
+     "start": 5.29,
+     "end": 8.237
+    },
+    {
+     "i": 2,
+     "kind": "word",
+     "en": "versatile. versatile.",
+     "show": "versatile",
+     "zh": "adjective · C1 · 多才多藝的；用途多的",
+     "label": "跟著唸 Say it",
+     "start": 9.33,
+     "end": 12.164
+    },
+    {
+     "i": 3,
+     "kind": "what_is",
+     "en": "To be versatile is to do many kinds of things well.",
+     "show": "To be versatile is to do many kinds of things well.",
+     "zh": "多才多藝就是很多種事情都做得好。",
+     "label": "① 它是什麼 What is it?",
+     "start": 13.25,
+     "end": 16.631
+    },
+    {
+     "i": 4,
+     "kind": "short",
+     "en": "In short: good at many things.",
+     "show": "good at many things",
+     "zh": "很多事情都擅長",
+     "label": "② 簡單說 Say it short",
+     "start": 17.73,
+     "end": 20.282
+    },
+    {
+     "i": 5,
+     "kind": "logic",
+     "en": "You can change your work, so you can help in many places.",
+     "show": "You can change your work, so you can help in many places.",
+     "zh": "你能換不同的工作，所以能在很多地方幫忙。",
+     "label": "③ 怎麼用 How it works",
+     "start": 21.37,
+     "end": 25.357
+    },
+    {
+     "i": 6,
+     "kind": "ex1",
+     "en": "He is a versatile player; he can play many games.",
+     "show": "He is a versatile player; he can play many games.",
+     "zh": "他是個全能的選手，很多種比賽都能打。",
+     "label": "例句 1 Example",
+     "start": 26.45,
+     "end": 30.116
+    },
+    {
+     "i": 7,
+     "kind": "ex2",
+     "en": "A versatile worker can do many jobs, and her credentials show it.",
+     "show": "A versatile worker can do many jobs, and her credentials show it.",
+     "zh": "多才多藝的員工能做很多工作，而她的資歷證明了這一點。",
+     "label": "例句 2 → 下一個字 credential",
+     "start": 31.21,
+     "end": 35.854
+    },
+    {
+     "i": 8,
+     "kind": "review",
+     "en": "Remember: versatile. good at many things.",
+     "show": "versatile = good at many things",
+     "zh": "很多事情都擅長",
+     "label": "複習 Review",
+     "start": 36.97,
+     "end": 41.328
+    },
+    {
+     "i": 9,
+     "kind": "next",
+     "en": "Now we learn: credential.",
+     "show": "Now: credential",
+     "zh": "下一個字：資歷；資格證明",
+     "label": "接著學 Now",
+     "start": 42.41,
+     "end": 44.514
+    }
+   ]
+  },
+  {
+   "id": "credential",
+   "n": 10,
+   "word": "credential",
+   "pos": "noun (usually: credentials)",
+   "cefr": "C1",
+   "cefr_source": "Octanove C1/C2 Profile 1.0 (noun C1)",
+   "zh": "資歷；資格證明",
+   "video": "c1/10-credential.mp4",
+   "vtt": "c1/10-credential.vtt",
+   "duration": 49.21,
+   "next": "weakness",
+   "prev": "versatile",
+   "steps": {
+    "what_is": "Credentials are papers that show what you can do.",
+    "what_is_zh": "資歷是能證明你會做什麼的文件。",
+    "short": "papers that show what you can do",
+    "short_zh": "證明你會做什麼的文件",
+    "logic": "School and work give you these papers, so people can believe you.",
+    "logic_zh": "學校和工作給你這些文件，讓別人相信你。",
+    "ex1": "My credentials show my school and my work.",
+    "ex1_zh": "我的資歷顯示了我的學校和工作經歷。",
+    "ex2": "My credentials show what I do well, but I know my weakness too.",
+    "ex2_zh": "我的資歷顯示了我擅長什麼，但我也知道自己的弱點。"
+   },
+   "sentences": [
+    {
+     "i": 0,
+     "kind": "link_in",
+     "en": "A versatile worker can do many jobs, and her credentials show it.",
+     "show": "A versatile worker can do many jobs, and her credentials show it.",
+     "zh": "多才多藝的員工能做很多工作，而她的資歷證明了這一點。",
+     "label": "接上一個字 From the last word",
+     "start": 0.25,
+     "end": 4.894
+    },
+    {
+     "i": 1,
+     "kind": "title",
+     "en": "Word 10. credential.",
+     "show": "Word 10: credential",
+     "zh": "資歷；資格證明",
+     "label": "新單字 New word",
+     "start": 6.01,
+     "end": 8.996
+    },
+    {
+     "i": 2,
+     "kind": "word",
+     "en": "credential. credential.",
+     "show": "credential",
+     "zh": "noun (usually: credentials) · C1 · 資歷；資格證明",
+     "label": "跟著唸 Say it",
+     "start": 10.09,
+     "end": 13.103
+    },
+    {
+     "i": 3,
+     "kind": "what_is",
+     "en": "Credentials are papers that show what you can do.",
+     "show": "Credentials are papers that show what you can do.",
+     "zh": "資歷是能證明你會做什麼的文件。",
+     "label": "① 它是什麼 What is it?",
+     "start": 14.21,
+     "end": 17.189
+    },
+    {
+     "i": 4,
+     "kind": "short",
+     "en": "In short: papers that show what you can do.",
+     "show": "papers that show what you can do",
+     "zh": "證明你會做什麼的文件",
+     "label": "② 簡單說 Say it short",
+     "start": 18.29,
+     "end": 21.426
+    },
+    {
+     "i": 5,
+     "kind": "logic",
+     "en": "School and work give you these papers, so people can believe you.",
+     "show": "School and work give you these papers, so people can believe you.",
+     "zh": "學校和工作給你這些文件，讓別人相信你。",
+     "label": "③ 怎麼用 How it works",
+     "start": 22.53,
+     "end": 26.907
+    },
+    {
+     "i": 6,
+     "kind": "ex1",
+     "en": "My credentials show my school and my work.",
+     "show": "My credentials show my school and my work.",
+     "zh": "我的資歷顯示了我的學校和工作經歷。",
+     "label": "例句 1 Example",
+     "start": 28.01,
+     "end": 30.801
+    },
+    {
+     "i": 7,
+     "kind": "ex2",
+     "en": "My credentials show what I do well, but I know my weakness too.",
+     "show": "My credentials show what I do well, but I know my weakness too.",
+     "zh": "我的資歷顯示了我擅長什麼，但我也知道自己的弱點。",
+     "label": "例句 2 → 下一個字 weakness",
+     "start": 31.89,
+     "end": 36.031
+    },
+    {
+     "i": 8,
+     "kind": "review",
+     "en": "Remember: credential. papers that show what you can do.",
+     "show": "credential = papers that show what you can do",
+     "zh": "證明你會做什麼的文件",
+     "label": "複習 Review",
+     "start": 37.13,
+     "end": 42.293
+    },
+    {
+     "i": 9,
+     "kind": "next",
+     "en": "Now we learn weakness again. We are back at the start.",
+     "show": "Back to: weakness",
+     "zh": "現在又回到「弱點」。我們回到起點了。",
+     "label": "回到起點 Back to the start",
+     "start": 43.41,
+     "end": 48.125
+    }
+   ]
+  }
+ ]
+}

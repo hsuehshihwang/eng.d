@@ -1,0 +1,128 @@
+{
+ "id": "adapt",
+ "n": 2,
+ "word": "adapt",
+ "pos": "verb",
+ "cefr": "B1",
+ "cefr_source": "CEFR-J 1.5 (verb B1)",
+ "zh": "適應；調整",
+ "video": "b1/02-adapt.mp4",
+ "vtt": "b1/02-adapt.vtt",
+ "duration": 42.77,
+ "next": "resolve",
+ "prev": "weakness",
+ "steps": {
+  "what_is": "To adapt is to change for something new.",
+  "what_is_zh": "適應就是為了新的事物而改變。",
+  "short": "change for a new place or plan",
+  "short_zh": "為了新地方或新計畫而改變",
+  "logic": "The place or plan is new, so you change to do well in it.",
+  "logic_zh": "地方或計畫是新的，所以你改變自己，好在其中做得好。",
+  "ex1": "She can adapt to a new school fast.",
+  "ex1_zh": "她能很快適應新學校。",
+  "ex2": "When the plan changes, I adapt and resolve the problem.",
+  "ex2_zh": "當計畫改變時，我會調整並解決問題。"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "kind": "link_in",
+   "en": "I know my weakness, so I learn to adapt.",
+   "show": "I know my weakness, so I learn to adapt.",
+   "zh": "我知道自己的弱點，所以我學著去調整適應。",
+   "label": "接上一個字 From the last word",
+   "start": 0.25,
+   "end": 3.305
+  },
+  {
+   "i": 1,
+   "kind": "title",
+   "en": "Word 2. adapt.",
+   "show": "Word 2: adapt",
+   "zh": "適應；調整",
+   "label": "新單字 New word",
+   "start": 4.41,
+   "end": 7.21
+  },
+  {
+   "i": 2,
+   "kind": "word",
+   "en": "adapt. adapt.",
+   "show": "adapt",
+   "zh": "verb · B1 · 適應；調整",
+   "label": "跟著唸 Say it",
+   "start": 8.29,
+   "end": 10.932
+  },
+  {
+   "i": 3,
+   "kind": "what_is",
+   "en": "To adapt is to change for something new.",
+   "show": "To adapt is to change for something new.",
+   "zh": "適應就是為了新的事物而改變。",
+   "label": "① 它是什麼 What is it?",
+   "start": 12.05,
+   "end": 14.682
+  },
+  {
+   "i": 4,
+   "kind": "short",
+   "en": "In short: change for a new place or plan.",
+   "show": "change for a new place or plan",
+   "zh": "為了新地方或新計畫而改變",
+   "label": "② 簡單說 Say it short",
+   "start": 15.77,
+   "end": 18.944
+  },
+  {
+   "i": 5,
+   "kind": "logic",
+   "en": "The place or plan is new, so you change to do well in it.",
+   "show": "The place or plan is new, so you change to do well in it.",
+   "zh": "地方或計畫是新的，所以你改變自己，好在其中做得好。",
+   "label": "③ 怎麼用 How it works",
+   "start": 20.05,
+   "end": 23.956
+  },
+  {
+   "i": 6,
+   "kind": "ex1",
+   "en": "She can adapt to a new school fast.",
+   "show": "She can adapt to a new school fast.",
+   "zh": "她能很快適應新學校。",
+   "label": "例句 1 Example",
+   "start": 25.05,
+   "end": 27.732
+  },
+  {
+   "i": 7,
+   "kind": "ex2",
+   "en": "When the plan changes, I adapt and resolve the problem.",
+   "show": "When the plan changes, I adapt and resolve the problem.",
+   "zh": "當計畫改變時，我會調整並解決問題。",
+   "label": "例句 2 → 下一個字 resolve",
+   "start": 28.85,
+   "end": 32.533
+  },
+  {
+   "i": 8,
+   "kind": "review",
+   "en": "Remember: adapt. change for a new place or plan.",
+   "show": "adapt = change for a new place or plan",
+   "zh": "為了新地方或新計畫而改變",
+   "label": "複習 Review",
+   "start": 33.65,
+   "end": 38.573
+  },
+  {
+   "i": 9,
+   "kind": "next",
+   "en": "Now we learn: resolve.",
+   "show": "Now: resolve",
+   "zh": "下一個字：解決（問題）",
+   "label": "接著學 Now",
+   "start": 39.69,
+   "end": 41.685
+  }
+ ]
+}

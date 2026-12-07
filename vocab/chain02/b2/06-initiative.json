@@ -1,0 +1,128 @@
+{
+ "id": "initiative",
+ "n": 6,
+ "word": "initiative",
+ "pos": "noun",
+ "cefr": "B2",
+ "cefr_source": "CEFR-J 1.5 (noun B2)",
+ "zh": "主動性；主動積極",
+ "video": "b2/06-initiative.mp4",
+ "vtt": "b2/06-initiative.vtt",
+ "duration": 47.53,
+ "next": "dedication",
+ "prev": "expectation",
+ "steps": {
+  "what_is": "Initiative is when you start work and no one asks you.",
+  "what_is_zh": "主動性是沒有人要求你，你就自己開始做事。",
+  "short": "start, and no one asks you",
+  "short_zh": "開始做，而且沒人要求你",
+  "logic": "No one tells you to do it, but you see the work and you do it.",
+  "logic_zh": "沒有人叫你做，但你看到工作就去做。",
+  "ex1": "She took the initiative and cleaned the room.",
+  "ex1_zh": "她主動把房間打掃乾淨。",
+  "ex2": "Her initiative shows her dedication to the work.",
+  "ex2_zh": "她的主動性顯示了她對工作的投入。"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "kind": "link_in",
+   "en": "My teacher has high expectations, and I do more. That shows initiative.",
+   "show": "My teacher has high expectations, and I do more. That shows initiative.",
+   "zh": "老師的期待很高，而我做得更多。這就是主動性。",
+   "label": "接上一個字 From the last word",
+   "start": 0.25,
+   "end": 6.548
+  },
+  {
+   "i": 1,
+   "kind": "title",
+   "en": "Word 6. initiative.",
+   "show": "Word 6: initiative",
+   "zh": "主動性；主動積極",
+   "label": "新單字 New word",
+   "start": 7.65,
+   "end": 10.907
+  },
+  {
+   "i": 2,
+   "kind": "word",
+   "en": "initiative. initiative.",
+   "show": "initiative",
+   "zh": "noun · B2 · 主動性；主動積極",
+   "label": "跟著唸 Say it",
+   "start": 12.01,
+   "end": 15.135
+  },
+  {
+   "i": 3,
+   "kind": "what_is",
+   "en": "Initiative is when you start work and no one asks you.",
+   "show": "Initiative is when you start work and no one asks you.",
+   "zh": "主動性是沒有人要求你，你就自己開始做事。",
+   "label": "① 它是什麼 What is it?",
+   "start": 16.25,
+   "end": 19.559
+  },
+  {
+   "i": 4,
+   "kind": "short",
+   "en": "In short: start, and no one asks you.",
+   "show": "start, and no one asks you",
+   "zh": "開始做，而且沒人要求你",
+   "label": "② 簡單說 Say it short",
+   "start": 20.65,
+   "end": 23.874
+  },
+  {
+   "i": 5,
+   "kind": "logic",
+   "en": "No one tells you to do it, but you see the work and you do it.",
+   "show": "No one tells you to do it, but you see the work and you do it.",
+   "zh": "沒有人叫你做，但你看到工作就去做。",
+   "label": "③ 怎麼用 How it works",
+   "start": 24.97,
+   "end": 28.927
+  },
+  {
+   "i": 6,
+   "kind": "ex1",
+   "en": "She took the initiative and cleaned the room.",
+   "show": "She took the initiative and cleaned the room.",
+   "zh": "她主動把房間打掃乾淨。",
+   "label": "例句 1 Example",
+   "start": 30.01,
+   "end": 32.598
+  },
+  {
+   "i": 7,
+   "kind": "ex2",
+   "en": "Her initiative shows her dedication to the work.",
+   "show": "Her initiative shows her dedication to the work.",
+   "zh": "她的主動性顯示了她對工作的投入。",
+   "label": "例句 2 → 下一個字 dedication",
+   "start": 33.69,
+   "end": 36.719
+  },
+  {
+   "i": 8,
+   "kind": "review",
+   "en": "Remember: initiative. start, and no one asks you.",
+   "show": "initiative = start, and no one asks you",
+   "zh": "開始做，而且沒人要求你",
+   "label": "複習 Review",
+   "start": 37.81,
+   "end": 43.037
+  },
+  {
+   "i": 9,
+   "kind": "next",
+   "en": "Now we learn: dedication.",
+   "show": "Now: dedication",
+   "zh": "下一個字：投入；奉獻",
+   "label": "接著學 Now",
+   "start": 44.13,
+   "end": 46.438
+  }
+ ]
+}

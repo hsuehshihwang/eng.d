@@ -1,0 +1,128 @@
+{
+ "id": "versatile",
+ "n": 9,
+ "word": "versatile",
+ "pos": "adjective",
+ "cefr": "C1",
+ "cefr_source": "Octanove C1/C2 Profile 1.0 (adjective C1)",
+ "zh": "多才多藝的；用途多的",
+ "video": "c1/09-versatile.mp4",
+ "vtt": "c1/09-versatile.vtt",
+ "duration": 45.61,
+ "next": "credential",
+ "prev": "resilience",
+ "steps": {
+  "what_is": "To be versatile is to do many kinds of things well.",
+  "what_is_zh": "多才多藝就是很多種事情都做得好。",
+  "short": "good at many things",
+  "short_zh": "很多事情都擅長",
+  "logic": "You can change your work, so you can help in many places.",
+  "logic_zh": "你能換不同的工作，所以能在很多地方幫忙。",
+  "ex1": "He is a versatile player; he can play many games.",
+  "ex1_zh": "他是個全能的選手，很多種比賽都能打。",
+  "ex2": "A versatile worker can do many jobs, and her credentials show it.",
+  "ex2_zh": "多才多藝的員工能做很多工作，而她的資歷證明了這一點。"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "kind": "link_in",
+   "en": "With resilience, you learn many jobs and become versatile.",
+   "show": "With resilience, you learn many jobs and become versatile.",
+   "zh": "有了韌性，你能學會很多工作，變得多才多藝。",
+   "label": "接上一個字 From the last word",
+   "start": 0.25,
+   "end": 4.184
+  },
+  {
+   "i": 1,
+   "kind": "title",
+   "en": "Word 9. versatile.",
+   "show": "Word 9: versatile",
+   "zh": "多才多藝的；用途多的",
+   "label": "新單字 New word",
+   "start": 5.29,
+   "end": 8.237
+  },
+  {
+   "i": 2,
+   "kind": "word",
+   "en": "versatile. versatile.",
+   "show": "versatile",
+   "zh": "adjective · C1 · 多才多藝的；用途多的",
+   "label": "跟著唸 Say it",
+   "start": 9.33,
+   "end": 12.164
+  },
+  {
+   "i": 3,
+   "kind": "what_is",
+   "en": "To be versatile is to do many kinds of things well.",
+   "show": "To be versatile is to do many kinds of things well.",
+   "zh": "多才多藝就是很多種事情都做得好。",
+   "label": "① 它是什麼 What is it?",
+   "start": 13.25,
+   "end": 16.631
+  },
+  {
+   "i": 4,
+   "kind": "short",
+   "en": "In short: good at many things.",
+   "show": "good at many things",
+   "zh": "很多事情都擅長",
+   "label": "② 簡單說 Say it short",
+   "start": 17.73,
+   "end": 20.282
+  },
+  {
+   "i": 5,
+   "kind": "logic",
+   "en": "You can change your work, so you can help in many places.",
+   "show": "You can change your work, so you can help in many places.",
+   "zh": "你能換不同的工作，所以能在很多地方幫忙。",
+   "label": "③ 怎麼用 How it works",
+   "start": 21.37,
+   "end": 25.357
+  },
+  {
+   "i": 6,
+   "kind": "ex1",
+   "en": "He is a versatile player; he can play many games.",
+   "show": "He is a versatile player; he can play many games.",
+   "zh": "他是個全能的選手，很多種比賽都能打。",
+   "label": "例句 1 Example",
+   "start": 26.45,
+   "end": 30.116
+  },
+  {
+   "i": 7,
+   "kind": "ex2",
+   "en": "A versatile worker can do many jobs, and her credentials show it.",
+   "show": "A versatile worker can do many jobs, and her credentials show it.",
+   "zh": "多才多藝的員工能做很多工作，而她的資歷證明了這一點。",
+   "label": "例句 2 → 下一個字 credential",
+   "start": 31.21,
+   "end": 35.854
+  },
+  {
+   "i": 8,
+   "kind": "review",
+   "en": "Remember: versatile. good at many things.",
+   "show": "versatile = good at many things",
+   "zh": "很多事情都擅長",
+   "label": "複習 Review",
+   "start": 36.97,
+   "end": 41.328
+  },
+  {
+   "i": 9,
+   "kind": "next",
+   "en": "Now we learn: credential.",
+   "show": "Now: credential",
+   "zh": "下一個字：資歷；資格證明",
+   "label": "接著學 Now",
+   "start": 42.41,
+   "end": 44.514
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "id": "expectation",
+ "n": 5,
+ "word": "expectation",
+ "pos": "noun",
+ "cefr": "B2",
+ "cefr_source": "CEFR-J 1.5 (noun B2)",
+ "zh": "期待；預期",
+ "video": "b2/05-expectation.mp4",
+ "vtt": "b2/05-expectation.vtt",
+ "duration": 47.25,
+ "next": "initiative",
+ "prev": "deliver",
+ "steps": {
+  "what_is": "An expectation is what you think will happen.",
+  "what_is_zh": "期待是你認為會發生的事。",
+  "short": "what you think will happen",
+  "short_zh": "你認為會發生的事",
+  "logic": "You think it will be good, so you wait for it.",
+  "logic_zh": "你覺得它會很好，所以等著它。",
+  "ex1": "The game was better than my expectations.",
+  "ex1_zh": "這場比賽比我預期的更好。",
+  "ex2": "My teacher has high expectations, and I do more. That shows initiative.",
+  "ex2_zh": "老師的期待很高，而我做得更多。這就是主動性。"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "kind": "link_in",
+   "en": "We deliver good work, so we meet your expectations.",
+   "show": "We deliver good work, so we meet your expectations.",
+   "zh": "我們交付好的成果，所以符合您的期待。",
+   "label": "接上一個字 From the last word",
+   "start": 0.25,
+   "end": 4.2
+  },
+  {
+   "i": 1,
+   "kind": "title",
+   "en": "Word 5. expectation.",
+   "show": "Word 5: expectation",
+   "zh": "期待；預期",
+   "label": "新單字 New word",
+   "start": 5.29,
+   "end": 8.755
+  },
+  {
+   "i": 2,
+   "kind": "word",
+   "en": "expectation. expectation.",
+   "show": "expectation",
+   "zh": "noun · B2 · 期待；預期",
+   "label": "跟著唸 Say it",
+   "start": 9.85,
+   "end": 13.562
+  },
+  {
+   "i": 3,
+   "kind": "what_is",
+   "en": "An expectation is what you think will happen.",
+   "show": "An expectation is what you think will happen.",
+   "zh": "期待是你認為會發生的事。",
+   "label": "① 它是什麼 What is it?",
+   "start": 14.65,
+   "end": 17.61
+  },
+  {
+   "i": 4,
+   "kind": "short",
+   "en": "In short: what you think will happen.",
+   "show": "what you think will happen",
+   "zh": "你認為會發生的事",
+   "label": "② 簡單說 Say it short",
+   "start": 18.73,
+   "end": 21.355
+  },
+  {
+   "i": 5,
+   "kind": "logic",
+   "en": "You think it will be good, so you wait for it.",
+   "show": "You think it will be good, so you wait for it.",
+   "zh": "你覺得它會很好，所以等著它。",
+   "label": "③ 怎麼用 How it works",
+   "start": 22.45,
+   "end": 25.516
+  },
+  {
+   "i": 6,
+   "kind": "ex1",
+   "en": "The game was better than my expectations.",
+   "show": "The game was better than my expectations.",
+   "zh": "這場比賽比我預期的更好。",
+   "label": "例句 1 Example",
+   "start": 26.61,
+   "end": 29.487
+  },
+  {
+   "i": 7,
+   "kind": "ex2",
+   "en": "My teacher has high expectations, and I do more. That shows initiative.",
+   "show": "My teacher has high expectations, and I do more. That shows initiative.",
+   "zh": "老師的期待很高，而我做得更多。這就是主動性。",
+   "label": "例句 2 → 下一個字 initiative",
+   "start": 30.57,
+   "end": 36.868
+  },
+  {
+   "i": 8,
+   "kind": "review",
+   "en": "Remember: expectation. what you think will happen.",
+   "show": "expectation = what you think will happen",
+   "zh": "你認為會發生的事",
+   "label": "複習 Review",
+   "start": 37.97,
+   "end": 42.843
+  },
+  {
+   "i": 9,
+   "kind": "next",
+   "en": "Now we learn: initiative.",
+   "show": "Now: initiative",
+   "zh": "下一個字：主動性；主動積極",
+   "label": "接著學 Now",
+   "start": 43.93,
+   "end": 46.141
+  }
+ ]
+}

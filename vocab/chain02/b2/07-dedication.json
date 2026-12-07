@@ -1,0 +1,128 @@
+{
+ "id": "dedication",
+ "n": 7,
+ "word": "dedication",
+ "pos": "noun",
+ "cefr": "B2",
+ "cefr_source": "CEFR-J 1.5 (noun B2)",
+ "zh": "投入；奉獻",
+ "video": "b2/07-dedication.mp4",
+ "vtt": "b2/07-dedication.vtt",
+ "duration": 43.85,
+ "next": "resilience",
+ "prev": "initiative",
+ "steps": {
+  "what_is": "Dedication is a strong love for your work.",
+  "what_is_zh": "投入是對你的工作有很強的熱愛。",
+  "short": "a strong love for your work",
+  "short_zh": "對工作很強的熱愛",
+  "logic": "You give your time and try hard, so you do not stop.",
+  "logic_zh": "你付出時間、努力嘗試，所以不會停下來。",
+  "ex1": "His dedication to music is very strong.",
+  "ex1_zh": "他對音樂的投入非常強。",
+  "ex2": "Dedication gives you resilience when the work is hard.",
+  "ex2_zh": "當工作很困難時，投入會給你韌性。"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "kind": "link_in",
+   "en": "Her initiative shows her dedication to the work.",
+   "show": "Her initiative shows her dedication to the work.",
+   "zh": "她的主動性顯示了她對工作的投入。",
+   "label": "接上一個字 From the last word",
+   "start": 0.25,
+   "end": 3.279
+  },
+  {
+   "i": 1,
+   "kind": "title",
+   "en": "Word 7. dedication.",
+   "show": "Word 7: dedication",
+   "zh": "投入；奉獻",
+   "label": "新單字 New word",
+   "start": 4.37,
+   "end": 7.626
+  },
+  {
+   "i": 2,
+   "kind": "word",
+   "en": "dedication. dedication.",
+   "show": "dedication",
+   "zh": "noun · B2 · 投入；奉獻",
+   "label": "跟著唸 Say it",
+   "start": 8.73,
+   "end": 12.091
+  },
+  {
+   "i": 3,
+   "kind": "what_is",
+   "en": "Dedication is a strong love for your work.",
+   "show": "Dedication is a strong love for your work.",
+   "zh": "投入是對你的工作有很強的熱愛。",
+   "label": "① 它是什麼 What is it?",
+   "start": 13.21,
+   "end": 16.089
+  },
+  {
+   "i": 4,
+   "kind": "short",
+   "en": "In short: a strong love for your work.",
+   "show": "a strong love for your work",
+   "zh": "對工作很強的熱愛",
+   "label": "② 簡單說 Say it short",
+   "start": 17.17,
+   "end": 19.977
+  },
+  {
+   "i": 5,
+   "kind": "logic",
+   "en": "You give your time and try hard, so you do not stop.",
+   "show": "You give your time and try hard, so you do not stop.",
+   "zh": "你付出時間、努力嘗試，所以不會停下來。",
+   "label": "③ 怎麼用 How it works",
+   "start": 21.09,
+   "end": 24.728
+  },
+  {
+   "i": 6,
+   "kind": "ex1",
+   "en": "His dedication to music is very strong.",
+   "show": "His dedication to music is very strong.",
+   "zh": "他對音樂的投入非常強。",
+   "label": "例句 1 Example",
+   "start": 25.81,
+   "end": 28.797
+  },
+  {
+   "i": 7,
+   "kind": "ex2",
+   "en": "Dedication gives you resilience when the work is hard.",
+   "show": "Dedication gives you resilience when the work is hard.",
+   "zh": "當工作很困難時，投入會給你韌性。",
+   "label": "例句 2 → 下一個字 resilience",
+   "start": 29.89,
+   "end": 33.268
+  },
+  {
+   "i": 8,
+   "kind": "review",
+   "en": "Remember: dedication. a strong love for your work.",
+   "show": "dedication = a strong love for your work",
+   "zh": "對工作很強的熱愛",
+   "label": "複習 Review",
+   "start": 34.37,
+   "end": 39.375
+  },
+  {
+   "i": 9,
+   "kind": "next",
+   "en": "Now we learn: resilience.",
+   "show": "Now: resilience",
+   "zh": "下一個字：韌性；復原力",
+   "label": "接著學 Now",
+   "start": 40.49,
+   "end": 42.763
+  }
+ ]
+}

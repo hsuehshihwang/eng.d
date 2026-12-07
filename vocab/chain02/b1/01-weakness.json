@@ -1,0 +1,118 @@
+{
+ "id": "weakness",
+ "n": 1,
+ "word": "weakness",
+ "pos": "noun",
+ "cefr": "B1",
+ "cefr_source": "CEFR-J 1.5 (noun B1)",
+ "zh": "弱點；缺點",
+ "video": "b1/01-weakness.mp4",
+ "vtt": "b1/01-weakness.vtt",
+ "duration": 37.05,
+ "next": "adapt",
+ "prev": null,
+ "steps": {
+  "what_is": "A weakness is a thing you cannot do well.",
+  "what_is_zh": "弱點是一件你還做不好的事。",
+  "short": "a thing you cannot do well",
+  "short_zh": "一件你做不好的事",
+  "logic": "You know it, so you can work on it and get better.",
+  "logic_zh": "你知道它，所以可以努力改善，變得更好。",
+  "ex1": "My weakness is that I forget small things.",
+  "ex1_zh": "我的弱點是會忘記小事情。",
+  "ex2": "I know my weakness, so I learn to adapt.",
+  "ex2_zh": "我知道自己的弱點，所以我學著去調整適應。"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "kind": "title",
+   "en": "Word 1. weakness.",
+   "show": "Word 1: weakness",
+   "zh": "弱點；缺點",
+   "label": "新單字 New word",
+   "start": 0.25,
+   "end": 3.176
+  },
+  {
+   "i": 1,
+   "kind": "word",
+   "en": "weakness. weakness.",
+   "show": "weakness",
+   "zh": "noun · B1 · 弱點；缺點",
+   "label": "跟著唸 Say it",
+   "start": 4.29,
+   "end": 7.24
+  },
+  {
+   "i": 2,
+   "kind": "what_is",
+   "en": "A weakness is a thing you cannot do well.",
+   "show": "A weakness is a thing you cannot do well.",
+   "zh": "弱點是一件你還做不好的事。",
+   "label": "① 它是什麼 What is it?",
+   "start": 8.33,
+   "end": 10.938
+  },
+  {
+   "i": 3,
+   "kind": "short",
+   "en": "In short: a thing you cannot do well.",
+   "show": "a thing you cannot do well",
+   "zh": "一件你做不好的事",
+   "label": "② 簡單說 Say it short",
+   "start": 12.05,
+   "end": 14.767
+  },
+  {
+   "i": 4,
+   "kind": "logic",
+   "en": "You know it, so you can work on it and get better.",
+   "show": "You know it, so you can work on it and get better.",
+   "zh": "你知道它，所以可以努力改善，變得更好。",
+   "label": "③ 怎麼用 How it works",
+   "start": 15.85,
+   "end": 18.981
+  },
+  {
+   "i": 5,
+   "kind": "ex1",
+   "en": "My weakness is that I forget small things.",
+   "show": "My weakness is that I forget small things.",
+   "zh": "我的弱點是會忘記小事情。",
+   "label": "例句 1 Example",
+   "start": 20.09,
+   "end": 23.035
+  },
+  {
+   "i": 6,
+   "kind": "ex2",
+   "en": "I know my weakness, so I learn to adapt.",
+   "show": "I know my weakness, so I learn to adapt.",
+   "zh": "我知道自己的弱點，所以我學著去調整適應。",
+   "label": "例句 2 → 下一個字 adapt",
+   "start": 24.13,
+   "end": 27.185
+  },
+  {
+   "i": 7,
+   "kind": "review",
+   "en": "Remember: weakness. a thing you cannot do well.",
+   "show": "weakness = a thing you cannot do well",
+   "zh": "一件你做不好的事",
+   "label": "複習 Review",
+   "start": 28.29,
+   "end": 32.927
+  },
+  {
+   "i": 8,
+   "kind": "next",
+   "en": "Now we learn: adapt.",
+   "show": "Now: adapt",
+   "zh": "下一個字：適應；調整",
+   "label": "接著學 Now",
+   "start": 34.01,
+   "end": 35.953
+  }
+ ]
+}

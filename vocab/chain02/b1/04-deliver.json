@@ -1,0 +1,128 @@
+{
+ "id": "deliver",
+ "n": 4,
+ "word": "deliver",
+ "pos": "verb",
+ "cefr": "B1",
+ "cefr_source": "CEFR-J 1.5 (verb B1)",
+ "zh": "交付；送達",
+ "video": "b1/04-deliver.mp4",
+ "vtt": "b1/04-deliver.vtt",
+ "duration": 42.69,
+ "next": "expectation",
+ "prev": "resolve",
+ "steps": {
+  "what_is": "To deliver is to give something to a person.",
+  "what_is_zh": "交付就是把東西給某個人。",
+  "short": "give it to them on time",
+  "short_zh": "準時把它交給對方",
+  "logic": "You finish the work and give it, so they can use it.",
+  "logic_zh": "你做完工作並交給對方，讓他們可以使用。",
+  "ex1": "The man will deliver the bag to my home.",
+  "ex1_zh": "那位先生會把袋子送到我家。",
+  "ex2": "We deliver good work, so we meet your expectations.",
+  "ex2_zh": "我們交付好的成果，所以符合您的期待。"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "kind": "link_in",
+   "en": "When we resolve problems fast, we can deliver on time.",
+   "show": "When we resolve problems fast, we can deliver on time.",
+   "zh": "當我們很快解決問題，就能準時交付。",
+   "label": "接上一個字 From the last word",
+   "start": 0.25,
+   "end": 4.163
+  },
+  {
+   "i": 1,
+   "kind": "title",
+   "en": "Word 4. deliver.",
+   "show": "Word 4: deliver",
+   "zh": "交付；送達",
+   "label": "新單字 New word",
+   "start": 5.25,
+   "end": 8.161
+  },
+  {
+   "i": 2,
+   "kind": "word",
+   "en": "deliver. deliver.",
+   "show": "deliver",
+   "zh": "verb · B1 · 交付；送達",
+   "label": "跟著唸 Say it",
+   "start": 9.25,
+   "end": 11.96
+  },
+  {
+   "i": 3,
+   "kind": "what_is",
+   "en": "To deliver is to give something to a person.",
+   "show": "To deliver is to give something to a person.",
+   "zh": "交付就是把東西給某個人。",
+   "label": "① 它是什麼 What is it?",
+   "start": 13.05,
+   "end": 15.845
+  },
+  {
+   "i": 4,
+   "kind": "short",
+   "en": "In short: give it to them on time.",
+   "show": "give it to them on time",
+   "zh": "準時把它交給對方",
+   "label": "② 簡單說 Say it short",
+   "start": 16.93,
+   "end": 19.494
+  },
+  {
+   "i": 5,
+   "kind": "logic",
+   "en": "You finish the work and give it, so they can use it.",
+   "show": "You finish the work and give it, so they can use it.",
+   "zh": "你做完工作並交給對方，讓他們可以使用。",
+   "label": "③ 怎麼用 How it works",
+   "start": 20.61,
+   "end": 23.966
+  },
+  {
+   "i": 6,
+   "kind": "ex1",
+   "en": "The man will deliver the bag to my home.",
+   "show": "The man will deliver the bag to my home.",
+   "zh": "那位先生會把袋子送到我家。",
+   "label": "例句 1 Example",
+   "start": 25.05,
+   "end": 27.549
+  },
+  {
+   "i": 7,
+   "kind": "ex2",
+   "en": "We deliver good work, so we meet your expectations.",
+   "show": "We deliver good work, so we meet your expectations.",
+   "zh": "我們交付好的成果，所以符合您的期待。",
+   "label": "例句 2 → 下一個字 expectation",
+   "start": 28.65,
+   "end": 32.6
+  },
+  {
+   "i": 8,
+   "kind": "review",
+   "en": "Remember: deliver. give it to them on time.",
+   "show": "deliver = give it to them on time",
+   "zh": "準時把它交給對方",
+   "label": "複習 Review",
+   "start": 33.69,
+   "end": 38.043
+  },
+  {
+   "i": 9,
+   "kind": "next",
+   "en": "Now we learn: expectation.",
+   "show": "Now: expectation",
+   "zh": "下一個字：期待；預期",
+   "label": "接著學 Now",
+   "start": 39.13,
+   "end": 41.581
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "id": "resolve",
+ "n": 3,
+ "word": "resolve",
+ "pos": "verb",
+ "cefr": "B1",
+ "cefr_source": "CEFR-J 1.5 (verb B1)",
+ "zh": "解決（問題）",
+ "video": "b1/03-resolve.mp4",
+ "vtt": "b1/03-resolve.vtt",
+ "duration": 42.49,
+ "next": "deliver",
+ "prev": "adapt",
+ "steps": {
+  "what_is": "To resolve is to make a problem go away.",
+  "what_is_zh": "解決就是讓問題消失。",
+  "short": "make a problem go away",
+  "short_zh": "讓問題消失",
+  "logic": "You work on the problem, so it is not a problem any more.",
+  "logic_zh": "你處理這個問題，它就不再是問題了。",
+  "ex1": "We met and resolved the problem in one hour.",
+  "ex1_zh": "我們開會，一個小時就解決了問題。",
+  "ex2": "When we resolve problems fast, we can deliver on time.",
+  "ex2_zh": "當我們很快解決問題，就能準時交付。"
+ },
+ "sentences": [
+  {
+   "i": 0,
+   "kind": "link_in",
+   "en": "When the plan changes, I adapt and resolve the problem.",
+   "show": "When the plan changes, I adapt and resolve the problem.",
+   "zh": "當計畫改變時，我會調整並解決問題。",
+   "label": "接上一個字 From the last word",
+   "start": 0.25,
+   "end": 3.933
+  },
+  {
+   "i": 1,
+   "kind": "title",
+   "en": "Word 3. resolve.",
+   "show": "Word 3: resolve",
+   "zh": "解決（問題）",
+   "label": "新單字 New word",
+   "start": 5.05,
+   "end": 7.913
+  },
+  {
+   "i": 2,
+   "kind": "word",
+   "en": "resolve. resolve.",
+   "show": "resolve",
+   "zh": "verb · B1 · 解決（問題）",
+   "label": "跟著唸 Say it",
+   "start": 9.01,
+   "end": 11.772
+  },
+  {
+   "i": 3,
+   "kind": "what_is",
+   "en": "To resolve is to make a problem go away.",
+   "show": "To resolve is to make a problem go away.",
+   "zh": "解決就是讓問題消失。",
+   "label": "① 它是什麼 What is it?",
+   "start": 12.89,
+   "end": 15.484
+  },
+  {
+   "i": 4,
+   "kind": "short",
+   "en": "In short: make a problem go away.",
+   "show": "make a problem go away",
+   "zh": "讓問題消失",
+   "label": "② 簡單說 Say it short",
+   "start": 16.57,
+   "end": 19.245
+  },
+  {
+   "i": 5,
+   "kind": "logic",
+   "en": "You work on the problem, so it is not a problem any more.",
+   "show": "You work on the problem, so it is not a problem any more.",
+   "zh": "你處理這個問題，它就不再是問題了。",
+   "label": "③ 怎麼用 How it works",
+   "start": 20.33,
+   "end": 24.072
+  },
+  {
+   "i": 6,
+   "kind": "ex1",
+   "en": "We met and resolved the problem in one hour.",
+   "show": "We met and resolved the problem in one hour.",
+   "zh": "我們開會，一個小時就解決了問題。",
+   "label": "例句 1 Example",
+   "start": 25.17,
+   "end": 27.854
+  },
+  {
+   "i": 7,
+   "kind": "ex2",
+   "en": "When we resolve problems fast, we can deliver on time.",
+   "show": "When we resolve problems fast, we can deliver on time.",
+   "zh": "當我們很快解決問題，就能準時交付。",
+   "label": "例句 2 → 下一個字 deliver",
+   "start": 28.97,
+   "end": 32.883
+  },
+  {
+   "i": 8,
+   "kind": "review",
+   "en": "Remember: resolve. make a problem go away.",
+   "show": "resolve = make a problem go away",
+   "zh": "讓問題消失",
+   "label": "複習 Review",
+   "start": 33.97,
+   "end": 38.391
+  },
+  {
+   "i": 9,
+   "kind": "next",
+   "en": "Now we learn: deliver.",
+   "show": "Now: deliver",
+   "zh": "下一個字：交付；送達",
+   "label": "接著學 Now",
+   "start": 39.49,
+   "end": 41.409
+  }
+ ]
+}

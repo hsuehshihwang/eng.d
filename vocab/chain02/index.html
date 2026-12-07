@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>單字鏈 02 · eng.d</title>
+<link rel="stylesheet" href="../../assets/site.css?v=1">
+</head>
+<body>
+<div class="wrap">
+  <nav class="tabs" aria-label="分頁">
+    <a href="../../">首頁 Home</a>
+    <a href="../">單字 Vocab</a>
+    <a href="../chain01/">單字鏈 01</a>
+    <a href="./" aria-current="page">單字鏈 02</a>
+  </nav>
+  <header>
+    <p class="kicker">Vocab chain 02 · B1 → B2 → C1</p>
+    <h1>單字鏈 02：面試</h1>
+    <p class="lede">weakness → adapt → resolve → deliver → expectation → initiative → dedication → resilience → versatile → credential → 回到 weakness。工作面試用得到的 10 個字。</p>
+  </header>
+
+  <div class="layout">
+    <section class="card" aria-labelledby="now-title">
+      <h2 class="now-title" id="now-title">載入中…</h2>
+      <video id="player" controls playsinline preload="metadata"></video>
+      <div class="toolbar">
+        <button type="button" id="prev">← 上一個字</button>
+        <button type="button" id="next">下一個字 →</button>
+        <label class="field">速度
+          <select id="speed">
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.25">1.25x</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="single" checked> 點句子只播那一句</label>
+        <label class="check"><input type="checkbox" id="repeat"> 重複這一句</label>
+        <label class="check"><input type="checkbox" id="auto-next"> 自動播下一個字</label>
+      </div>
+    </section>
+
+    <aside class="card">
+      <h2>單字</h2>
+      <div id="word-list"></div>
+    </aside>
+
+    <section class="card" aria-labelledby="sent-h">
+      <h2 id="sent-h">逐句點播</h2>
+      <p class="hint">點一句就跳到那一句播放；勾「只播那一句」會在句尾停下，勾「重複」會一直重播。</p>
+      <div class="sentences" id="sentences"></div>
+    </section>
+
+    <section class="card" aria-labelledby="steps-h">
+      <h2 id="steps-h">三步解釋</h2>
+      <div class="steps" id="steps"></div>
+      <h2 style="margin-top:14px">例句</h2>
+      <div class="sentences" id="examples"></div>
+    </section>
+
+    <section class="card full" aria-labelledby="map-h">
+      <h2 id="map-h">單字鏈心智圖</h2>
+      <p class="hint">每個字的最後一句例句帶出下一個字。點圓圈就能跳到那個字。</p>
+      <div class="map-wrap" id="map"></div>
+    </section>
+
+    <section class="card full" aria-labelledby="w5-h">
+      <h2 id="w5-h">5W1H 串起整條鏈</h2>
+      <table class="w5">
+        <tr><th>Who 誰</th><td>I and the person who asks me questions. 我，和問我問題的面試官。</td></tr>
+        <tr><th>What 什麼</th><td>My <b>credentials</b>, and my <b>weakness</b>. 我的<b>資歷</b>，還有我的<b>弱點</b>。</td></tr>
+        <tr><th>When 何時</th><td>When the plan changes, I <b>adapt</b>. 當計畫改變，我會<b>調整適應</b>。</td></tr>
+        <tr><th>Where 哪裡</th><td>In the interview room, and later at work. 在面試的房間，之後在工作的地方。</td></tr>
+        <tr><th>Why 為什麼</th><td>To <b>deliver</b> good work and meet their <b>expectations</b>. 為了<b>交付</b>好成果，符合對方的<b>期待</b>。</td></tr>
+        <tr><th>How 怎麼做</th><td>Know my <b>weakness</b> → <b>adapt</b> → <b>resolve</b> problems → <b>deliver</b> → meet <b>expectations</b> → show <b>initiative</b> and <b>dedication</b> → keep <b>resilience</b> → be <b>versatile</b> → show <b>credentials</b>.</td></tr>
+      </table>
+    </section>
+  </div>
+  <p class="foot">語音：en-US-JennyNeural −20%。主題：工作面試。等級來源：CEFR-J Vocabulary Profile 1.5（B1、B2）、Octanove Vocabulary Profile C1/C2 1.0（C1）。</p>
+</div>
+<script src="player.js?v=1"></script>
+</body>
+</html>
