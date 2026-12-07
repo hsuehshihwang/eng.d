@@ -13,6 +13,18 @@
       ]
     },
     {
+      "dir": "listening",
+      "items": [
+        {
+          "path": "listening/at-the-airport-qa.mp3",
+          "name": "at-the-airport-qa.mp3",
+          "kind": "audio",
+          "subtitle": "listening/at-the-airport-qa.vtt",
+          "zh": "listening/at-the-airport-qa.zh.vtt"
+        }
+      ]
+    },
+    {
       "dir": "samples",
       "items": [
         {
