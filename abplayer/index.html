@@ -45,6 +45,34 @@ body.hide-zh .lb .zh{display:none}
 .repo-item .nm{flex:1 1 160px;min-width:0;overflow-wrap:anywhere}
 .repo-item .tag{color:var(--tx2);font-size:12px}
 .repo-item.on{background:var(--acs);border-color:var(--ac);color:var(--ac)}
+#minibar{
+  display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;max-width:100%;
+  box-sizing:border-box;overflow:hidden;
+  background:#121417;color:#e9ebee;border-top:1px solid #343a42;
+  box-shadow:0 -8px 24px rgba(0,0,0,.35);
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+  flex-direction:column;gap:6px
+}
+body.has-minibar #minibar{display:flex}
+.mini-cue{
+  display:block;width:100%;max-width:100%;margin:0;text-align:left;cursor:pointer;
+  background:transparent;color:inherit;border:0;border-radius:8px;padding:2px 2px 0;
+  min-height:40px;white-space:normal
+}
+.mini-en,.mini-zh{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;word-break:break-word}
+.mini-en{-webkit-line-clamp:2;font-size:14px;line-height:1.35;font-weight:600}
+.mini-zh{-webkit-line-clamp:2;font-size:13px;line-height:1.35;color:#b7ead4;margin-top:2px}
+.mini-zh:empty,body.hide-zh .mini-zh{display:none}
+.mini-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:100%}
+#minibar .mini-row button{
+  min-height:44px;min-width:44px;padding:8px 10px;font-size:14px;line-height:1.1;
+  background:#1c1f24;color:#e9ebee;border:1px solid #343a42;border-radius:999px
+}
+#minibar .mini-row button.pri{background:#5b9cff;border-color:#5b9cff;color:#fff}
+#minibar .mini-row button.on{background:#1c2a40;border-color:#5b9cff;color:#5b9cff;font-weight:700}
+.mini-time{margin-left:auto;font-size:12px;color:#9aa3ad;white-space:nowrap}
+body.has-minibar main{padding-bottom:calc(16px + var(--minibar-h, 132px))}
+body.has-minibar .sec{scroll-margin-bottom:calc(var(--minibar-h, 132px) + 12px)}
 
 .recent a{color:var(--ac);cursor:pointer;text-decoration:none;font-size:14px}
 #dock{display:none}
@@ -79,6 +107,17 @@ body.hide-zh .lb .zh{display:none}
     box-shadow:0 -6px 20px rgba(0,0,0,.12)
   }
   body.has-player #dock button{flex:1 1 0;min-width:0;min-height:44px;padding:8px 2px;font-size:12px;line-height:1.15;white-space:nowrap}
+  body.has-player.has-minibar #minibar{bottom:var(--dock-h, 0px);padding-bottom:8px}
+  body.has-player.has-minibar main{padding-bottom:calc(12px + var(--minibar-h, 132px))}
+}
+@media (max-width:900px){
+  main, .box, .row, .sec, .repo-item, .hint, .sub, h1, h2{min-width:0;max-width:100%}
+  .hint, .sub, .sec .lb, .lb .en, .lb .zh{overflow-wrap:anywhere}
+  .sub a{display:inline-flex;align-items:center;min-height:44px}
+  button,.btn,select,.repo-item{min-height:40px}
+  button.s{min-height:40px;min-width:40px}
+  input[type=text],input[type=number],select,textarea{max-width:100%;font-size:16px}
+  .player video,.player audio{max-width:100%}
 }
 </style>
 </head>
@@ -107,6 +146,7 @@ body.hide-zh .lb .zh{display:none}
 
 <div id="playerArea" class="hide">
 <h2>2. 播放器</h2>
+<div id="playerBlock">
 <div class="player" id="player"></div>
 <div class="box" style="margin-top:10px">
   <div class="row" id="transport"><button type="button" id="prevSec">上一段</button><button type="button" id="play" class="pri">播放 (Space)</button><button type="button" id="nextSec">下一段</button><span class="mono" id="now">0:00.0</span><span class="mono hint" id="loopInfo"></span></div>
@@ -127,6 +167,7 @@ body.hide-zh .lb .zh{display:none}
   <div class="hint" id="rateNote"></div>
   <div class="row"><button id="addSec" class="pri">加入目前 A-B 為段落</button></div>
   <div class="hint">快捷鍵：Space 播放/暫停 · A / B 設定端點 · L 循環開關 · , / . 或 PageUp / PageDown 上一段/下一段 · ←/→ 跳 2 秒（Shift 為 0.5 秒）</div>
+</div>
 </div>
 <div class="msg" id="msg"></div>
 
@@ -181,6 +222,19 @@ body.hide-zh .lb .zh{display:none}
   <button type="button" id="dockB">B</button>
   <button type="button" id="dockLoop" aria-pressed="false">循環</button>
 </nav>
+<div id="minibar" role="region" aria-label="迷你播放器">
+  <button type="button" id="miniCue" class="mini-cue">
+    <span id="miniEn" class="mini-en"></span>
+    <span id="miniZh" class="mini-zh"></span>
+  </button>
+  <div class="mini-row">
+    <button type="button" id="miniPrev">上一段</button>
+    <button type="button" id="miniPlay" class="pri">播放</button>
+    <button type="button" id="miniNext">下一段</button>
+    <button type="button" id="miniLoop" aria-pressed="false">循環</button>
+    <span id="miniTime" class="mini-time mono">0:00.0</span>
+  </div>
+</div>
 
 <script id="core">
 // ===== pure functions (tested in node) =====
@@ -340,6 +394,7 @@ function setSource(src){
   msg(repoOverride?("已載入這台裝置存過的 "+S.secs.length+" 個段落。"):(src.repoPath?"":(st?"已載入此來源先前儲存的 "+st.length+" 個段落。":(LS?"":"此環境無法使用 localStorage，段落僅保存在本次開啟期間，請用「匯出 JSON」備份。"))));
   renderAll();
   if(typeof updateRepoHint==="function")updateRepoHint();
+  if(typeof watchMini==="function")watchMini();
 }
 function makeYt(vid){
   var go=function(){ytp=new YT.Player("ytp",{videoId:vid,playerVars:{playsinline:1,rel:0,modestbranding:1},events:{
@@ -390,7 +445,9 @@ function renderSecs(){var w=$("secs");w.innerHTML="";var n=S.secs.length;$("secH
       var u=document.createElement("button");u.className="s";u.textContent="用目前 A-B";u.onclick=function(){if(S.A!==null&&S.B!==null&&S.B>S.A){s.a=S.A;s.b=S.B;save();renderSecs();}};r2.appendChild(u);
       d.appendChild(r2);setTimeout(function(){ta.focus();},0);}
     w.appendChild(d);});
-  syncZhButtons();}
+  syncZhButtons();
+  if(typeof updateMiniCue==="function")updateMiniCue();
+}
 function renderAll(){renderAB();renderRates();renderTabs();renderSecs();}
 
 // ===== actions =====
@@ -420,6 +477,8 @@ function syncSecStates(doScroll){var rows=$("secs").children;
     var ob=rows[i].querySelector(".js-once");if(ob)ob.classList.toggle("on",on&&S.once);
     var lb=rows[i].querySelector(".js-loop");if(lb){var lon=on&&S.loop&&!S.once;lb.classList.toggle("on",lon);lb.setAttribute("aria-pressed",lon?"true":"false");}}
   var dl=$("dockLoop");if(dl){dl.classList.toggle("on",!!S.loop);dl.setAttribute("aria-pressed",S.loop?"true":"false");}
+  var ml=$("miniLoop");if(ml){ml.classList.toggle("on",!!S.loop);ml.setAttribute("aria-pressed",S.loop?"true":"false");}
+  if(typeof updateMiniCue==="function")updateMiniCue();
   if(doScroll)scrollActiveIntoView("auto");}
 function scrollActiveIntoView(behavior){var rows=$("secs").children;var el=S.active>=0?rows[S.active]:null;if(!el)return;lastHl=S.active;
   var b=behavior||"smooth";try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)b="auto";el.scrollIntoView({block:"nearest",behavior:b});}catch(e){try{el.scrollIntoView(false);}catch(e2){}}}
@@ -433,6 +492,8 @@ function toggle(){if(!P)return;if(P.playing())P.pause();else P.play();}
 // loop engine (~50ms polling)
 setInterval(function(){if(!P)return;var t=P.time(),playing=P.playing();$("now").textContent=fmt(t)+(P.duration()?" / "+fmt(P.duration()):"");
   $("play").textContent=playing?"暫停 (Space)":"播放 (Space)";$("dockPlay").textContent=playing?"暫停":"播放";
+  var mp=$("miniPlay");if(mp)mp.textContent=playing?"暫停":"播放";
+  var mt=$("miniTime");if(mt)mt.textContent=fmt(t)+(P.duration()?" / "+fmt(P.duration()):"");
   var n=parseInt($("repN").value,10)||0,gap=parseFloat($("gap").value)||0;
   $("loopInfo").textContent=S.loop?"循環中 · 第 "+(S.count+1)+" 遍"+(n>0?" / "+n:""):(S.once?"這段播放一次":(S.clickMode==="continue"&&playing?"接著往下播":""));
   if(playing&&!S.loop&&!S.once&&S.edit<0){var cur=sectionAt(t);if(cur>=0&&cur!==S.active){S.active=cur;syncSecStates(true);}else syncSecStates(false);}else syncSecStates(false);
@@ -511,6 +572,7 @@ function applyShowZh(){
   var box=$("showZh");if(box)box.checked=!!S.showZh;
   document.body.classList.toggle("hide-zh",!S.showZh);
   sset("abrep:showZh",S.showZh?"show":"hide");
+  if(typeof measureMini==="function")measureMini();
 }
 function setShowZh(on){S.showZh=!!on;applyShowZh();}
 function syncZhButtons(){
@@ -763,7 +825,84 @@ function restoreRepoSubs(){
   msg("正在還原 repo 字幕…");
   return applyRepoSubs(item);
 }
+var miniObs=null;
+function playerScrolledAway(entry){
+  if(!entry)return false;
+  var top=entry.rootBounds?entry.rootBounds.top:0;
+  return entry.boundingClientRect.bottom<=top+1;
+}
+function playerIsAbove(){
+  var el=$("playerBlock")||$("player");
+  if(!el)return false;
+  var root=miniRoot();
+  var top=root?root.getBoundingClientRect().top:0;
+  return el.getBoundingClientRect().bottom<=top+1;
+}
+var miniScrollEl=null;
+function onMiniScroll(){if(S.src)setMiniBar(playerIsAbove());}
+function measureMini(){
+  var bar=$("minibar");if(!bar)return;
+  var dock=$("dock"),dockH=0;
+  if(dock&&getComputedStyle(dock).display!=="none")dockH=dock.offsetHeight;
+  document.documentElement.style.setProperty("--dock-h",dockH+"px");
+  if(!document.body.classList.contains("has-minibar"))return;
+  var h=bar.offsetHeight||132;
+  document.documentElement.style.setProperty("--minibar-h",h+"px");
+}
+function setMiniBar(on){
+  on=!!on&&!!S.src&&!$("playerArea").classList.contains("hide");
+  document.body.classList.toggle("has-minibar",on);
+  measureMini();
+}
+function currentCue(){
+  if(S.active>=0&&S.secs[S.active])return S.secs[S.active];
+  if(!P||!S.secs.length)return null;
+  var t=P.time(),i,s;
+  for(i=0;i<S.secs.length;i++){s=S.secs[i];if(t+0.05>=s.a&&t<s.b)return s;}
+  for(i=0;i<S.secs.length;i++){if(S.secs[i].a>=t-0.05)return S.secs[i];}
+  return S.secs[S.secs.length-1];
+}
+function updateMiniCue(){
+  var en=$("miniEn"),zh=$("miniZh");if(!en)return;
+  var s=currentCue();
+  var nextEn=s?(s.label||"（這句沒有文字）"):"（尚無對到的句子）";
+  var nextZh=s&&s.zh?s.zh:"";
+  if(en.textContent===nextEn&&zh&&zh.textContent===nextZh)return;
+  en.textContent=nextEn;
+  if(zh)zh.textContent=nextZh;
+  if(document.body.classList.contains("has-minibar"))measureMini();
+}
+function miniRoot(){
+  var main=document.querySelector("main");
+  if(!main)return null;
+  var oy=getComputedStyle(main).overflowY;
+  return (oy==="auto"||oy==="scroll")?main:null;
+}
+function watchMini(){
+  if(miniObs){miniObs.disconnect();miniObs=null;}
+  var el=$("playerBlock")||$("player");
+  if(!el||!S.src||$("playerArea").classList.contains("hide")||typeof IntersectionObserver==="undefined"){setMiniBar(false);return;}
+  var root=miniRoot();
+  miniObs=new IntersectionObserver(function(ents){setMiniBar(playerScrolledAway(ents[ents.length-1]));},{root:root,threshold:[0,0.01,1]});
+  miniObs.observe(el);
+  var scrollEl=root||window;
+  if(miniScrollEl!==scrollEl){
+    if(miniScrollEl)miniScrollEl.removeEventListener("scroll",onMiniScroll);
+    miniScrollEl=scrollEl;
+    scrollEl.addEventListener("scroll",onMiniScroll,{passive:true});
+  }
+  onMiniScroll();
+}
 function bootRepoMedia(){
+  if($("miniPrev"))$("miniPrev").onclick=function(){stepSec(-1);};
+  if($("miniNext"))$("miniNext").onclick=function(){stepSec(1);};
+  if($("miniPlay"))$("miniPlay").onclick=toggle;
+  if($("miniLoop"))$("miniLoop").onclick=function(){setLoop(!S.loop);};
+  if($("miniCue"))$("miniCue").onclick=function(){
+    if(S.active<0&&P){var i=sectionAt(P.time());if(i>=0){S.active=i;syncSecStates(false);}}
+    scrollActiveIntoView("smooth");
+  };
+  window.addEventListener("resize",function(){watchMini();measureMini();});
   if($("repoRestore"))$("repoRestore").onclick=function(){restoreRepoSubs();};
   var m="";
   try{m=new URLSearchParams(location.search).get("m")||"";}catch(e){}
