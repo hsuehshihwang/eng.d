@@ -44,6 +44,26 @@ jobs:
           git commit -m "Update abplayer media manifest [abplayer manifest]"
           git push origin HEAD:master
 
+      - name: Request a Pages build of the manifest commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          msg=$(git log -1 --format=%s)
+          echo "HEAD: $msg"
+          case "$msg" in
+            *"[abplayer manifest]"*)
+              # Branch Pages does not build a GITHUB_TOKEN push. Ask it to
+              # build the commit we just pushed. Actions deploy below also
+              # publishes this workspace, which already contains that manifest.
+              gh api --method POST "repos/${{ github.repository }}/pages/builds"
+              echo "pages build request exit:$?"
+              ;;
+            *)
+              echo "manifest unchanged; this push builds Pages on its own"
+              ;;
+          esac
+
       - name: Prepare site
         run: |
           mkdir -p _site
