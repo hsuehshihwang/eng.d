@@ -21,6 +21,76 @@
           "kind": "audio",
           "subtitle": "listening/at-the-airport-qa.vtt",
           "zh": "listening/at-the-airport-qa.zh.vtt"
+        },
+        {
+          "path": "listening/at-the-hospital-qa.mp3",
+          "name": "at-the-hospital-qa.mp3",
+          "kind": "audio",
+          "subtitle": "listening/at-the-hospital-qa.vtt",
+          "zh": "listening/at-the-hospital-qa.zh.vtt"
+        },
+        {
+          "path": "listening/at-the-hotel-qa.mp3",
+          "name": "at-the-hotel-qa.mp3",
+          "kind": "audio",
+          "subtitle": "listening/at-the-hotel-qa.vtt",
+          "zh": "listening/at-the-hotel-qa.zh.vtt"
+        },
+        {
+          "path": "listening/at-the-library-qa.mp3",
+          "name": "at-the-library-qa.mp3",
+          "kind": "audio",
+          "subtitle": "listening/at-the-library-qa.vtt",
+          "zh": "listening/at-the-library-qa.zh.vtt"
+        },
+        {
+          "path": "listening/at-the-restaurant-qa.mp3",
+          "name": "at-the-restaurant-qa.mp3",
+          "kind": "audio",
+          "subtitle": "listening/at-the-restaurant-qa.vtt",
+          "zh": "listening/at-the-restaurant-qa.zh.vtt"
+        },
+        {
+          "path": "listening/at-the-supermarket-qa.mp3",
+          "name": "at-the-supermarket-qa.mp3",
+          "kind": "audio",
+          "subtitle": "listening/at-the-supermarket-qa.vtt",
+          "zh": "listening/at-the-supermarket-qa.zh.vtt"
+        },
+        {
+          "path": "listening/before-an-exam-qa.mp3",
+          "name": "before-an-exam-qa.mp3",
+          "kind": "audio",
+          "subtitle": "listening/before-an-exam-qa.vtt",
+          "zh": "listening/before-an-exam-qa.zh.vtt"
+        },
+        {
+          "path": "listening/by-bus-and-mrt-qa.mp3",
+          "name": "by-bus-and-mrt-qa.mp3",
+          "kind": "audio",
+          "subtitle": "listening/by-bus-and-mrt-qa.vtt",
+          "zh": "listening/by-bus-and-mrt-qa.zh.vtt"
+        },
+        {
+          "path": "listening/in-the-morning-qa.mp3",
+          "name": "in-the-morning-qa.mp3",
+          "kind": "audio",
+          "subtitle": "listening/in-the-morning-qa.vtt",
+          "zh": "listening/in-the-morning-qa.zh.vtt"
+        },
+        {
+          "path": "listening/on-the-weekend-qa.mp3",
+          "name": "on-the-weekend-qa.mp3",
+          "kind": "audio",
+          "subtitle": "listening/on-the-weekend-qa.vtt",
+          "zh": "listening/on-the-weekend-qa.zh.vtt"
+        },
+        {
+          "path": "listening/online-shopping-qa.mp3",
+          "name": "online-shopping-qa.mp3",
+          "kind": "audio",
+          "subtitle": "listening/online-shopping-qa.vtt",
+          "zh": "listening/online-shopping-qa.zh.vtt"
         }
       ]
     },
