@@ -1,5 +1,5 @@
 /* eng.d AB player service worker. Cache names are versioned; bump them to drop old caches. */
-var SHELL = "abplayer-shell-v1";
+var SHELL = "abplayer-shell-v2";
 var MEDIA = "abplayer-media-v1";
 var MEDIA_EXT = { mp3: 1, m4a: 1, wav: 1, ogg: 1, mp4: 1, webm: 1, vtt: 1, srt: 1 };
 var PRECACHE = [
