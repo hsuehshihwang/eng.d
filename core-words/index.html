@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>核心單字分層 · eng.d</title>
+<style>
+:root{
+  --bg:#f5f7fa; --card:#fff; --ink:#1d2733; --muted:#66727f; --line:#dde3ea; --brand:#1f6f5c;
+  --l0:#1565c0; --l0bg:#e8f1fc; --l1:#c2570c; --l1bg:#fdeee1; --l2:#2e7d32; --l2bg:#e6f4e7;
+  --l3:#7b3fa0; --l3bg:#f1e7f7; --l4:#ad1457; --l4bg:#fbe4ee; --cand:#6d4c41; --candbg:#efe8e4;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",Roboto,sans-serif}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.top a.home{color:#fff;text-decoration:none;font-weight:600;padding:6px 12px;border:1px solid rgba(255,255,255,.55);border-radius:999px;white-space:nowrap}
+.top a.home:hover{background:rgba(255,255,255,.15)}
+.top h1{font-size:17px;margin:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{max-width:1180px;margin:0 auto;padding:16px}
+.intro{color:var(--muted);font-size:14px;margin:4px 0 14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.stat b{display:block;font-size:26px;line-height:1.1}
+.stat span{font-size:13px;color:var(--muted)}
+.stat.on{outline:2px solid var(--brand)}
+.stat.total{cursor:default}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;-webkit-overflow-scrolling:touch}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}
+.tab.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.tab small{font-weight:400;opacity:.8;margin-left:4px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.tools input[type=search]{flex:1 1 220px;min-width:0;padding:10px 14px;border:1px solid var(--line);border-radius:999px;font:inherit;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.legend{font-size:13px;color:var(--muted);margin:2px 0 12px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.sw{display:inline-block;padding:0 8px;border-radius:6px;font-weight:600;font-size:13px}
+.info{font-size:14px;color:var(--muted);margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--l0);border-radius:var(--radius);padding:12px 14px;scroll-margin-top:70px}
+.card.hl{animation:hl 1.8s ease-out}
+@keyframes hl{0%,30%{box-shadow:0 0 0 4px #ffd54f;background:#fff9e0}100%{box-shadow:none}}
+.card .head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.word{font-size:22px;font-weight:700;line-height:1.2}
+.alt{font-size:13px;color:var(--muted)}
+.zh{font-size:16px;color:#2c3e50}
+.spk{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.spk:hover{background:#f0f4f8}
+.spk.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.def{margin:8px 0 6px;font-size:16px}
+.def a.w{text-decoration:none;border-bottom:2px solid;cursor:pointer;border-radius:3px;padding:0 1px}
+.def a.w:hover{filter:brightness(.85)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:12px}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;background:#eef1f4;color:#47535f}
+.note{font-size:14px;color:var(--muted);margin:8px 0 0}
+.reason{margin:8px 0 0;font-size:14px}
+.used{border:none;background:none;color:var(--l0);cursor:pointer;font:inherit;font-size:13px;padding:0;text-decoration:underline}
+.empty{padding:40px 10px;text-align:center;color:var(--muted)}
+.err{background:#fff3cd;border:1px solid #ffe08a;border-radius:var(--radius);padding:14px;margin:16px 0}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 12px}
+@media (max-width:520px){
+  main{padding:12px}
+  .top h1{font-size:15px}
+  .word{font-size:20px}
+  .grid{grid-template-columns:1fr}
+  .stat b{font-size:22px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="../">回首頁</a>
+  <h1>核心單字分層</h1>
+</header>
+<main>
+  <p class="intro">用簡單的字解釋比較難的字。第0層是核心字；比較難的字放在上一層，只用下面的層來解釋。點定義裡的任何一個字，就會跳到那個字的卡片。</p>
+  <section class="stats" id="stats" aria-label="各層字數"></section>
+  <nav class="tabs" id="tabs" aria-label="分層"></nav>
+  <div class="tools">
+    <input type="search" id="q" placeholder="搜尋英文、中文或定義…" aria-label="搜尋" autocomplete="off">
+  </div>
+  <div class="chips" id="tagchips" aria-label="標籤篩選"></div>
+  <div class="legend" id="legend"></div>
+  <p class="info" id="info" aria-live="polite"></p>
+  <div id="list" class="grid"></div>
+</main>
+<footer>資料在 <a href="layers.json">layers.json</a>，可以直接修改。來源：Core English Vocabulary v1.1；C. K. Ogden, Basic English 850。</footer>
+
+<script>
+(function(){
+'use strict';
+var COLORS=[['--l0','--l0bg'],['--l1','--l1bg'],['--l2','--l2bg'],['--l3','--l3bg'],['--l4','--l4bg']];
+function lc(n){var c=COLORS[n%COLORS.length];return {fg:'var('+c[0]+')',bg:'var('+c[1]+')'};}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function $(id){return document.getElementById(id);}
+
+var data=null, byWord={}, usedBy={};
+var state={tab:'0',q:'',tag:'',usedBy:''};
+var CAND='cand';
+
+function load(){
+  fetch('layers.json',{cache:'no-cache'}).then(function(r){
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return r.json();
+  }).then(init).catch(function(e){
+    $('list').innerHTML='<div class="err">讀不到 layers.json（'+esc(e.message)+'）。請用網址打開這個頁面（例如 GitHub Pages），不要直接用檔案開啟。</div>';
+  });
+}
+
+function init(d){
+  data=d;
+  d.entries.forEach(function(e){byWord[e.word.toLowerCase()]=e;});
+  d.entries.forEach(function(e){
+    (e.uses||[]).forEach(function(u){(usedBy[u]=usedBy[u]||[]).push(e.word);});
+  });
+  readHash();
+  buildStats(); buildTabs(); buildLegend(); bind();
+  render();
+  if(state.jump) jumpTo(state.jump,true);
+}
+
+function counts(){
+  var c={};
+  data.layers.forEach(function(l){c[l.id]=0;});
+  data.entries.forEach(function(e){c[e.layer]=(c[e.layer]||0)+1;});
+  return c;
+}
+
+function buildStats(){
+  var c=counts(), h='', total=0;
+  data.layers.forEach(function(l){
+    total+=c[l.id];
+    var col=lc(l.id);
+    h+='<button class="stat" data-tab="'+l.id+'" style="border-top:4px solid '+col.fg+'"><b>'+c[l.id]+'</b><span>'+esc(l.name)+'</span></button>';
+  });
+  h+='<button class="stat" data-tab="'+CAND+'" style="border-top:4px solid var(--cand)"><b>'+data.candidates.length+'</b><span>待決定</span></button>';
+  h+='<div class="stat total" style="border-top:4px solid #999"><b>'+total+'</b><span>已分層合計</span></div>';
+  $('stats').innerHTML=h;
+}
+
+function buildTabs(){
+  var c=counts(), h='';
+  data.layers.forEach(function(l){
+    h+='<button class="tab" data-tab="'+l.id+'">'+esc(l.name)+'<small>'+c[l.id]+'</small></button>';
+  });
+  h+='<button class="tab" data-tab="'+CAND+'">待決定<small>'+data.candidates.length+'</small></button>';
+  $('tabs').innerHTML=h;
+}
+
+function buildLegend(){
+  var h='<span>顏色：</span>';
+  data.layers.forEach(function(l){
+    var col=lc(l.id);
+    h+='<span><span class="sw" style="color:'+col.fg+';background:'+col.bg+'">'+esc(l.name)+'的字</span></span>';
+  });
+  $('legend').innerHTML=h;
+}
+
+function bind(){
+  document.addEventListener('click',function(ev){
+    var t=ev.target.closest('[data-tab]');
+    if(t){setTab(t.getAttribute('data-tab'));return;}
+    var w=ev.target.closest('a.w');
+    if(w){ev.preventDefault();jumpTo(w.getAttribute('data-w'));return;}
+    var s=ev.target.closest('.spk');
+    if(s){speak(s);return;}
+    var u=ev.target.closest('.used');
+    if(u){state.usedBy=u.getAttribute('data-w');state.q='';state.tag='';$('q').value='';render();window.scrollTo({top:$('tabs').offsetTop-60,behavior:'smooth'});return;}
+    var ch=ev.target.closest('.chip');
+    if(ch){
+      if(ch.hasAttribute('data-clear')){state.usedBy='';}
+      else{var v=ch.getAttribute('data-tag');state.tag=(state.tag===v)?'':v;}
+      render();
+    }
+  });
+  $('q').addEventListener('input',function(){state.q=this.value;render();});
+  window.addEventListener('hashchange',function(){readHash();if(state.jump)jumpTo(state.jump,true);else render();});
+}
+
+function readHash(){
+  var h=location.hash.replace(/^#/,''); state.jump='';
+  if(!h) return;
+  var m=h.match(/^w=(.+)$/); if(m){state.jump=decodeURIComponent(m[1]).toLowerCase();return;}
+  m=h.match(/^layer=(\w+)$/); if(m){state.tab=m[1];}
+}
+
+function setTab(t){
+  state.tab=t; state.tag=''; state.usedBy='';
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function jumpTo(word,fromHash){
+  var e=byWord[String(word).toLowerCase()];
+  if(!e) return;
+  state.tab=String(e.layer); state.q=''; state.tag=''; state.usedBy='';
+  $('q').value='';
+  render();
+  var el=document.getElementById('w-'+e.word.toLowerCase());
+  if(el){
+    el.scrollIntoView({behavior:fromHash?'auto':'smooth',block:'center'});
+    el.classList.remove('hl'); void el.offsetWidth; el.classList.add('hl');
+  }
+  if(!fromHash){try{history.replaceState(null,'','#w='+encodeURIComponent(e.word.toLowerCase()));}catch(x){}}
+}
+
+function matches(e,q){
+  if(!q) return true;
+  q=q.toLowerCase();
+  var s=(e.word+' '+(e.alt||'')+' '+e.zh+' '+(e.def||'')+' '+(e.subgroup||'')+' '+(e.group||'')+' '+(e.reason||'')+' '+(e.reason_zh||'')).toLowerCase();
+  return s.indexOf(q)>=0;
+}
+
+function currentList(){
+  var arr;
+  if(state.tab===CAND) arr=data.candidates.map(function(c){return {word:c.word,zh:c.zh,tags:c.tags||[],cand:true,reason:c.reason,reason_zh:c.reason_zh,source:c.source};});
+  else arr=data.entries.filter(function(e){return String(e.layer)===state.tab;});
+  if(state.usedBy){
+    var set={}; (usedBy[state.usedBy]||[]).forEach(function(w){set[w.toLowerCase()]=1;});
+    arr=data.entries.filter(function(e){return set[e.word.toLowerCase()];});
+  }
+  if(state.tag) arr=arr.filter(function(e){return (e.tags||[]).indexOf(state.tag)>=0||(state.tag==='src:gap'&&e.source==='gap')||(state.tag==='src:850'&&e.source==='basic-850');});
+  if(state.q) arr=arr.filter(function(e){return matches(e,state.q.trim());});
+  return arr;
+}
+
+function tagChips(){
+  var h='', list=[];
+  if(state.tab===CAND){
+    list=[['src:850','Basic English 850 的字'],['src:gap','定義時缺的字（不在 850 裡）']];
+  } else if(!state.usedBy){
+    var L=Number(state.tab);
+    Object.keys(data.tags).forEach(function(id){
+      var t=data.tags[id];
+      if((t.layers||[]).indexOf(L)>=0) list.push([id,t.zh]);
+    });
+  }
+  list.forEach(function(p){h+='<button class="chip'+(state.tag===p[0]?' on':'')+'" data-tag="'+esc(p[0])+'">'+esc(p[1])+'</button>';});
+  if(state.usedBy) h='<button class="chip on" data-clear="1">只看用到「'+esc(state.usedBy)+'」的字 ✕</button>';
+  $('tagchips').innerHTML=h;
+}
+
+function defHtml(e){
+  var forms=e.forms||{};
+  return String(e.def).replace(/[A-Za-z]+(?:'[A-Za-z]+)?|[^A-Za-z]+/g,function(tok){
+    if(!/^[A-Za-z]/.test(tok)) return esc(tok);
+    var low=tok.toLowerCase(), base=forms[low]||low, t=byWord[base];
+    if(!t) return esc(tok);
+    var col=lc(t.layer);
+    return '<a class="w" href="#w='+encodeURIComponent(base)+'" data-w="'+esc(base)+'" style="color:'+col.fg+';background:'+col.bg+';border-color:'+col.fg+'" title="'+esc(t.zh)+'｜'+esc(data.layers[t.layer]?data.layers[t.layer].name:'第'+t.layer+'層')+'">'+esc(tok)+'</a>';
+  });
+}
+
+function card(e){
+  var layer=e.cand?CAND:e.layer, col=e.cand?{fg:'var(--cand)',bg:'var(--candbg)'}:lc(e.layer);
+  var h='<article class="card" id="w-'+esc(e.word.toLowerCase())+'" style="border-left-color:'+col.fg+'">';
+  h+='<div class="head"><span class="word">'+esc(e.word)+'</span>';
+  if(e.alt) h+='<span class="alt">('+esc(e.alt)+')</span>';
+  h+='<span class="zh">'+esc(e.zh)+'</span>';
+  h+='<button class="spk" type="button" data-w="'+esc(e.word)+'" aria-label="朗讀 '+esc(e.word)+'">🔊 朗讀</button></div>';
+  if(e.cand){
+    if(e.reason_zh) h+='<p class="reason">'+esc(e.reason_zh)+'</p>';
+    h+='<p class="note">'+esc(e.reason||'')+'</p>';
+  } else if(e.def){
+    h+='<p class="def">'+defHtml(e)+'</p>';
+  } else {
+    h+='<p class="note">核心字：不再用別的字解釋。</p>';
+  }
+  h+='<div class="meta">';
+  if(e.cand) h+='<span class="badge">'+(e.source==='gap'?'缺口字':'Basic 850')+'</span>';
+  else h+='<span class="badge" style="color:'+col.fg+';background:'+col.bg+'">'+esc(data.layers[e.layer]?data.layers[e.layer].name:'第'+e.layer+'層')+'</span>';
+  if(e.subgroup) h+='<span class="badge">'+esc(e.subgroup)+'</span>';
+  (e.tags||[]).forEach(function(t){var T=data.tags[t];h+='<span class="badge">'+esc(T?T.zh:t)+'</span>';});
+  var n=(usedBy[e.word.toLowerCase()]||[]).length;
+  if(!e.cand&&n) h+='<button class="used" data-w="'+esc(e.word.toLowerCase())+'">被 '+n+' 個字的定義用到</button>';
+  h+='</div></article>';
+  return h;
+}
+
+function render(){
+  document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===state.tab&&!state.usedBy);});
+  document.querySelectorAll('.stat[data-tab]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===state.tab&&!state.usedBy);});
+  tagChips();
+  var list=currentList(), info='';
+  if(state.tab===CAND&&!state.usedBy){
+    info='這些字還沒決定：太基本（可能要放進第0層），或沒辦法只用核心字好好解釋。你可以決定每個字要放哪裡。';
+  } else if(state.usedBy){
+    info='定義裡用到「'+state.usedBy+'」的字：';
+  } else {
+    var l=data.layers.filter(function(x){return String(x.id)===state.tab;})[0];
+    if(l) info=(l.note||'');
+  }
+  $('info').textContent=info+(list.length?'　共 '+list.length+' 個':'');
+  $('list').innerHTML=list.length?list.map(card).join(''):'<div class="empty">找不到符合的字。</div>';
+}
+
+/* speech */
+var voice=null;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return;
+  var vs=speechSynthesis.getVoices()||[];
+  voice=vs.filter(function(v){return v.lang==='en-US'&&/female|samantha|jenny|aria|google us/i.test(v.name);})[0]
+     ||vs.filter(function(v){return v.lang==='en-US';})[0]
+     ||vs.filter(function(v){return /^en/i.test(v.lang);})[0]||null;
+}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+var speakingBtn=null;
+function speak(btn){
+  if(!('speechSynthesis' in window)){alert('這個瀏覽器不支援朗讀。');return;}
+  var wasOn=btn.classList.contains('on');
+  speechSynthesis.cancel();
+  if(speakingBtn){speakingBtn.classList.remove('on');speakingBtn=null;}
+  if(wasOn) return;
+  var e=byWord[btn.getAttribute('data-w').toLowerCase()];
+  var text;
+  if(e) text=e.word+'. '+(e.def||'');
+  else text=btn.getAttribute('data-w')+'.';
+  var u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US'; u.rate=0.8; if(voice) u.voice=voice;
+  u.onend=u.onerror=function(){btn.classList.remove('on');if(speakingBtn===btn)speakingBtn=null;};
+  btn.classList.add('on'); speakingBtn=btn;
+  speechSynthesis.speak(u);
+}
+
+load();
+})();
+</script>
+</body>
+</html>
