@@ -75,6 +75,31 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
 .ro-empty{margin-top:8px;padding:10px 12px;border-radius:10px;background:#fff;border:1px dashed var(--brand)}
 .ro-empty p{margin:0 0 8px;font-weight:700}
 .ro-note{margin:6px 0 0;font-size:13px;color:var(--muted)}
+/* 練習 */
+.flow{margin:0 0 12px;padding:8px 12px;border-radius:10px;background:#fff;border:1px dashed var(--line);font-size:14px;color:var(--ink);text-align:center}
+.flow b{color:var(--brand)}
+.practice-entry{border:2px solid #d98a1f;border-radius:var(--radius);padding:12px;background:#fff8ec;margin-bottom:12px}
+.practice-entry h2{margin:0 0 4px;font-size:1.25rem;color:#9a5b00}
+.practice-entry .pe-desc{margin:0 0 8px;font-size:14px;color:var(--muted)}
+.btn.big{width:100%;min-height:56px;font-size:1.2rem;background:#d98a1f;border-color:#d98a1f;color:#fff}
+.btn.amber{background:#d98a1f;border-color:#d98a1f;color:#fff}
+.btn.amber.ghost{background:#fff;color:#9a5b00}
+.pe-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.pe-hint{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.p-kicker{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;background:#fff;color:var(--muted)}
+.chip.layer{border-color:var(--brand);color:var(--brand);font-weight:700}
+.p-wordrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+.p-wordrow .word{flex:1 1 auto;min-width:0}
+.speakbtn{display:inline-flex;align-items:center;justify-content:center}
+.iconbtn{min-width:48px;min-height:48px;border-radius:999px;border:1px solid var(--brand);background:#fff;color:var(--brand);font-size:1.3rem;cursor:pointer;padding:4px 12px}
+.p-label{display:block;margin-top:12px;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.04em}
+.p-uses{margin-top:4px;display:flex;flex-wrap:wrap;gap:6px}
+.p-nav{display:flex;gap:8px;align-items:center;margin-top:12px}
+.p-nav .btn{flex:1 1 0;min-width:0}
+.p-nav .p-count{flex:0 0 auto;font-weight:800;font-size:1.05rem;min-width:72px;text-align:center}
+.p-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:10px}
+.p-stage{touch-action:pan-y}
 @media(max-width:520px){
   main{padding:12px}
   .grid{grid-template-columns:1fr}
@@ -90,6 +115,16 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
   <a href="../">回首頁</a>
 </header>
 <main>
+  <p class="flow">流程：<b>練習</b>（看新字）→ <b>僅複習</b> → <b>測驗</b></p>
+  <section id="practiceEntry" class="practice-entry">
+    <h2>📖 練習（看新字）</h2>
+    <p class="pe-desc">一張卡片一次看完：單字、中文、英文解釋、層和標籤。不打分數。看過的新字會記成「學過」，之後就會出現在「僅複習」。</p>
+    <button type="button" class="btn big" id="startPractice" disabled>開始練習</button>
+    <div class="pe-row">
+      <label class="check"><input type="checkbox" id="practiceShuffle"> 隨機順序</label>
+    </div>
+    <p class="pe-hint" id="practiceEntryHint">會用下面選的「層」和「標籤」。</p>
+  </section>
   <section id="setup" class="panel">
     <h2>這一回合</h2>
     <div class="grid">
@@ -155,6 +190,37 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
       <button type="button" class="btn ghost" id="speak">朗讀</button>
       <button type="button" class="btn bad" id="again">再一次 <small>2</small></button>
       <button type="button" class="btn" id="know">記得 <small>1</small></button>
+    </div>
+  </section>
+
+  <section id="practice" class="hide">
+    <div class="progress">
+      <span class="pill" id="pPosTop">0 / 0</span>
+      <span class="pill" id="pScope"></span>
+      <span class="pill" id="pNewPill"></span>
+    </div>
+    <div class="stage p-stage" id="pStage">
+      <div class="p-kicker" id="pKicker"></div>
+      <div class="p-wordrow">
+        <div class="word" id="pWord"></div>
+        <button type="button" class="iconbtn speakbtn" id="pSpeakWord" aria-label="朗讀單字" title="朗讀單字"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+      </div>
+      <div class="zh" id="pZh"></div>
+      <div id="pDefWrap">
+        <span class="p-label">英文解釋</span>
+        <p class="def" id="pDef"></p>
+        <button type="button" class="btn ghost" id="pSpeakDef" style="margin-top:8px;min-height:44px">朗讀解釋</button>
+      </div>
+    </div>
+    <div class="p-nav">
+      <button type="button" class="btn ghost" id="pPrev">‹ 上一張</button>
+      <span class="p-count" id="pPos">0 / 0</span>
+      <button type="button" class="btn amber" id="pNext">下一張 ›</button>
+    </div>
+    <p class="hint">左右滑動或按 ← → 方向鍵換張。</p>
+    <div class="p-foot">
+      <label class="check"><input type="checkbox" id="pAuto"> 換張時自動朗讀單字</label>
+      <button type="button" class="btn ghost" id="pBack">回設定</button>
     </div>
   </section>
 
@@ -310,7 +376,8 @@ function autoSpeak(entry){
   if(entry.def) speak(entry,false);
 }
 function show(id){
-  ["setup","study","summary"].forEach(function(k){$(k).classList.toggle("hide",k!==id);});
+  ["setup","study","summary","practice"].forEach(function(k){$(k).classList.toggle("hide",k!==id);});
+  $("practiceEntry").classList.toggle("hide",id!=="setup");
 }
 function answerKey(s){return norm(s).replace(/^(?:to|a|the)\s+/,"");}
 function guessOk(entry, typed){
@@ -483,10 +550,11 @@ function fillSetup(){
   help.innerHTML='<div class="hint">看解釋猜單字：正面是英文解釋，可以打答案再按檢查，也可以留空自己翻面。看單字想意思：正面是單字。拼字測驗：看解釋和中文，打出單字。</div>';
   try{ if(localStorage.getItem(AUTO)==="1") $("autoSpeak").checked=true; }catch(e){}
   updatePoolHint();
+  updatePracticeEntry();
 }
 
-$("layer").addEventListener("change", updatePoolHint);
-$("tag").addEventListener("change", updatePoolHint);
+$("layer").addEventListener("change", function(){updatePoolHint();updatePracticeEntry();});
+$("tag").addEventListener("change", function(){updatePoolHint();updatePracticeEntry();});
 $("weak").addEventListener("change", updatePoolHint);
 $("reviewOnly").addEventListener("change", updatePoolHint);
 $("toLearn").addEventListener("click", function(){
@@ -500,6 +568,7 @@ $("reset").addEventListener("click", function(){
   boxes={};
   try{localStorage.removeItem(KEY);}catch(e){}
   updatePoolHint();
+  updatePracticeEntry();
 });
 $("know").addEventListener("click", function(){rate(true);});
 $("again").addEventListener("click", function(){rate(false);});
@@ -528,11 +597,179 @@ $("stage").addEventListener("touchend", function(e){
 document.addEventListener("keydown", function(ev){
   var tg=ev.target;
   var typing=tg&&(tg.tagName==="INPUT"||tg.tagName==="TEXTAREA"||tg.tagName==="SELECT");
+  if(practiceActive()){
+    if(typing) return;
+    if(ev.key==="ArrowRight"){ev.preventDefault();practiceGo(1);}
+    else if(ev.key==="ArrowLeft"){ev.preventDefault();practiceGo(-1);}
+    return;
+  }
   if($("study").classList.contains("hide")) return;
   if(ev.key===" "&&!typing){ev.preventDefault();flip();}
   else if((ev.key==="1"||ev.code==="Digit1"||ev.code==="Numpad1")&&!typing){ev.preventDefault();rate(true);}
   else if((ev.key==="2"||ev.code==="Digit2"||ev.code==="Numpad2")&&!typing){ev.preventDefault();rate(false);}
 });
+
+/* ===== 練習（看新字）：一次顯示全部內容，不打分數 ===== */
+var PPOS="engd-core-fc:practice-pos";
+var PSHUF="engd-core-fc:practice-shuffle";
+var PAUTO="engd-core-fc:practice-autospeak";
+var pList=[], pIdx=0, pNewCount=0;
+function practiceActive(){return !$("practice").classList.contains("hide");}
+/* 練習用的範圍：只用「層」和「標籤」，不受 僅複習 / 只複習不熟的 影響（練習就是要看新字） */
+function practiceScope(){
+  if(!data) return [];
+  var layer=$("layer").value, tag=$("tag").value;
+  return data.entries.filter(function(e){
+    if(layer!=="all"&&String(e.layer)!==String(layer)) return false;
+    if(tag&&(e.tags||[]).indexOf(tag)<0) return false;
+    return true;
+  });
+}
+function practiceFilterKey(){return $("layer").value+"|"+($("tag").value||"")+"|"+($("practiceShuffle").checked?"r":"o");}
+function loadPracticePos(){try{var o=JSON.parse(localStorage.getItem(PPOS)||"{}");return o&&typeof o==="object"?o:{};}catch(e){return {};}}
+function savePracticePos(){
+  var e=pList[pIdx]; if(!e) return;
+  var o=loadPracticePos(); o[practiceFilterKey()]=keyOf(e.word);
+  try{localStorage.setItem(PPOS,JSON.stringify(o));}catch(err){}
+}
+/* 看過 = 學過：沒有進度的字存成盒子 1 + 時間；已有進度的字完全不動（不會降盒子、不改時間） */
+function markStudied(w){
+  if(hasState(w)) return false;
+  if(Object.prototype.hasOwnProperty.call(boxes,keyOf(w))&&boxes[keyOf(w)]!=null) return false;
+  boxes[keyOf(w)]={b:1,t:Date.now()};
+  saveBoxes();
+  return true;
+}
+function layerName(id){
+  var ls=layerList();
+  for(var i=0;i<ls.length;i++) if(ls[i].id===String(id)) return ls[i].name;
+  return "第"+id+"層";
+}
+function tagName(id){
+  var t=data&&data.tags&&data.tags[id];
+  return (t&&t.zh)||id;
+}
+function speakText(text){
+  if(!text||!("speechSynthesis" in window)) return;
+  try{
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(String(text));
+    u.lang="en-US"; u.rate=0.8;
+    u.onerror=function(){};
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function updatePracticeEntry(){
+  var list=practiceScope(), n=list.length, seen=0;
+  for(var i=0;i<n;i++) if(hasState(list[i].word)) seen++;
+  $("startPractice").disabled=!n;
+  $("practiceEntryHint").textContent=n?("會用下面選的「層」和「標籤」：共 "+n+" 張，其中 "+seen+" 張已學過、"+(n-seen)+" 張還沒看過。"):"這個層和標籤沒有字。";
+}
+var PORDER="engd-core-fc:practice-order";
+function loadPracticeOrders(){try{var o=JSON.parse(localStorage.getItem(PORDER)||"{}");return o&&typeof o==="object"?o:{};}catch(e){return {};}}
+/* 隨機順序：同一個層＋標籤記住打亂後的順序，下次接著看時順序不變；資料有新增的字就排在最後 */
+function shuffledOrder(list){
+  var k=$("layer").value+"|"+($("tag").value||""), orders=loadPracticeOrders(), saved=orders[k];
+  var byKey={}, i;
+  for(i=0;i<list.length;i++) byKey[keyOf(list[i].word)]=list[i];
+  var out=[], used={};
+  if(saved&&saved.length){
+    for(i=0;i<saved.length;i++){
+      var kk=String(saved[i]).toLowerCase();
+      if(byKey[kk]&&!used[kk]){out.push(byKey[kk]);used[kk]=1;}
+    }
+  }
+  var rest=[];
+  for(i=0;i<list.length;i++) if(!used[keyOf(list[i].word)]) rest.push(list[i]);
+  if(!saved||!saved.length) shuffle(rest);
+  out=out.concat(rest);
+  orders[k]=out.map(function(e){return keyOf(e.word);});
+  try{localStorage.setItem(PORDER,JSON.stringify(orders));}catch(e){}
+  return out;
+}
+function startPractice(){
+  var list=practiceScope().slice();
+  if(!list.length){updatePracticeEntry();return;}
+  if($("practiceShuffle").checked) list=shuffledOrder(list);
+  pList=list; pNewCount=0;
+  var saved=loadPracticePos()[practiceFilterKey()], idx=0;
+  if(saved){
+    for(var i=0;i<list.length;i++) if(keyOf(list[i].word)===saved){idx=i;break;}
+  }
+  pIdx=idx;
+  show("practice");
+  renderPractice();
+}
+function renderPractice(){
+  var e=pList[pIdx];
+  if(!e) return;
+  var wasNew=!hasState(e.word);
+  if(markStudied(e.word)) pNewCount++;
+  var pos=(pIdx+1)+" / "+pList.length;
+  $("pPos").textContent=pos;
+  $("pPosTop").textContent=pos;
+  var chips='<span class="chip layer">'+esc(layerName(e.layer))+'</span>';
+  (e.tags||[]).forEach(function(t){chips+='<span class="chip">'+esc(tagName(t))+'</span>';});
+  chips+='<span class="chip">'+(wasNew?"新字 → 已記為學過":"盒子 "+boxOf(e.word))+'</span>';
+  $("pKicker").innerHTML=chips;
+  $("pWord").textContent=e.word;
+  $("pZh").textContent=e.zh||"";
+  var hasDef=!!e.def;
+  $("pDefWrap").classList.toggle("hide",!hasDef);
+  var defHtml=hasDef?esc(e.def):"";
+  if(hasDef&&e.uses&&e.uses.length){
+    defHtml+='<span class="p-label">解釋用到的字</span><div class="p-uses">'+e.uses.map(function(u){return '<span class="chip">'+esc(u)+'</span>';}).join("")+'</div>';
+  }
+  $("pDef").innerHTML=defHtml;
+  $("pNewPill").textContent=pNewCount?("這次新看 "+pNewCount+" 張"):"";
+  $("pNewPill").classList.toggle("hide",!pNewCount);
+  var layerSel=$("layer"), tagSel=$("tag");
+  $("pScope").textContent=layerSel.options[layerSel.selectedIndex].text+"・"+(tagSel.value?tagSel.options[tagSel.selectedIndex].text:"全部標籤");
+  $("pPrev").disabled=pIdx<=0;
+  $("pNext").disabled=pIdx>=pList.length-1;
+  savePracticePos();
+  if($("pAuto").checked) speakText(e.word);
+}
+function practiceGo(step){
+  var n=pIdx+step;
+  if(n<0||n>=pList.length) return;
+  pIdx=n;
+  renderPractice();
+  try{window.scrollTo(0,0);}catch(e){}
+}
+function leavePractice(){
+  savePracticePos();
+  try{ if("speechSynthesis" in window) speechSynthesis.cancel(); }catch(e){}
+  show("setup");
+  updatePoolHint();
+  updatePracticeEntry();
+}
+$("startPractice").addEventListener("click", startPractice);
+$("pPrev").addEventListener("click", function(){practiceGo(-1);});
+$("pNext").addEventListener("click", function(){practiceGo(1);});
+$("pBack").addEventListener("click", leavePractice);
+$("pSpeakWord").addEventListener("click", function(){var e=pList[pIdx]; if(e) speakText(e.word);});
+$("pSpeakDef").addEventListener("click", function(){var e=pList[pIdx]; if(e) speakText(e.def);});
+$("practiceShuffle").addEventListener("change", function(){try{localStorage.setItem(PSHUF,this.checked?"1":"0");}catch(e){}});
+$("pAuto").addEventListener("change", function(){try{localStorage.setItem(PAUTO,this.checked?"1":"0");}catch(e){}});
+try{
+  if(localStorage.getItem(PSHUF)==="1") $("practiceShuffle").checked=true;
+  if(localStorage.getItem(PAUTO)==="1") $("pAuto").checked=true;
+}catch(e){}
+
+var psx=0, psy=0;
+$("pStage").addEventListener("touchstart", function(e){
+  if(!e.touches||!e.touches[0]) return;
+  psx=e.touches[0].clientX; psy=e.touches[0].clientY;
+},{passive:true});
+$("pStage").addEventListener("touchend", function(e){
+  var t=e.changedTouches&&e.changedTouches[0];
+  if(!t||(e.target&&e.target.closest&&e.target.closest("input,button"))) return;
+  var dx=t.clientX-psx, dy=t.clientY-psy;
+  if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.2) return;
+  practiceGo(dx<0?1:-1); /* 往左滑＝下一張，往右滑＝上一張 */
+},{passive:true});
+/* ===== 練習 end ===== */
 
 boxes=loadBoxes();
 fetch("./layers.json",{cache:"no-cache"}).then(function(r){
