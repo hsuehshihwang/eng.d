@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>單字卡複習 · 核心單字分層</title>
+<style>
+:root{
+  --bg:#f5f7fa; --card:#fff; --ink:#1d2733; --muted:#66727f; --line:#dde3ea; --brand:#1f6f5c;
+  --ok:#1b7f4a; --bad:#b42318; --radius:12px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",Roboto,sans-serif}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.top a{color:#fff;text-decoration:none;font-weight:600;padding:8px 12px;border:1px solid rgba(255,255,255,.55);border-radius:999px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.top a:hover{background:rgba(255,255,255,.15)}
+.top h1{font-size:17px;margin:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+main{max-width:760px;margin:0 auto;padding:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px}
+.panel h2{margin:0 0 10px;font-size:16px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted);min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+select,input[type=text]{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.modes{display:grid;gap:8px}
+.mode{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;cursor:pointer;min-height:48px}
+.mode input{width:1.2rem;height:1.2rem;margin-top:2px}
+.mode b{display:block;color:var(--ink)}
+.checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.check{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer}
+.check input{width:1.15rem;height:1.15rem}
+.btn{min-height:48px;padding:10px 16px;border-radius:999px;border:1px solid var(--brand);background:var(--brand);color:#fff;font-weight:700;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--brand)}
+.btn.bad{background:#fff;color:var(--bad);border-color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hint{color:var(--muted);font-size:14px;margin:8px 0 0}
+.err{background:#fff3cd;border:1px solid #ffe08a;border-radius:var(--radius);padding:14px}
+.hide{display:none!important}
+.progress{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:13px}
+.boxes{display:flex;flex-wrap:wrap;gap:6px}
+.boxn{min-width:52px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px 6px;font-size:12px;color:var(--muted)}
+.boxn b{display:block;color:var(--ink);font-size:16px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:16px;min-height:240px;padding:22px 18px;cursor:pointer;box-shadow:0 8px 24px rgba(29,39,51,.06)}
+.kicker{color:var(--brand);font-size:13px;font-weight:700;letter-spacing:.04em}
+.prompt{font-size:clamp(1.25rem,4vw,1.7rem);margin:10px 0;overflow-wrap:anywhere}
+.word{font-size:clamp(2rem,7vw,2.8rem);font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+.zh{font-size:1.25rem;margin-top:6px}
+.def{margin:8px 0 0;font-size:1.05rem;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.actions .btn{flex:1 1 140px}
+.spell{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.spell input{font-size:1.3rem}
+.result{font-weight:700;min-height:1.4em}
+.result.ok{color:var(--ok)}
+.result.bad{color:var(--bad)}
+.summary li{margin:4px 0}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
+@media(max-width:520px){
+  main{padding:12px}
+  .grid{grid-template-columns:1fr}
+  .top h1{font-size:15px}
+  .actions .btn{flex:1 1 calc(50% - 8px)}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="./">回分層單字</a>
+  <h1>單字卡複習</h1>
+  <a href="../">回首頁</a>
+</header>
+<main>
+  <section id="setup" class="panel">
+    <h2>這一回合</h2>
+    <div class="grid">
+      <label class="f">層
+        <select id="layer"></select>
+      </label>
+      <label class="f">標籤
+        <select id="tag"></select>
+      </label>
+      <label class="f">張數
+        <select id="size">
+          <option value="10">10</option>
+          <option value="20" selected>20</option>
+          <option value="50">50</option>
+          <option value="all">全部</option>
+        </select>
+      </label>
+      <label class="f">模式
+        <select id="mode">
+          <option value="def">看解釋猜單字</option>
+          <option value="word">看單字想意思</option>
+          <option value="spell">拼字測驗</option>
+        </select>
+      </label>
+    </div>
+    <div class="modes" style="margin-top:10px" id="modeHelp"></div>
+    <div class="checks">
+      <label class="check"><input type="checkbox" id="weak"> 只複習不熟的（盒子 1–2）</label>
+      <label class="check"><input type="checkbox" id="autoSpeak"> 翻開或出示時自動朗讀</label>
+    </div>
+    <p class="hint" id="poolHint">正在讀取單字…</p>
+    <div class="boxes" id="boxLine" aria-label="五個盒子"></div>
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="btn" id="start" disabled>開始</button>
+      <button type="button" class="btn ghost" id="reset">清除進度</button>
+    </div>
+  </section>
+
+  <section id="study" class="hide">
+    <div class="progress">
+      <span class="pill" id="donePill">本回合已記住 0</span>
+      <span class="pill" id="leftPill">剩下 0</span>
+    </div>
+    <div class="boxes" id="boxLine2" aria-label="五個盒子"></div>
+    <div class="stage" id="stage" tabindex="0">
+      <div class="kicker" id="kicker"></div>
+      <div id="face"></div>
+    </div>
+    <p class="hint">點卡片或按空白鍵翻面。1＝記得，2＝再一次。左右滑動也可以。</p>
+    <div class="actions">
+      <button type="button" class="btn ghost" id="speak">朗讀</button>
+      <button type="button" class="btn bad" id="again">再一次 <small>2</small></button>
+      <button type="button" class="btn" id="know">記得 <small>1</small></button>
+    </div>
+  </section>
+
+  <section id="summary" class="panel hide">
+    <h2>這一回合結束</h2>
+    <p id="sumLine"></p>
+    <h3>需要再看</h3>
+    <ul id="sumList" class="summary"></ul>
+    <div class="row">
+      <button type="button" class="btn" id="againSession">再用同樣設定練一次</button>
+      <button type="button" class="btn ghost" id="backSetup">回設定</button>
+    </div>
+  </section>
+  <div id="loadErr" class="err hide"></div>
+</main>
+<footer>進度存在這台裝置（Leitner 五個盒子）。</footer>
+<script>
+(function(){
+"use strict";
+var KEY="engd-core-fc:boxes";
+var AUTO="engd-core-fc:autospeak";
+var data=null, boxes={}, queue=[], current=null, flipped=false, checked=false;
+var remembered={}, againWords={}, knowCount=0, poolCache=[];
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+function norm(s){return String(s||"").trim().toLowerCase().replace(/\s+/g," ");}
+function loadBoxes(){try{var o=JSON.parse(localStorage.getItem(KEY)||"{}");return o&&typeof o==="object"?o:{};}catch(e){return {};}}
+function saveBoxes(){try{localStorage.setItem(KEY,JSON.stringify(boxes));}catch(e){}}
+function boxOf(w){var n=boxes[String(w).toLowerCase()];return n>=1&&n<=5?n:1;}
+function setBox(w,n){boxes[String(w).toLowerCase()]=n;saveBoxes();paintBoxes();}
+
+function filtered(){
+  if(!data) return [];
+  var layer=$("layer").value, tag=$("tag").value, weak=$("weak").checked;
+  return data.entries.filter(function(e){
+    if(layer!=="all"&&String(e.layer)!==layer) return false;
+    if(tag&&(e.tags||[]).indexOf(tag)<0) return false;
+    if(weak&&boxOf(e.word)>2) return false;
+    return true;
+  });
+}
+function shuffle(a){
+  var i,j,t;
+  for(i=a.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t;}
+  return a;
+}
+function paintBoxes(){
+  var counts=[0,0,0,0,0], i, list=poolCache.length?poolCache:filtered();
+  for(i=0;i<list.length;i++) counts[boxOf(list[i].word)-1]++;
+  var html="";
+  for(i=0;i<5;i++) html+='<div class="boxn">盒子 '+(i+1)+"<b>"+counts[i]+"</b></div>";
+  $("boxLine").innerHTML=html;
+  $("boxLine2").innerHTML=html;
+}
+function updatePoolHint(){
+  poolCache=filtered();
+  var n=poolCache.length;
+  $("poolHint").textContent="符合 "+n+" 個字。第0層沒有英文解釋時，提示會改成中文。";
+  $("start").disabled=!n;
+  paintBoxes();
+}
+function promptText(e){
+  if($("mode").value==="word") return e.word;
+  if(e.def) return e.def;
+  return e.zh||"（這個字沒有英文解釋）";
+}
+function speak(entry, includeWord){
+  if(!entry||!("speechSynthesis" in window)) return;
+  try{
+    speechSynthesis.cancel();
+    var parts=[];
+    if(includeWord) parts.push(entry.word);
+    if(entry.def) parts.push(entry.def);
+    if(!parts.length) parts.push(entry.word);
+    var u=new SpeechSynthesisUtterance(parts.join(". "));
+    u.lang="en-US"; u.rate=0.8;
+    u.onerror=function(){};
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function autoSpeak(entry){
+  if(!$("autoSpeak").checked||!entry) return;
+  var mode=$("mode").value;
+  if(mode==="spell"){ if(entry.def) speak(entry,false); return; }
+  if(mode==="word"){ speak(entry,true); return; }
+  if(entry.def) speak(entry,false);
+}
+function show(id){
+  ["setup","study","summary"].forEach(function(k){$(k).classList.toggle("hide",k!==id);});
+}
+function renderCard(){
+  current=queue[0]||null;
+  flipped=false; checked=false;
+  $("donePill").textContent="本回合已記住 "+knowCount;
+  $("leftPill").textContent="剩下 "+queue.length;
+  if(!current){finish();return;}
+  var mode=$("mode").value, e=current, front=promptText(e);
+  var kicker=mode==="word"?"看單字想意思":mode==="spell"?"拼字測驗":(e.def?"看解釋猜單字":"看中文猜單字");
+  $("kicker").textContent=kicker+" · 盒子 "+boxOf(e.word);
+  if(mode==="spell"){
+    $("face").innerHTML='<p class="prompt">'+esc(front)+'</p>'+(e.def?'<p class="zh">'+esc(e.zh)+'</p>':'')+
+      '<div class="spell"><input id="spell" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="輸入英文單字" aria-label="輸入英文單字"><button type="button" class="btn" id="check">檢查</button><p class="result" id="result"></p></div>';
+    $("check").onclick=function(ev){ev.stopPropagation();grade();};
+    $("spell").addEventListener("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();grade();}});
+    setTimeout(function(){var el=$("spell");if(el)el.focus();},0);
+  }else{
+    $("face").innerHTML='<div id="front"><p class="prompt">'+esc(front)+'</p></div><div id="back" class="hide"><p class="word">'+esc(e.word)+'</p><p class="zh">'+esc(e.zh)+'</p>'+(e.def?'<p class="def">'+esc(e.def)+'</p>':'')+'</div>';
+  }
+  autoSpeak(e);
+}
+function flip(){
+  if(!current||$("mode").value==="spell") return;
+  flipped=!flipped;
+  var f=$("front"), b=$("back");
+  if(f) f.classList.toggle("hide",flipped);
+  if(b) b.classList.toggle("hide",!flipped);
+  if(flipped&&$("autoSpeak").checked) speak(current,true);
+}
+function grade(){
+  if(!current) return;
+  var input=$("spell"), res=$("result");
+  if(!input||!res) return;
+  var ok=norm(input.value)===norm(current.word)||(current.alt&&norm(input.value)===norm(current.alt));
+  checked=true;
+  res.className="result "+(ok?"ok":"bad");
+  res.textContent=ok?"正確":"不正確。正確答案是 "+current.word;
+  try{input.blur();}catch(err){}
+  if($("autoSpeak").checked) speak(current,true);
+}
+function rate(know){
+  if(!current) return;
+  if($("mode").value==="spell"&&!checked) grade();
+  var e=current;
+  queue.shift();
+  if(know){
+    setBox(e.word, Math.min(5, boxOf(e.word)+1));
+    remembered[e.word.toLowerCase()]=e;
+    knowCount++;
+  }else{
+    setBox(e.word, 1);
+    againWords[e.word.toLowerCase()]=e;
+    var at=Math.min(queue.length, 3);
+    queue.splice(at,0,e);
+  }
+  renderCard();
+}
+function finish(){
+  show("summary");
+  var words=Object.keys(remembered), review=Object.keys(againWords);
+  $("sumLine").textContent="記住了 "+words.length+" 個字"+(review.length?"，其中 "+review.length+" 個按過「再一次」。":"。");
+  var ul=$("sumList");
+  ul.innerHTML="";
+  if(!review.length){ul.innerHTML="<li>這次沒有需要再看的字。</li>";}
+  else review.forEach(function(w){
+    var e=againWords[w];
+    var li=document.createElement("li");
+    li.textContent=e.word+"　"+e.zh;
+    ul.appendChild(li);
+  });
+}
+function startSession(){
+  var list=filtered().slice();
+  poolCache=list.slice();
+  if(!list.length){$("poolHint").textContent="沒有符合的字。";return;}
+  shuffle(list);
+  var size=$("size").value;
+  if(size!=="all") list=list.slice(0, Number(size));
+  queue=list; remembered={}; againWords={}; knowCount=0;
+  show("study");
+  renderCard();
+}
+function fillSetup(){
+  var layer=$("layer"), tag=$("tag"), i;
+  layer.innerHTML='<option value="all">全部</option>';
+  data.layers.forEach(function(l){
+    layer.innerHTML+='<option value="'+l.id+'">'+esc(l.name)+'</option>';
+  });
+  if(data.layers.length) layer.value="1";
+  tag.innerHTML='<option value="">全部標籤</option>';
+  Object.keys(data.tags).forEach(function(id){
+    tag.innerHTML+='<option value="'+esc(id)+'">'+esc(data.tags[id].zh||id)+'</option>';
+  });
+  var help=$("modeHelp");
+  help.innerHTML='<div class="hint">看解釋猜單字：正面是英文解釋，背面是單字和中文。看單字想意思：正面是單字，背面是解釋和中文。拼字測驗：看解釋和中文，打出單字。</div>';
+  try{ if(localStorage.getItem(AUTO)==="1") $("autoSpeak").checked=true; }catch(e){}
+  updatePoolHint();
+}
+
+$("layer").addEventListener("change", updatePoolHint);
+$("tag").addEventListener("change", updatePoolHint);
+$("weak").addEventListener("change", updatePoolHint);
+$("autoSpeak").addEventListener("change", function(){try{localStorage.setItem(AUTO, this.checked?"1":"0");}catch(e){}});
+$("start").addEventListener("click", startSession);
+$("reset").addEventListener("click", function(){
+  if(!confirm("確定清除所有複習進度？")) return;
+  boxes={};
+  try{localStorage.removeItem(KEY);}catch(e){}
+  updatePoolHint();
+});
+$("know").addEventListener("click", function(){rate(true);});
+$("again").addEventListener("click", function(){rate(false);});
+$("speak").addEventListener("click", function(){if(current) speak(current,true);});
+$("stage").addEventListener("click", function(ev){
+  if(swiped){swiped=false;return;}
+  if(ev.target.closest("button,input")) return;
+  flip();
+});
+$("againSession").addEventListener("click", startSession);
+$("backSetup").addEventListener("click", function(){show("setup");updatePoolHint();});
+
+var sx=0, sy=0, swiped=false;
+$("stage").addEventListener("touchstart", function(e){
+  if(!e.touches||!e.touches[0]) return;
+  sx=e.touches[0].clientX; sy=e.touches[0].clientY; swiped=false;
+},{passive:true});
+$("stage").addEventListener("touchend", function(e){
+  var t=e.changedTouches&&e.changedTouches[0];
+  if(!t||(e.target&&e.target.closest&&e.target.closest("input,button"))) return;
+  var dx=t.clientX-sx, dy=t.clientY-sy;
+  if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.2) return;
+  swiped=true;
+  rate(dx>0);
+},{passive:true});
+document.addEventListener("keydown", function(ev){
+  var tg=ev.target;
+  var typing=tg&&(tg.tagName==="INPUT"||tg.tagName==="TEXTAREA"||tg.tagName==="SELECT");
+  if($("study").classList.contains("hide")) return;
+  if(ev.key===" "&&!typing){ev.preventDefault();flip();}
+  else if((ev.key==="1"||ev.code==="Digit1"||ev.code==="Numpad1")&&!typing){ev.preventDefault();rate(true);}
+  else if((ev.key==="2"||ev.code==="Digit2"||ev.code==="Numpad2")&&!typing){ev.preventDefault();rate(false);}
+});
+
+boxes=loadBoxes();
+fetch("./layers.json",{cache:"no-cache"}).then(function(r){
+  if(!r.ok) throw new Error("HTTP "+r.status);
+  return r.json();
+}).then(function(d){
+  data=d;
+  fillSetup();
+}).catch(function(e){
+  $("loadErr").classList.remove("hide");
+  $("loadErr").textContent="讀不到 layers.json（"+e.message+"）。";
+  $("poolHint").textContent="";
+});
+})();
+</script>
+</body>
+</html>
