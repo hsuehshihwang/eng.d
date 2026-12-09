@@ -128,6 +128,26 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
 .p-reason{margin:0 0 8px;padding:6px 10px;border-radius:10px;background:#eef3fb;border:1px solid #b9cdee;color:#1f4a8f;font-weight:700;font-size:14px}
 .p-extra{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .p-extra .btn{flex:1 1 200px;min-height:44px}
+/* 連續學習 */
+.cont-box{margin-top:12px;border-top:1px dashed #b9cdee;padding-top:10px}
+.cont-title{font-weight:800;color:#1f4a8f;margin:0 0 6px}
+.btn.cont{width:100%;min-height:54px;font-size:1.15rem;background:#2a5db0;border-color:#2a5db0;color:#fff}
+.cont-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.cont-opts select{min-height:44px}
+.cont-hint{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.today-pill{background:#fff8e1;border-color:#f0d27a;font-weight:700;color:#7a5200}
+.cont-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.cont-bar .btn{min-height:40px;padding:6px 14px}
+.trans{text-align:center;padding:18px 6px}
+.trans .t-kicker{color:#1f4a8f;font-weight:800;letter-spacing:.04em}
+.trans .t-word{font-size:clamp(2.2rem,8vw,3.2rem);font-weight:800;line-height:1.15;margin:8px 0 2px;overflow-wrap:anywhere}
+.trans .t-zh{font-size:1.25rem}
+.trans .t-n{margin-top:10px;font-size:1.1rem;font-weight:700;color:#1f4a8f}
+.trans .t-note{margin-top:8px;font-size:14px;color:var(--muted)}
+.p-reason.review{background:#fff4e0;border-color:#f0c27a;color:#8a4b00}
+.cont-done{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#fff8e1;border:1px solid #f0d27a;font-weight:700;color:#7a5200}
+.pd-cont{margin-top:12px;padding:10px 12px;border:1px solid #b9cdee;border-radius:12px;background:#eef3fb}
+.pd-cont .row{margin-top:6px}
 @media(max-width:520px){
   main{padding:12px}
   .grid{grid-template-columns:1fr}
@@ -171,9 +191,37 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
       </div>
       <div class="pe-row">
         <button type="button" class="btn blue" id="pvStart">開始學習路徑</button>
+        <button type="button" class="btn blue ghost" id="pvCont">▶ 連續學習（從這裡開始）</button>
         <button type="button" class="btn blue ghost" id="pvTree">🌳 拆解</button>
         <button type="button" class="btn ghost" id="pvClear">清除</button>
       </div>
+    </div>
+    <div class="cont-box" id="contBox">
+      <p class="cont-title">▶ 連續學習</p>
+      <button type="button" class="btn cont" id="contStart" disabled>▶ 連續學習（不用選目標字）</button>
+      <div class="cont-opts">
+        <label class="f">怎麼挑下一個目標
+          <select id="pickStrategy">
+            <option value="short" selected>路徑最短（預設）</option>
+            <option value="used">最常用優先</option>
+            <option value="layer">照層由低到高</option>
+            <option value="random">隨機</option>
+          </select>
+        </label>
+        <label class="f">穿插複習：每幾個新字
+          <select id="reviewEvery">
+            <option value="5">5 個新字</option>
+            <option value="10" selected>10 個新字</option>
+            <option value="20">20 個新字</option>
+          </select>
+        </label>
+      </div>
+      <div class="pe-row">
+        <label class="check"><input type="checkbox" id="interleave" checked> 穿插複習（每次最多 5 張到期的字）</label>
+        <label class="check"><input type="checkbox" id="transAuto" checked> 過場卡自動往下</label>
+      </div>
+      <p class="cont-hint" id="contHint"></p>
+      <p class="cont-hint" id="todayEntry"></p>
     </div>
   </section>
   <section id="setup" class="panel">
@@ -245,13 +293,19 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
   </section>
 
   <section id="practice" class="hide">
-    <div class="progress">
+    <div class="cont-bar hide" id="contBar">
+      <span class="pill today-pill" id="todayPill"></span>
+      <button type="button" class="btn bad" id="contStop" style="margin-left:auto">⏹ 停止</button>
+    </div>
+    <div class="progress" id="pProgress">
       <span class="pill" id="pPosTop">0 / 0</span>
       <span class="pill" id="pScope"></span>
       <span class="pill" id="pNewPill"></span>
     </div>
     <div class="stage p-stage" id="pStage">
       <div class="p-reason hide" id="pReason"></div>
+      <div id="pTransition" class="trans hide"></div>
+      <div id="pCardBody">
       <div class="p-kicker" id="pKicker"></div>
       <div class="p-wordrow">
         <div class="word" id="pWord"></div>
@@ -263,14 +317,18 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
         <p class="def" id="pDef"></p>
         <button type="button" class="btn ghost" id="pSpeakDef" style="margin-top:8px;min-height:44px">朗讀解釋</button>
       </div>
+      </div>
     </div>
-    <div class="p-nav">
+    <div class="p-nav hide" id="transNav">
+      <button type="button" class="btn blue" id="transGo" style="flex:2 1 0">開始 ›</button>
+    </div>
+    <div class="p-nav" id="pNav">
       <button type="button" class="btn ghost" id="pPrev">‹ 上一張</button>
       <span class="p-count" id="pPos">0 / 0</span>
       <button type="button" class="btn amber" id="pNext">下一張 ›</button>
     </div>
-    <p class="hint">左右滑動或按 ← → 方向鍵換張。</p>
-    <div class="p-extra">
+    <p class="hint" id="pSwipeHint">左右滑動或按 ← → 方向鍵換張。</p>
+    <div class="p-extra" id="pExtra">
       <button type="button" class="btn blue ghost" id="pPathBtn">🧭 從這個字開始學習路徑</button>
       <button type="button" class="btn blue ghost" id="pTreeBtn">🌳 拆解</button>
     </div>
@@ -284,6 +342,14 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
     <h2>🎉 完成！</h2>
     <p id="pdLine"></p>
     <p class="hint">這些字已經記成「學過」，之後會出現在「僅複習」裡。</p>
+    <p class="cont-done hide" id="pdToday"></p>
+    <div class="pd-cont hide" id="pdCont">
+      <div id="pdNextLine" style="font-weight:700"></div>
+      <div class="row">
+        <button type="button" class="btn blue" id="pdNextTarget">▶ 繼續下一個</button>
+        <label class="check"><input type="checkbox" id="autoCont"> 完成後自動繼續下一個</label>
+      </div>
+    </div>
     <div class="row" style="margin-top:12px">
       <button type="button" class="btn blue" id="pdReview">去僅複習</button>
       <button type="button" class="btn blue ghost" id="pdTree">🌳 拆解</button>
@@ -703,7 +769,7 @@ function practiceFilterKey(){return $("layer").value+"|"+($("tag").value||"")+"|
 function loadPracticePos(){try{var o=JSON.parse(localStorage.getItem(PPOS)||"{}");return o&&typeof o==="object"?o:{};}catch(e){return {};}}
 function savePracticePos(){
   if(pMode!=="practice") return;
-  var e=pList[pIdx]; if(!e) return;
+  var e=curWord(); if(!e) return;
   var o=loadPracticePos(); o[practiceFilterKey()]=keyOf(e.word);
   try{localStorage.setItem(PPOS,JSON.stringify(o));}catch(err){}
 }
@@ -767,7 +833,8 @@ function startPractice(){
   var list=practiceScope().slice();
   if(!list.length){updatePracticeEntry();return;}
   if($("practiceShuffle").checked) list=shuffledOrder(list);
-  pList=list; pNewCount=0;
+  contOn=false; contMixed=false;
+  pList=list.map(function(e){return {kind:"new",entry:e};}); pNewCount=0;
   var saved=loadPracticePos()[practiceFilterKey()], idx=0;
   if(saved){
     for(var i=0;i<list.length;i++) if(keyOf(list[i].word)===saved){idx=i;break;}
@@ -777,11 +844,31 @@ function startPractice(){
   renderPractice();
 }
 function renderPractice(){
-  var e=pList[pIdx];
-  if(!e) return;
+  clearTransTimer();
+  var it=curItem();
+  if(!it) return;
+  var cont=isCont();
+  $("contBar").classList.toggle("hide",!cont);
+  if(cont) paintToday();
+  if(it.kind==="trans"){renderTransition(it);return;}
+  $("pTransition").classList.add("hide");
+  $("pCardBody").classList.remove("hide");
+  $("pNav").classList.remove("hide");
+  $("transNav").classList.add("hide");
+  $("pProgress").classList.remove("hide");
+  $("pExtra").classList.remove("hide");
+  $("pSwipeHint").classList.remove("hide");
+  var e=it.entry, isReview=it.kind==="review";
   var wasNew=!hasState(e.word);
-  if(markStudied(e.word)) pNewCount++;
-  var pos=(pIdx+1)+" / "+pList.length;
+  if(isReview){
+    /* 複習張數在離開這張往下時才算（見 practiceGo） */
+  }else if(markStudied(e.word)){
+    pNewCount++;
+    if(cont){contSession.new++;contSinceReview++;contLearned[keyOf(e.word)]=1;maybeInsertReviews(pIdx);}
+  }
+  var pos;
+  if(cont&&it.seg) pos=it.seg+" / "+it.segLen;
+  else pos=(pIdx+1)+" / "+pList.length;
   $("pPos").textContent=pos;
   $("pPosTop").textContent=pos;
   var chips='<span class="chip layer">'+esc(layerName(e.layer))+'</span>';
@@ -800,32 +887,60 @@ function renderPractice(){
   $("pNewPill").textContent=pNewCount?("這次新看 "+pNewCount+" 張"):"";
   $("pNewPill").classList.toggle("hide",!pNewCount);
   var layerSel=$("layer"), tagSel=$("tag"), isPath=pMode==="path", hasUses=usesOf(e).length>0;
-  $("pScope").textContent=isPath?("學習路徑 → "+pathTarget):(layerSel.options[layerSel.selectedIndex].text+"・"+(tagSel.value?tagSel.options[tagSel.selectedIndex].text:"全部標籤"));
-  $("pReason").classList.toggle("hide",!isPath);
-  if(isPath) $("pReason").textContent="🧭 "+(pathReasonOf(e.word)||"");
+  if(cont){
+    $("pScope").textContent=isReview?"🔁 複習":("連續學習 → "+(it.target||pathTarget));
+  }else{
+    $("pScope").textContent=isPath?("學習路徑 → "+pathTarget):(layerSel.options[layerSel.selectedIndex].text+"・"+(tagSel.value?tagSel.options[tagSel.selectedIndex].text:"全部標籤"));
+  }
+  $("pReason").classList.toggle("hide",!(isPath||isReview));
+  $("pReason").classList.toggle("review",isReview);
+  if(isReview) $("pReason").textContent="🔁 複習：這個字之前學過，現在到期了（不打分數）";
+  else if(isPath) $("pReason").textContent="🧭 "+(pathReasonOf(e.word)||"");
   $("pPathBtn").classList.toggle("hide",isPath||!hasUses);
   $("pTreeBtn").classList.toggle("hide",!hasUses);
   $("pPrev").disabled=pIdx<=0;
-  $("pNext").disabled=isPath?false:pIdx>=pList.length-1;
-  $("pNext").textContent=(isPath&&pIdx>=pList.length-1)?"完成 ✓":"下一張 ›";
+  var last=pIdx>=pList.length-1;
+  $("pNext").disabled=isPath?false:last;
+  $("pNext").textContent=(isPath&&last&&!contOn)?"完成 ✓":"下一張 ›";
   savePracticePos();
   if($("pAuto").checked) speakText(e.word);
 }
+function countReviewIfLeaving(){
+  var it=curItem();
+  if(it&&it.kind==="review"&&!it.counted){it.counted=true;touchReview(it.entry.word);bumpDaily("review");contSession.review++;paintToday();}
+}
 function practiceGo(step){
+  var it=curItem();
+  if(step>0) countReviewIfLeaving();
+  if(it&&it.kind==="trans"){
+    if(step>0) goFromTransition();
+    return;
+  }
   var n=pIdx+step;
+  if(n<0) return;
+  if(contOn&&n>=pList.length){
+    /* 連續學習：這條路徑（或複習）看完了，接下一條 */
+    if(appendNextTarget()){pIdx=n;renderPractice();try{window.scrollTo(0,0);}catch(e){}}
+    else finishContinuous(true);
+    return;
+  }
   if(pMode==="path"&&n>=pList.length){finishPath();return;}
-  if(n<0||n>=pList.length) return;
+  if(n>=pList.length) return;
   pIdx=n;
   renderPractice();
   try{window.scrollTo(0,0);}catch(e){}
 }
 function leavePractice(){
+  clearTransTimer();
   savePracticePos();
   try{ if("speechSynthesis" in window) speechSynthesis.cancel(); }catch(e){}
+  var wasCont=contOn;
+  contOn=false;
   show("setup");
   updatePoolHint();
   updatePracticeEntry();
-  if(pMode==="path") updatePathPreview();
+  if(pMode==="path"&&!wasCont) updatePathPreview();
+  updateContHint();
 }
 
 /* ===== 學習路徑：從目標字往下，照 uses 做 DFS 後序（拓撲順序），先學最底層 ===== */
@@ -851,7 +966,7 @@ function buildPath(target){
   var inQ={}; queue.forEach(function(w){inQ[w]=1;});
   var reasons={};
   queue.forEach(function(w){
-    if(w===target){reasons[w]="你選的目標字（路徑的終點）";return;}
+    if(w===target){reasons[w]=contOn?"這一條的目標字（路徑的終點）":"你選的目標字（路徑的終點）";return;}
     var us=users[w]||[], q=us.filter(function(x){return inQ[x];});
     if(q.length){
       reasons[w]=q[0]+" 會用到"+(q.length>1?"（路徑上共 "+q.length+" 個字用到它）":"");
@@ -946,16 +1061,34 @@ function updatePathPreview(){
 function startPath(list, reasons){
   if(!list.length) return;
   pMode="path"; pathReason=reasons||{};
+  contOn=false; contMixed=false;
+  list=list.map(function(e){return e&&e.kind?e:{kind:"new",entry:e};});
   pList=list; pIdx=0; pNewCount=0;
   show("practice");
   renderPractice();
   try{window.scrollTo(0,0);}catch(e){}
 }
+function nextTargetPreview(){
+  var pick=pickNextTarget();
+  return pick;
+}
 function finishPath(){
   try{ if("speechSynthesis" in window) speechSynthesis.cancel(); }catch(e){}
+  contSkipReview={};
+  pList.forEach(function(x){if(x.kind==="new"&&x.entry) contSkipReview[keyOf(x.entry.word)]=1;});
   var t=byWord[pathTarget];
+  contMixed=false;
   $("pdLine").textContent="你看完了 "+pList.length+" 個字。現在可以回頭看看「"+(t?t.word:pathTarget)+"」，試著用學到的字自己說說看。";
   $("pdTree").classList.toggle("hide",!(t&&usesOf(t).length));
+  var pick=nextTargetPreview();
+  $("pdToday").classList.add("hide");
+  $("pdCont").classList.toggle("hide",!pick);
+  if(pick) $("pdNextLine").textContent="下一個目標："+pick.e.word+"（要學 "+pick.size+" 個字）";
+  if(pick&&$("autoCont").checked){
+    /* 完成後自動繼續：直接進入連續學習 */
+    startContinuous(null,true);
+    return;
+  }
   show("pathDone");
   try{window.scrollTo(0,0);}catch(e){}
 }
@@ -999,16 +1132,17 @@ $("pvViewTarget").addEventListener("click", function(){
 $("pvTree").addEventListener("click", function(){if(pathTarget) openTree(pathTarget);});
 $("pvClear").addEventListener("click", clearPath);
 $("pPathBtn").addEventListener("click", function(){
-  var e=pList[pIdx]; if(!e) return;
+  var e=curWord(); if(!e) return;
   try{ if("speechSynthesis" in window) speechSynthesis.cancel(); }catch(err){}
   savePracticePos();
   show("setup"); updatePoolHint(); updatePracticeEntry();
   selectPathTarget(e.word,true);
 });
-$("pTreeBtn").addEventListener("click", function(){var e=pList[pIdx]; if(e) openTree(e.word);});
+$("pTreeBtn").addEventListener("click", function(){var e=curWord(); if(e) openTree(e.word);});
 $("pdTree").addEventListener("click", function(){if(pathTarget) openTree(pathTarget);});
 $("pdAgain").addEventListener("click", function(){
   if(!pList.length) return;
+  contOn=false; contMixed=false;
   pIdx=0; show("practice"); renderPractice();
 });
 $("pdBack").addEventListener("click", function(){
@@ -1034,8 +1168,8 @@ $("startPractice").addEventListener("click", startPractice);
 $("pPrev").addEventListener("click", function(){practiceGo(-1);});
 $("pNext").addEventListener("click", function(){practiceGo(1);});
 $("pBack").addEventListener("click", leavePractice);
-$("pSpeakWord").addEventListener("click", function(){var e=pList[pIdx]; if(e) speakText(e.word);});
-$("pSpeakDef").addEventListener("click", function(){var e=pList[pIdx]; if(e) speakText(e.def);});
+$("pSpeakWord").addEventListener("click", function(){var e=curWord(); if(e) speakText(e.word);});
+$("pSpeakDef").addEventListener("click", function(){var e=curWord(); if(e) speakText(e.def);});
 $("practiceShuffle").addEventListener("change", function(){try{localStorage.setItem(PSHUF,this.checked?"1":"0");}catch(e){}});
 $("pAuto").addEventListener("change", function(){try{localStorage.setItem(PAUTO,this.checked?"1":"0");}catch(e){}});
 try{
@@ -1057,6 +1191,306 @@ $("pStage").addEventListener("touchend", function(e){
 },{passive:true});
 /* ===== 練習 end ===== */
 
+/* ===== 連續學習：一條路徑完成後自動挑下一個目標，穿插複習 ===== */
+var CSTRAT="engd-core-fc:cont-strategy";
+var CINTER="engd-core-fc:cont-interleave";
+var CEVERY="engd-core-fc:cont-review-every";
+var CAUTO="engd-core-fc:cont-transition-auto";
+var CAUTOCONT="engd-core-fc:cont-auto-continue";
+var CDAILY="engd-core-fc:daily";
+var REVIEW_BATCH=5;
+var TRANS_MS=4000;
+
+/* 佇列：pList 裡的項目 {kind:"new"|"review"|"trans", entry, target, n, seg, label, ...} */
+var contOn=false, contMixed=false, contSession={new:0, review:0}, contSinceReview=0, contReviewed={}, contIdx=null;
+var contLearned={}, contSkipReview={};
+var transTimer=0, transTick=0;
+function isCont(){return contOn||contMixed;}
+function curItem(){return pList[pIdx]||null;}
+function curWord(){var it=curItem();return it&&it.entry?it.entry:null;}
+
+/* ---- 今天的計數（依日期存在 localStorage） ---- */
+function todayKey(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function loadDaily(){
+  try{var o=JSON.parse(localStorage.getItem(CDAILY)||"{}");return o&&typeof o==="object"?o:{};}catch(e){return {};}
+}
+function bumpDaily(kind){
+  var o=loadDaily(), k=todayKey();
+  if(!o[k]||typeof o[k]!=="object") o[k]={new:0,review:0};
+  o[k][kind]=(Number(o[k][kind])||0)+1;
+  /* 只留最近 60 天 */
+  var keys=Object.keys(o).sort();
+  while(keys.length>60){delete o[keys.shift()];}
+  try{localStorage.setItem(CDAILY,JSON.stringify(o));}catch(e){}
+}
+function todayCounts(){var o=loadDaily()[todayKey()]||{};return {new:Number(o.new)||0, review:Number(o.review)||0};}
+function todayText(){var c=todayCounts();return "今天學了 "+c.new+" 個新字・複習 "+c.review+" 個";}
+function paintToday(){
+  var t=todayText();
+  if($("todayPill")) $("todayPill").textContent=t;
+  if($("todayEntry")) $("todayEntry").textContent=t;
+  if($("pdToday")) $("pdToday").textContent=t;
+}
+/* 看過 = 學過；第一次記成學過的字就算今天的新字 */
+var _markStudied=markStudied;
+markStudied=function(w){
+  var r=_markStudied(w);
+  if(r) bumpDaily("new");
+  return r;
+};
+
+/* ---- 圖：用到的字、被幾個字用到 ---- */
+var usedByCount={};
+function buildGraphInfo(){
+  usedByCount={};
+  data.entries.forEach(function(e){
+    var seen={};
+    usesOf(e).forEach(function(u){
+      if(seen[u]||!byWord[u]) return;
+      seen[u]=1; usedByCount[u]=(usedByCount[u]||0)+1;
+    });
+  });
+}
+/* 每個字「還要學的字」＝它本身（若還沒學）＋ 它的解釋用到的字還要學的 …（記憶化，DAG） */
+function unstudiedNeeds(){
+  var memo={};
+  function need(w){
+    if(memo[w]) return memo[w];
+    var e=byWord[w], set={};
+    memo[w]=set; /* 防止意外的循環 */
+    if(!e) return set;
+    if(!hasState(w)) set[w]=1;
+    usesOf(e).forEach(function(u){
+      var s=need(u);
+      for(var k in s) set[k]=1;
+    });
+    return set;
+  }
+  data.entries.forEach(function(e){need(keyOf(e.word));});
+  return memo;
+}
+function scopeLabel(){
+  var layerSel=$("layer"), tagSel=$("tag");
+  return layerSel.options[layerSel.selectedIndex].text+"・"+(tagSel.value?tagSel.options[tagSel.selectedIndex].text:"全部標籤");
+}
+/* 依策略挑下一個目標：候選＝範圍（層＋標籤）內還沒學過的字 */
+function pickNextTarget(exclude){
+  var strat=$("pickStrategy").value||"short";
+  var memo=unstudiedNeeds();
+  var cands=[];
+  practiceScope().forEach(function(e){
+    var w=keyOf(e.word);
+    if(exclude&&exclude[w]) return;
+    if(hasState(w)) return;
+    var size=Object.keys(memo[w]||{}).length||1;
+    cands.push({e:e, w:w, size:size, used:usedByCount[w]||0, layer:Number(e.layer)||0});
+  });
+  if(!cands.length) return null;
+  if(strat==="random") return cands[Math.floor(Math.random()*cands.length)];
+  var alpha=function(a,b){return a.w<b.w?-1:a.w>b.w?1:0;};
+  cands.sort(function(a,b){
+    if(strat==="used"){
+      if(a.used!==b.used) return b.used-a.used;
+      if(a.size!==b.size) return a.size-b.size;
+      return alpha(a,b);
+    }
+    if(strat==="layer"){
+      if(a.layer!==b.layer) return a.layer-b.layer;
+      if(a.size!==b.size) return a.size-b.size;
+      if(a.used!==b.used) return b.used-a.used;
+      return alpha(a,b);
+    }
+    /* short */
+    if(a.size!==b.size) return a.size-b.size;
+    if(a.used!==b.used) return b.used-a.used;
+    return alpha(a,b);
+  });
+  return cands[0];
+}
+
+/* ---- 穿插複習：和「僅複習」一樣的到期判斷，最久沒複習的先 ---- */
+function dueReviews(max){
+  if(!$("interleave").checked) return [];
+  var now=Date.now(), list=practiceScope().filter(function(e){
+    var w=keyOf(e.word);
+    if(contReviewed[w]||contLearned[w]||contSkipReview[w]) return false;
+    return hasState(w)&&isDue(w,now);
+  });
+  list.sort(function(a,b){
+    var da=(dueAt(a.word)||0)-(dueAt(b.word)||0);
+    if(da) return da;
+    var la=(recOf(a.word)||{}).last||0, lb=(recOf(b.word)||{}).last||0;
+    if(la!==lb) return la-lb;
+    return keyOf(a.word)<keyOf(b.word)?-1:1;
+  });
+  return list.slice(0,max);
+}
+/* 複習卡：更新時間，盒子不變（不降、不升） */
+function touchReview(w){
+  var r=recOf(w); if(!r) return;
+  boxes[keyOf(w)]={b:r.box,t:Date.now()};
+  saveBoxes();
+}
+function reviewEvery(){var n=Number($("reviewEvery").value);return n>0?n:10;}
+/* 複習卡不插在一條路徑中間：往後找到這一條的最後一張（下一項是過場卡、複習卡或結尾） */
+function pathBoundaryAfter(pos){
+  var j=pos;
+  while(j+1<pList.length){
+    var k=pList[j+1].kind;
+    if(k!=="new") break;
+    j++;
+  }
+  return j;
+}
+/* 在 pos 之後（或這一條路徑結束後）插入一批複習卡 */
+function insertReviewsAfter(pos){
+  var due=dueReviews(REVIEW_BATCH);
+  if(!due.length) return 0;
+  var items=due.map(function(e,i){contReviewed[keyOf(e.word)]=1;return {kind:"review",entry:e,seg:i+1,segLen:due.length};});
+  pList.splice.apply(pList,[pos+1,0].concat(items));
+  return items.length;
+}
+function maybeInsertReviews(pos){
+  if(!contOn||!$("interleave").checked) return;
+  var n=reviewEvery();
+  while(contSinceReview>=n){
+    contSinceReview-=n;
+    var added=insertReviewsAfter(pathBoundaryAfter(pos));
+    if(!added){contSinceReview=0;break;}
+    pos+=added;
+  }
+}
+
+/* ---- 建立連續學習的下一段：過場卡＋路徑 ---- */
+function clearTransTimer(){if(transTimer){clearTimeout(transTimer);transTimer=0;}if(transTick){clearInterval(transTick);transTick=0;}}
+function appendNextTarget(){
+  var pick=pickNextTarget();
+  if(!pick) return false;
+  var info=buildPath(pick.w);
+  if(!info.queue.length) return false;
+  pathTarget=pick.w;
+  pathReason=info.reasons;
+  pList.push({kind:"trans",target:pick.w,n:info.queue.length});
+  var base=pList.length;
+  info.queue.forEach(function(e,i){pList.push({kind:"new",entry:e,seg:i+1,segLen:info.queue.length,target:pick.w});});
+  return true;
+}
+function startContinuous(firstTarget, fromDone){
+  var keepSkip=fromDone?contSkipReview:{};
+  pList=[]; pNewCount=0; contOn=true; contMixed=false; contSession={new:0,review:0}; contSinceReview=0; contReviewed={}; contLearned={}; contSkipReview=keepSkip;
+  if(firstTarget){
+    var info=buildPath(firstTarget);
+    if(info.queue.length){
+      pathTarget=firstTarget; pathReason=info.reasons;
+      pList.push({kind:"trans",target:firstTarget,n:info.queue.length});
+      info.queue.forEach(function(e,i){pList.push({kind:"new",entry:e,seg:i+1,segLen:info.queue.length,target:firstTarget});});
+    }
+  }
+  if(!pList.length&&!appendNextTarget()){
+    contOn=false;
+    $("contHint").textContent="這個範圍（"+scopeLabel()+"）的字你都學過了 🎉 換一個層或標籤，或到「僅複習」複習。";
+    return;
+  }
+  pIdx=0; pMode="path";
+  show("practice");
+  renderPractice();
+  try{window.scrollTo(0,0);}catch(e){}
+}
+function stopContinuous(msg){
+  clearTransTimer();
+  contOn=false;
+  show("setup");
+  updatePoolHint(); updatePracticeEntry(); updatePathPreview(); updateContHint();
+  if(msg!==false) $("contHint").textContent="已停止連續學習。這次學了 "+contSession.new+" 個新字・複習 "+contSession.review+" 個。"+todayText();
+  try{$("pathEntry").scrollIntoView({block:"start"});}catch(e){}
+}
+function finishContinuous(allDone){
+  clearTransTimer();
+  contOn=false;
+  var t=byWord[pathTarget];
+  $("pdLine").textContent=allDone?("這個範圍（"+scopeLabel()+"）的字你都學過了 🎉"):("連續學習結束。這次學了 "+contSession.new+" 個新字・複習 "+contSession.review+" 個。");
+  $("pdToday").classList.remove("hide");
+  $("pdCont").classList.add("hide");
+  $("pdTree").classList.toggle("hide",!(t&&usesOf(t).length));
+  paintToday();
+  show("pathDone");
+}
+
+function renderTransition(it){
+  clearTransTimer();
+  var t=byWord[it.target]||{word:it.target,zh:""};
+  var auto=$("transAuto").checked;
+  $("pCardBody").classList.add("hide");
+  $("pReason").classList.add("hide");
+  $("pTransition").classList.remove("hide");
+  $("pNav").classList.add("hide");
+  $("transNav").classList.remove("hide");
+  $("pProgress").classList.add("hide");
+  $("pExtra").classList.add("hide");
+  $("pSwipeHint").classList.add("hide");
+  $("pTransition").innerHTML='<div class="t-kicker">🧭 下一個目標</div><div class="t-word">'+esc(t.word)+'</div><div class="t-zh">'+esc(t.zh)+'</div>'+
+    '<div class="t-n">要學 '+it.n+' 個字</div>'+
+    '<div class="t-note" id="transNote"></div>';
+  $("pPosTop").textContent="";
+  $("pScope").textContent="連續學習・"+scopeLabel();
+  $("pNewPill").classList.add("hide");
+  if(auto){
+    var left=Math.ceil(TRANS_MS/1000);
+    var note=function(){$("transNote").textContent=left+" 秒後自動開始，點卡片也可以馬上開始。";};
+    note();
+    transTick=setInterval(function(){left--;if(left>0)note();},1000);
+    transTimer=setTimeout(function(){transTimer=0;goFromTransition();},TRANS_MS);
+  }else{
+    $("transNote").textContent="按「開始」或點卡片繼續。";
+  }
+}
+function goFromTransition(){
+  clearTransTimer();
+  var it=curItem();
+  if(!it||it.kind!=="trans") return;
+  if(pIdx+1<pList.length){pIdx++;renderPractice();}
+}
+
+function updateContHint(){
+  if(!data) return;
+  var pick=pickNextTarget();
+  var un=0; practiceScope().forEach(function(e){if(!hasState(e.word)) un++;});
+  $("contStart").disabled=!pick;
+  if(!pick) $("contHint").textContent="範圍："+scopeLabel()+"。這個範圍的字你都學過了 🎉";
+  else $("contHint").textContent="範圍："+scopeLabel()+"，還有 "+un+" 個字沒學。第一個目標會是「"+pick.e.word+"」（要學 "+pick.size+" 個字）。";
+  paintToday();
+}
+
+/* 選項記憶 */
+function loadContPrefs(){
+  try{
+    var v=localStorage.getItem(CSTRAT); if(v&&$("pickStrategy").querySelector('option[value="'+v+'"]')) $("pickStrategy").value=v;
+    v=localStorage.getItem(CINTER); if(v!=null) $("interleave").checked=v==="1";
+    v=localStorage.getItem(CEVERY); if(v&&$("reviewEvery").querySelector('option[value="'+v+'"]')) $("reviewEvery").value=v;
+    v=localStorage.getItem(CAUTO); if(v!=null) $("transAuto").checked=v==="1";
+    v=localStorage.getItem(CAUTOCONT); if(v!=null) $("autoCont").checked=v==="1";
+  }catch(e){}
+}
+function savePref(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+$("pickStrategy").addEventListener("change", function(){savePref(CSTRAT,this.value);updateContHint();});
+$("interleave").addEventListener("change", function(){savePref(CINTER,this.checked?"1":"0");});
+$("reviewEvery").addEventListener("change", function(){savePref(CEVERY,this.value);});
+$("transAuto").addEventListener("change", function(){savePref(CAUTO,this.checked?"1":"0");});
+$("autoCont").addEventListener("change", function(){savePref(CAUTOCONT,this.checked?"1":"0");});
+$("contStart").addEventListener("click", function(){startContinuous(null);});
+$("pvCont").addEventListener("click", function(){
+  var t=byWord[pathTarget];
+  startContinuous(t&&!hasState(t.word)?pathTarget:null);
+});
+$("contStop").addEventListener("click", function(){stopContinuous();});
+$("transGo").addEventListener("click", goFromTransition);
+$("pTransition").addEventListener("click", goFromTransition);
+$("pdNextTarget").addEventListener("click", function(){startContinuous(null,true);});
+$("layer").addEventListener("change", updateContHint);
+$("tag").addEventListener("change", updateContHint);
+/* ===== 連續學習 end ===== */
+
+
 boxes=loadBoxes();
 fetch("./layers.json",{cache:"no-cache"}).then(function(r){
   if(!r.ok) throw new Error("HTTP "+r.status);
@@ -1065,8 +1499,11 @@ fetch("./layers.json",{cache:"no-cache"}).then(function(r){
   data=d;
   byWord={};
   d.entries.forEach(function(e){byWord[e.word.toLowerCase()]=e;});
+  buildGraphInfo();
+  loadContPrefs();
   fillSetup();
   applyHash();
+  updateContHint();
 }).catch(function(e){
   $("loadErr").classList.remove("hide");
   $("loadErr").textContent="讀不到 layers.json（"+e.message+"）。";
