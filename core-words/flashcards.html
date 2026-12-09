@@ -64,6 +64,17 @@ mark.miss{background:#ffd6d2;color:var(--bad);border-radius:4px;padding:0 2px}
 .diff{font-size:1.4rem;letter-spacing:.04em;margin:8px 0 0}
 .summary li{margin:4px 0}
 footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
+/* 僅複習 */
+.reviewonly{margin-top:12px;border:2px solid var(--brand);border-radius:var(--radius);padding:10px 12px;background:#eef7f4}
+.reviewonly .ro-toggle{display:flex;align-items:flex-start;gap:10px;cursor:pointer;min-height:44px}
+.reviewonly .ro-toggle input{width:1.4rem;height:1.4rem;margin-top:3px;accent-color:var(--brand);flex:0 0 auto}
+.reviewonly .ro-title{font-size:1.1rem;font-weight:800;color:var(--brand)}
+.reviewonly .ro-title small{font-weight:600;color:var(--muted);font-size:.85rem;margin-left:4px}
+.reviewonly .ro-desc{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.ro-count{margin-top:8px;font-size:1.15rem;font-weight:800;color:var(--ink)}
+.ro-empty{margin-top:8px;padding:10px 12px;border-radius:10px;background:#fff;border:1px dashed var(--brand)}
+.ro-empty p{margin:0 0 8px;font-weight:700}
+.ro-note{margin:6px 0 0;font-size:13px;color:var(--muted)}
 @media(max-width:520px){
   main{padding:12px}
   .grid{grid-template-columns:1fr}
@@ -105,6 +116,18 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
       </label>
     </div>
     <div class="modes" style="margin-top:10px" id="modeHelp"></div>
+    <div class="reviewonly" id="reviewOnlyBox">
+      <label class="ro-toggle"><input type="checkbox" id="reviewOnly">
+        <span><span class="ro-title">🔁 僅複習 <small>（只出學過、到期的字）</small></span>
+        <span class="ro-desc">只出現你已經學過的字，而且照記憶間隔到期的才出，不會出新字。</span></span>
+      </label>
+      <div class="ro-count" id="dueCount" aria-live="polite"></div>
+      <div class="ro-empty hide" id="dueEmpty">
+        <p id="dueEmptyText">今天沒有要複習的字 🎉</p>
+        <button type="button" class="btn ghost" id="toLearn">改回學習新字</button>
+      </div>
+      <p class="ro-note">間隔：盒子 1 馬上、盒子 2 隔 1 天、盒子 3 隔 3 天、盒子 4 隔 7 天、盒子 5 隔 14 天。</p>
+    </div>
     <div class="checks">
       <label class="check"><input type="checkbox" id="weak"> 只複習不熟的（盒子 1–2）</label>
       <label class="check"><input type="checkbox" id="autoSpeak"> 翻開或出示時自動朗讀</label>
@@ -162,19 +185,74 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function norm(s){return String(s||"").trim().toLowerCase().replace(/\s+/g," ");}
 function loadBoxes(){try{var o=JSON.parse(localStorage.getItem(KEY)||"{}");return o&&typeof o==="object"?o:{};}catch(e){return {};}}
 function saveBoxes(){try{localStorage.setItem(KEY,JSON.stringify(boxes));}catch(e){}}
-function boxOf(w){var n=boxes[String(w).toLowerCase()];return n>=1&&n<=5?n:1;}
-function setBox(w,n){boxes[String(w).toLowerCase()]=n;saveBoxes();paintBoxes();}
+/* 進度格式：舊版是 {"word": 3}（只有盒子）；新版是 {"word": {"b": 3, "t": 上次複習時間ms}}。
+   舊格式照樣讀得到；有盒子、沒有時間的字，在僅複習裡當作到期。 */
+var REVIEW_DAYS=[0,0,1,3,7,14]; /* 盒子 1..5 的間隔（天），索引 = 盒子 */
+function keyOf(w){return String(w).toLowerCase();}
+function recOf(w){
+  var v=boxes[keyOf(w)], b, t=null;
+  if(v==null) return null;
+  if(typeof v==="object"){
+    b=Number(v.b!=null?v.b:v.box);
+    t=Number(v.t!=null?v.t:(v.last!=null?v.last:v.lastReviewed));
+    if(!isFinite(t)||t<=0) t=null;
+  }else{
+    b=Number(v);
+  }
+  if(!(b>=1)) return null;
+  return {box:Math.min(5,Math.round(b)), last:t};
+}
+function hasState(w){return !!recOf(w);}
+function boxOf(w){var r=recOf(w);return r?r.box:1;}
+function setBox(w,n){boxes[keyOf(w)]={b:n,t:Date.now()};saveBoxes();paintBoxes();}
+function dayStart(ms){var d=new Date(ms);d.setHours(0,0,0,0);return d.getTime();}
+function addDays(dayMs,n){var d=new Date(dayMs);d.setDate(d.getDate()+n);return d.getTime();}
+/* 到期時間：沒學過 -> null；學過但沒有時間 -> 0（到期）；盒子 1 -> 上次複習時間；其他 -> 上次複習那天之後第 N 天的 0:00 */
+function dueAt(w){
+  var r=recOf(w);
+  if(!r) return null;
+  if(r.last==null) return 0;
+  var days=REVIEW_DAYS[r.box]||0;
+  if(!days) return r.last;
+  return addDays(dayStart(r.last), days);
+}
+function isDue(w,now){var d=dueAt(w);return d!=null&&d<=(now==null?Date.now():now);}
 
-function filtered(){
+/* 層：data.layers 列出的層 + entries 裡出現的任何層（之後加第2層、第3層都會自動出現） */
+function layerList(){
+  var seen={}, out=[];
+  (data&&data.layers||[]).forEach(function(l){
+    var id=String(l.id);
+    if(seen[id]) return;
+    seen[id]=1; out.push({id:id,name:l.name||("第"+id+"層")});
+  });
+  (data&&data.entries||[]).forEach(function(e){
+    if(e.layer==null) return;
+    var id=String(e.layer);
+    if(seen[id]) return;
+    seen[id]=1; out.push({id:id,name:"第"+id+"層"});
+  });
+  out.sort(function(a,b){
+    var na=Number(a.id), nb=Number(b.id);
+    if(isFinite(na)&&isFinite(nb)) return na-nb;
+    return a.id<b.id?-1:a.id>b.id?1:0;
+  });
+  return out;
+}
+function reviewOnlyOn(){var el=$("reviewOnly");return !!(el&&el.checked);}
+function scopeList(forReview){
   if(!data) return [];
-  var layer=$("layer").value, tag=$("tag").value, weak=$("weak").checked;
+  var layer=$("layer").value, tag=$("tag").value, weak=$("weak").checked, now=Date.now();
   return data.entries.filter(function(e){
-    if(layer!=="all"&&String(e.layer)!==layer) return false;
+    if(layer!=="all"&&String(e.layer)!==String(layer)) return false;
     if(tag&&(e.tags||[]).indexOf(tag)<0) return false;
     if(weak&&boxOf(e.word)>2) return false;
+    if(forReview&&!isDue(e.word,now)) return false;
     return true;
   });
 }
+function filtered(){return scopeList(reviewOnlyOn());}
+function dueList(){return scopeList(true);}
 function shuffle(a){
   var i,j,t;
   for(i=a.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t;}
@@ -191,7 +269,17 @@ function paintBoxes(){
 function updatePoolHint(){
   poolCache=filtered();
   var n=poolCache.length;
-  $("poolHint").textContent="符合 "+n+" 個字。第0層沒有英文解釋時，提示會改成中文。";
+  var due=dueList().length, learned=0, i, all=scopeList(false);
+  for(i=0;i<all.length;i++) if(hasState(all[i].word)) learned++;
+  $("dueCount").textContent="今天要複習 "+due+" 張"+(learned?"（已學過 "+learned+" 張）":"");
+  var ro=reviewOnlyOn(), empty=ro&&!due;
+  $("dueEmpty").classList.toggle("hide",!empty);
+  $("dueEmptyText").textContent=learned?"今天沒有要複習的字 🎉":"還沒有學過的字，先學一些新字吧。";
+  if(ro){
+    $("poolHint").textContent=n?("僅複習：這一回合可出 "+n+" 張已學過且到期的字，不會出新字。"):"僅複習：目前沒有到期要複習的字。";
+  }else{
+    $("poolHint").textContent="符合 "+n+" 個字。第0層沒有英文解釋時，提示會改成中文。";
+  }
   $("start").disabled=!n;
   paintBoxes();
 }
@@ -260,7 +348,7 @@ function renderCard(){
   if(!current){finish();return;}
   var mode=$("mode").value, e=current, front=promptText(e);
   var kicker=mode==="word"?"看單字想意思":mode==="spell"?"拼字測驗":(e.def?"看解釋猜單字":"看中文猜單字");
-  $("kicker").textContent=kicker+" · 盒子 "+boxOf(e.word);
+  $("kicker").textContent=(reviewOnlyOn()?"僅複習 · ":"")+kicker+" · 盒子 "+boxOf(e.word);
   if(mode==="spell"){
     $("face").innerHTML='<p class="prompt">'+esc(front)+'</p>'+(e.def?'<p class="zh">'+esc(e.zh)+'</p>':'')+
       '<div class="spell"><input id="spell" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="輸入英文單字" aria-label="輸入英文單字"><button type="button" class="btn" id="check">檢查</button><p class="result" id="result"></p></div>';
@@ -365,7 +453,15 @@ function startSession(){
   var list=filtered().slice();
   poolCache=list.slice();
   if(!list.length){$("poolHint").textContent="沒有符合的字。";return;}
-  shuffle(list);
+  if(reviewOnlyOn()){
+    /* 僅複習：最久沒複習（逾期最久）的先出 */
+    list.sort(function(a,b){
+      var da=(dueAt(a.word)||0)-(dueAt(b.word)||0);
+      if(da) return da;
+      var la=(recOf(a.word)||{}).last||0, lb=(recOf(b.word)||{}).last||0;
+      return la-lb;
+    });
+  }else shuffle(list);
   var size=$("size").value;
   if(size!=="all") list=list.slice(0, Number(size));
   queue=list; remembered={}; againWords={}; knowCount=0;
@@ -373,12 +469,12 @@ function startSession(){
   renderCard();
 }
 function fillSetup(){
-  var layer=$("layer"), tag=$("tag"), i;
+  var layer=$("layer"), tag=$("tag"), i, layers=layerList();
   layer.innerHTML='<option value="all">全部</option>';
-  data.layers.forEach(function(l){
-    layer.innerHTML+='<option value="'+l.id+'">'+esc(l.name)+'</option>';
+  layers.forEach(function(l){
+    layer.innerHTML+='<option value="'+esc(l.id)+'">'+esc(l.name)+'</option>';
   });
-  if(data.layers.length) layer.value="1";
+  if(layers.some(function(l){return l.id==="1";})) layer.value="1";
   tag.innerHTML='<option value="">全部標籤</option>';
   Object.keys(data.tags).forEach(function(id){
     tag.innerHTML+='<option value="'+esc(id)+'">'+esc(data.tags[id].zh||id)+'</option>';
@@ -392,6 +488,11 @@ function fillSetup(){
 $("layer").addEventListener("change", updatePoolHint);
 $("tag").addEventListener("change", updatePoolHint);
 $("weak").addEventListener("change", updatePoolHint);
+$("reviewOnly").addEventListener("change", updatePoolHint);
+$("toLearn").addEventListener("click", function(){
+  $("reviewOnly").checked=false;
+  updatePoolHint();
+});
 $("autoSpeak").addEventListener("change", function(){try{localStorage.setItem(AUTO, this.checked?"1":"0");}catch(e){}});
 $("start").addEventListener("click", startSession);
 $("reset").addEventListener("click", function(){
