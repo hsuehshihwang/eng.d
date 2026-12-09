@@ -28,7 +28,7 @@ IRREGULAR = {
     'found':'find','knew':'know','thought':'think','wore':'wear','worn':'wear','built':'build',
     'broke':'break','broken':'break','ate':'eat','eaten':'eat','drank':'drink','slept':'sleep',
     'woke':'wake','grew':'grow','grown':'grow','ran':'run','threw':'throw','thrown':'throw',
-    'children':'child','men':'man','women':'woman','feet':'foot','people':'person',
+    'children':'child','men':'man','women':'woman','feet':'foot','people':'person','teeth':'tooth','mice':'mouse',
     'better':'good','best':'good','worse':'bad','worst':'bad','cannot':'can',
     'bigger':'big','biggest':'big','hotter':'hot','hottest':'hot','used':'use',
     'began':'begin','begun':'begin','wrote':'write','written':'write','spoke':'speak','spoken':'speak',
