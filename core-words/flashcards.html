@@ -57,6 +57,11 @@ select,input[type=text]{width:100%;min-height:48px;padding:8px 12px;border:1px s
 .result{font-weight:700;min-height:1.4em}
 .result.ok{color:var(--ok)}
 .result.bad{color:var(--bad)}
+.guessbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.guessbar input{flex:1 1 180px;min-width:0}
+.guessbar .btn{flex:0 0 auto}
+mark.miss{background:#ffd6d2;color:var(--bad);border-radius:4px;padding:0 2px}
+.diff{font-size:1.4rem;letter-spacing:.04em;margin:8px 0 0}
 .summary li{margin:4px 0}
 footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
 @media(max-width:520px){
@@ -150,6 +155,7 @@ var KEY="engd-core-fc:boxes";
 var AUTO="engd-core-fc:autospeak";
 var data=null, boxes={}, queue=[], current=null, flipped=false, checked=false;
 var remembered={}, againWords={}, knowCount=0, poolCache=[];
+var guessTimer=0, cardToken=0, guessLocked=false;
 
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
@@ -218,7 +224,35 @@ function autoSpeak(entry){
 function show(id){
   ["setup","study","summary"].forEach(function(k){$(k).classList.toggle("hide",k!==id);});
 }
+function answerKey(s){return norm(s).replace(/^(?:to|a|the)\s+/,"");}
+function guessOk(entry, typed){
+  var t=answerKey(typed);
+  if(!t) return false;
+  if(answerKey(entry.word)===t) return true;
+  return !!(entry.alt&&answerKey(entry.alt)===t);
+}
+function diffHtml(correct, typed){
+  var guess=answerKey(typed), html="";
+  for(var i=0;i<correct.length;i++){
+    var ch=correct.charAt(i), g=guess.charAt(i)||"";
+    var same=g && g.toLowerCase()===ch.toLowerCase();
+    html+=same?esc(ch):'<mark class="miss">'+esc(ch)+'</mark>';
+  }
+  return html;
+}
+function hintPattern(word){
+  var first=true, bits=[];
+  String(word).split("").forEach(function(ch){
+    if(!/[A-Za-z]/.test(ch)){bits.push(ch);return;}
+    bits.push(first?ch.toLowerCase():"_");
+    first=false;
+  });
+  return bits.join(" ");
+}
 function renderCard(){
+  if(guessTimer){clearTimeout(guessTimer);guessTimer=0;}
+  cardToken++;
+  guessLocked=false;
   current=queue[0]||null;
   flipped=false; checked=false;
   $("donePill").textContent="本回合已記住 "+knowCount;
@@ -233,10 +267,48 @@ function renderCard(){
     $("check").onclick=function(ev){ev.stopPropagation();grade();};
     $("spell").addEventListener("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();grade();}});
     setTimeout(function(){var el=$("spell");if(el)el.focus();},0);
+  }else if(mode==="def"){
+    $("face").innerHTML='<div id="front"><p class="prompt">'+esc(front)+'</p>'+
+      '<div class="guessbar"><input id="guess" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="輸入你的答案（可留空）" aria-label="輸入你的答案">'+
+      '<button type="button" class="btn" id="checkGuess">檢查</button>'+
+      '<button type="button" class="btn ghost" id="hintBtn">提示</button></div>'+
+      '<p class="hint" id="hintLine"></p></div>'+
+      '<p class="result" id="guessResult"></p>'+
+      '<div id="back" class="hide"><p class="word" id="backWord">'+esc(e.word)+'</p><p class="zh">'+esc(e.zh)+'</p>'+(e.def?'<p class="def">'+esc(e.def)+'</p>':'')+'<p class="diff" id="diff"></p></div>';
+    $("checkGuess").onclick=function(ev){ev.stopPropagation();checkGuess();};
+    $("hintBtn").onclick=function(ev){ev.stopPropagation();showHint();};
+    $("guess").addEventListener("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();checkGuess();}});
   }else{
     $("face").innerHTML='<div id="front"><p class="prompt">'+esc(front)+'</p></div><div id="back" class="hide"><p class="word">'+esc(e.word)+'</p><p class="zh">'+esc(e.zh)+'</p>'+(e.def?'<p class="def">'+esc(e.def)+'</p>':'')+'</div>';
   }
   autoSpeak(e);
+}
+function showHint(){
+  if(!current) return;
+  var line=$("hintLine");
+  if(line) line.textContent="提示："+hintPattern(current.word);
+}
+function checkGuess(){
+  if(!current||$("mode").value!=="def"||guessLocked) return;
+  var input=$("guess");
+  if(!input) return;
+  var raw=input.value;
+  if(!norm(raw)){
+    if(!flipped) flip();
+    return;
+  }
+  guessLocked=true;
+  var ok=guessOk(current, raw);
+  var res=$("guessResult");
+  if(res){res.className="result "+(ok?"ok":"bad");res.textContent=ok?"✔ 正確":"✘ 再想想";}
+  if(!ok){
+    var diff=$("diff");
+    if(diff) diff.innerHTML="正確拼法 "+diffHtml(current.word, raw);
+  }
+  if(!flipped) flip();
+  try{input.disabled=true;$("checkGuess").disabled=true;$("hintBtn").disabled=true;input.blur();}catch(err){}
+  var token=cardToken, delay=ok?800:1500;
+  guessTimer=setTimeout(function(){guessTimer=0;if(token!==cardToken)return;rate(ok);}, delay);
 }
 function flip(){
   if(!current||$("mode").value==="spell") return;
@@ -258,6 +330,7 @@ function grade(){
   if($("autoSpeak").checked) speak(current,true);
 }
 function rate(know){
+  if(guessTimer){clearTimeout(guessTimer);guessTimer=0;}
   if(!current) return;
   if($("mode").value==="spell"&&!checked) grade();
   var e=current;
@@ -311,7 +384,7 @@ function fillSetup(){
     tag.innerHTML+='<option value="'+esc(id)+'">'+esc(data.tags[id].zh||id)+'</option>';
   });
   var help=$("modeHelp");
-  help.innerHTML='<div class="hint">看解釋猜單字：正面是英文解釋，背面是單字和中文。看單字想意思：正面是單字，背面是解釋和中文。拼字測驗：看解釋和中文，打出單字。</div>';
+  help.innerHTML='<div class="hint">看解釋猜單字：正面是英文解釋，可以打答案再按檢查，也可以留空自己翻面。看單字想意思：正面是單字。拼字測驗：看解釋和中文，打出單字。</div>';
   try{ if(localStorage.getItem(AUTO)==="1") $("autoSpeak").checked=true; }catch(e){}
   updatePoolHint();
 }
