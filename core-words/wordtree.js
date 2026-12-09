@@ -34,7 +34,9 @@ function speakText(text){
   try{
     speechSynthesis.cancel();
     var u=new SpeechSynthesisUtterance(String(text));
-    u.lang="en-US"; u.rate=0.8; u.onerror=function(){};
+    u.lang="en-US"; u.rate=(function(){ /* 跟單字卡同一組速度設定 */
+      try{ var v=Number(localStorage.getItem("engd-core-fc:speech-rate")); if(isFinite(v)&&v>=0.5&&v<=2) return v; }catch(e){}
+      return 0.8; })(); u.onerror=function(){};
     speechSynthesis.speak(u);
   }catch(e){}
 }

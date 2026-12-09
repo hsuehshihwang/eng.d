@@ -148,6 +148,23 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
 .cont-done{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#fff8e1;border:1px solid #f0d27a;font-weight:700;color:#7a5200}
 .pd-cont{margin-top:12px;padding:10px 12px;border:1px solid #b9cdee;border-radius:12px;background:#eef3fb}
 .pd-cont .row{margin-top:6px}
+/* 自動播放 */
+.ap{position:sticky;top:66px;z-index:15;background:#eef3fb;border:2px solid #2a5db0;border-radius:var(--radius);padding:8px 10px;margin-bottom:10px}
+.ap-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ap-toggle{min-height:48px;min-width:150px;flex:1 1 150px;border-radius:999px;border:1px solid #2a5db0;background:#2a5db0;color:#fff;font-weight:800;font-size:1.05rem;cursor:pointer}
+.ap-toggle.on{background:#b45309;border-color:#b45309}
+.ap-gear{min-height:48px;border-radius:999px;border:1px solid #2a5db0;background:#fff;color:#1f4a8f;font-weight:700;padding:6px 14px;cursor:pointer}
+.ap-status{flex:1 0 100%;font-size:13px;color:#1f4a8f;font-weight:700;min-height:1.2em}
+.ap-set{margin-top:8px;padding-top:8px;border-top:1px dashed #b9cdee;display:grid;gap:8px}
+.ap-rate-head{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--muted)}
+.ap-rate-head b{font-size:1.1rem;color:var(--ink)}
+.ap input[type=range]{width:100%;min-height:44px;accent-color:#2a5db0}
+.ap-presets{display:flex;flex-wrap:wrap;gap:6px}
+.ap-pre{min-height:44px;min-width:58px;flex:1 1 58px;border-radius:999px;border:1px solid #2a5db0;background:#fff;color:#1f4a8f;font-weight:700;cursor:pointer}
+.ap-pre.on{background:#2a5db0;color:#fff}
+.ap-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ap-checks{display:flex;flex-wrap:wrap;gap:8px}
+.ap select{min-height:44px}
 @media(max-width:520px){
   main{padding:12px}
   .grid{grid-template-columns:1fr}
@@ -301,6 +318,38 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
       <span class="pill" id="pPosTop">0 / 0</span>
       <span class="pill" id="pScope"></span>
       <span class="pill" id="pNewPill"></span>
+    </div>
+    <div class="ap" id="apBar">
+      <div class="ap-row">
+        <button type="button" class="ap-toggle" id="apToggle" aria-pressed="false">▶ 自動播放</button>
+        <button type="button" class="ap-gear" id="apGear" aria-expanded="false" aria-controls="apSet">⚙ 播放設定</button>
+        <div class="ap-status" id="apStatus" aria-live="polite"></div>
+      </div>
+      <div class="ap-set hide" id="apSet">
+        <div>
+          <div class="ap-rate-head"><span>朗讀速度</span><b id="apRateVal">x0.8</b></div>
+          <input type="range" id="apRate" min="0.5" max="2" step="0.05" value="0.8" aria-label="朗讀速度">
+          <div class="ap-presets" id="apPresets" role="group" aria-label="速度預設">
+            <button type="button" class="ap-pre" data-rate="0.8">x0.8</button>
+            <button type="button" class="ap-pre" data-rate="1">x1</button>
+            <button type="button" class="ap-pre" data-rate="1.2">x1.2</button>
+            <button type="button" class="ap-pre" data-rate="1.5">x1.5</button>
+            <button type="button" class="ap-pre" data-rate="2">x2</button>
+          </div>
+        </div>
+        <div class="ap-grid">
+          <label class="f">每個字念幾次
+            <select id="apRepeat"><option value="1" selected>1 次</option><option value="2">2 次</option><option value="3">3 次</option></select>
+          </label>
+          <label class="f">換張間隔
+            <select id="apGap"><option value="1">1 秒</option><option value="2" selected>2 秒</option><option value="3">3 秒</option><option value="4">4 秒</option><option value="5">5 秒</option></select>
+          </label>
+        </div>
+        <div class="ap-checks">
+          <label class="check"><input type="checkbox" id="apDef"> 也念解釋</label>
+          <label class="check"><input type="checkbox" id="apZh"> 也念中文</label>
+        </div>
+      </div>
     </div>
     <div class="stage p-stage" id="pStage">
       <div class="p-reason hide" id="pReason"></div>
@@ -489,6 +538,26 @@ function promptText(e){
   if(e.def) return e.def;
   return e.zh||"（這個字沒有英文解釋）";
 }
+
+/* ===== 朗讀速度（全頁共用，存在 localStorage） ===== */
+var RATE_KEY="engd-core-fc:speech-rate";
+var speechRate=0.8;
+function clampRate(v){v=Number(v);if(!isFinite(v)) return 0.8;v=Math.round(v*20)/20;return Math.min(2,Math.max(0.5,v));}
+function fmtRate(v){return "x"+String(Math.round(v*100)/100);}
+try{ var _r=localStorage.getItem(RATE_KEY); if(_r!=null) speechRate=clampRate(_r); }catch(e){}
+function paintRate(){
+  if($("apRate")) $("apRate").value=String(speechRate);
+  if($("apRateVal")) $("apRateVal").textContent=fmtRate(speechRate);
+  document.querySelectorAll(".ap-pre").forEach(function(b){
+    var on=Math.abs(Number(b.getAttribute("data-rate"))-speechRate)<0.001;
+    b.classList.toggle("on",on); b.setAttribute("aria-pressed",on?"true":"false");
+  });
+}
+function setRate(v){
+  speechRate=clampRate(v);
+  try{localStorage.setItem(RATE_KEY,String(speechRate));}catch(e){}
+  paintRate();
+}
 function speak(entry, includeWord){
   if(!entry||!("speechSynthesis" in window)) return;
   try{
@@ -498,7 +567,7 @@ function speak(entry, includeWord){
     if(entry.def) parts.push(entry.def);
     if(!parts.length) parts.push(entry.word);
     var u=new SpeechSynthesisUtterance(parts.join(". "));
-    u.lang="en-US"; u.rate=0.8;
+    u.lang="en-US"; u.rate=speechRate;
     u.onerror=function(){};
     speechSynthesis.speak(u);
   }catch(e){}
@@ -795,7 +864,7 @@ function speakText(text){
   try{
     speechSynthesis.cancel();
     var u=new SpeechSynthesisUtterance(String(text));
-    u.lang="en-US"; u.rate=0.8;
+    u.lang="en-US"; u.rate=speechRate;
     u.onerror=function(){};
     speechSynthesis.speak(u);
   }catch(e){}
@@ -903,7 +972,8 @@ function renderPractice(){
   $("pNext").disabled=isPath?false:last;
   $("pNext").textContent=(isPath&&last&&!contOn)?"完成 ✓":"下一張 ›";
   savePracticePos();
-  if($("pAuto").checked) speakText(e.word);
+  if($("pAuto").checked&&!apOn) speakText(e.word);
+  apOnCardShown();
 }
 function countReviewIfLeaving(){
   var it=curItem();
@@ -931,6 +1001,7 @@ function practiceGo(step){
   try{window.scrollTo(0,0);}catch(e){}
 }
 function leavePractice(){
+  apStop(false);
   clearTransTimer();
   savePracticePos();
   try{ if("speechSynthesis" in window) speechSynthesis.cancel(); }catch(e){}
@@ -1073,6 +1144,7 @@ function nextTargetPreview(){
   return pick;
 }
 function finishPath(){
+  if(!(nextTargetPreview()&&$("autoCont").checked)) apStop(false);
   try{ if("speechSynthesis" in window) speechSynthesis.cancel(); }catch(e){}
   contSkipReview={};
   pList.forEach(function(x){if(x.kind==="new"&&x.entry) contSkipReview[keyOf(x.entry.word)]=1;});
@@ -1133,6 +1205,7 @@ $("pvTree").addEventListener("click", function(){if(pathTarget) openTree(pathTar
 $("pvClear").addEventListener("click", clearPath);
 $("pPathBtn").addEventListener("click", function(){
   var e=curWord(); if(!e) return;
+  apStop(false);
   try{ if("speechSynthesis" in window) speechSynthesis.cancel(); }catch(err){}
   savePracticePos();
   show("setup"); updatePoolHint(); updatePracticeEntry();
@@ -1168,8 +1241,8 @@ $("startPractice").addEventListener("click", startPractice);
 $("pPrev").addEventListener("click", function(){practiceGo(-1);});
 $("pNext").addEventListener("click", function(){practiceGo(1);});
 $("pBack").addEventListener("click", leavePractice);
-$("pSpeakWord").addEventListener("click", function(){var e=curWord(); if(e) speakText(e.word);});
-$("pSpeakDef").addEventListener("click", function(){var e=curWord(); if(e) speakText(e.def);});
+$("pSpeakWord").addEventListener("click", function(){if(apOn) apStop(); var e=curWord(); if(e) speakText(e.word);});
+$("pSpeakDef").addEventListener("click", function(){if(apOn) apStop(); var e=curWord(); if(e) speakText(e.def);});
 $("practiceShuffle").addEventListener("change", function(){try{localStorage.setItem(PSHUF,this.checked?"1":"0");}catch(e){}});
 $("pAuto").addEventListener("change", function(){try{localStorage.setItem(PAUTO,this.checked?"1":"0");}catch(e){}});
 try{
@@ -1397,6 +1470,7 @@ function startContinuous(firstTarget, fromDone){
   try{window.scrollTo(0,0);}catch(e){}
 }
 function stopContinuous(msg){
+  apStop(false);
   clearTransTimer();
   contOn=false;
   show("setup");
@@ -1405,6 +1479,7 @@ function stopContinuous(msg){
   try{$("pathEntry").scrollIntoView({block:"start"});}catch(e){}
 }
 function finishContinuous(allDone){
+  apStop(false);
   clearTransTimer();
   contOn=false;
   var t=byWord[pathTarget];
@@ -1443,6 +1518,12 @@ function renderTransition(it){
   }else{
     $("transNote").textContent="按「開始」或點卡片繼續。";
   }
+  if(apOn){
+    /* 自動播放中：過場卡由自動播放接手（念目標字、停頓、換下一張），不用原本的倒數 */
+    clearTransTimer();
+    if($("transNote")) $("transNote").textContent="自動播放中，會自動換下一張。";
+  }
+  apOnCardShown();
 }
 function goFromTransition(){
   clearTransTimer();
@@ -1491,6 +1572,207 @@ $("tag").addEventListener("change", updateContHint);
 /* ===== 連續學習 end ===== */
 
 
+
+/* ===== 自動播放：念單字（可加解釋、中文）→ 停 N 秒 → 自動換下一張 ===== */
+var APRATE=null; /* speechRate 共用 */
+var APREP="engd-core-fc:ap-repeat";
+var APGAP="engd-core-fc:ap-gap";
+var APDEF="engd-core-fc:ap-def";
+var APZH="engd-core-fc:ap-zh";
+var apOn=false, apToken=0, apFallback=0, apGapTimer=0, apGapLeft=0, apGapTick=0, apWake=null;
+var zhVoice=null, zhVoiceChecked=false;
+
+function cardScreenVisible(){return !$("practice").classList.contains("hide");}
+function pickZhVoice(){
+  if(!("speechSynthesis" in window)) return null;
+  try{
+    var vs=speechSynthesis.getVoices()||[];
+    zhVoice=vs.filter(function(v){return /^zh[-_]TW/i.test(v.lang);})[0]
+      ||vs.filter(function(v){return /^zh[-_](HK|MO)/i.test(v.lang);})[0]
+      ||vs.filter(function(v){return /^zh/i.test(v.lang);})[0]||null;
+  }catch(e){zhVoice=null;}
+  return zhVoice;
+}
+if("speechSynthesis" in window){
+  try{speechSynthesis.addEventListener&&speechSynthesis.addEventListener("voiceschanged",function(){pickZhVoice();});}catch(e){}
+}
+function apRepeat(){var n=Number($("apRepeat").value);return n>=1&&n<=3?n:1;}
+function apGapSec(){var n=Number($("apGap").value);return n>=1&&n<=5?n:2;}
+
+/* 這張卡要念的內容 */
+function apSteps(it){
+  var steps=[], e, i;
+  if(!it) return steps;
+  if(it.kind==="trans"){
+    e=byWord[it.target];
+    if(e){
+      for(i=0;i<apRepeat();i++) steps.push({text:e.word,lang:"en-US",label:"念單字"});
+      if($("apZh").checked&&e.zh) steps.push({text:e.zh,lang:"zh-TW",label:"念中文"});
+    }
+    return steps;
+  }
+  e=it.entry; if(!e) return steps;
+  for(i=0;i<apRepeat();i++) steps.push({text:e.word,lang:"en-US",label:"念單字"});
+  if($("apDef").checked&&e.def) steps.push({text:e.def,lang:"en-US",label:"念解釋"});
+  if($("apZh").checked&&e.zh) steps.push({text:e.zh,lang:"zh-TW",label:"念中文"});
+  return steps;
+}
+function apCancelSpeech(){
+  if(apFallback){clearTimeout(apFallback);apFallback=0;}
+  if(apGapTimer){clearTimeout(apGapTimer);apGapTimer=0;}
+  if(apGapTick){clearInterval(apGapTick);apGapTick=0;}
+  try{ if("speechSynthesis" in window) speechSynthesis.cancel(); }catch(e){}
+}
+/* 估計一句話最長要多久（onend 沒來時的保險） */
+function apEstimateMs(text,rate){
+  var len=String(text||"").length;
+  return 3000+len*450/Math.max(0.3,rate||1);
+}
+function apStatus(t){ if($("apStatus")) $("apStatus").textContent=t||""; }
+function apPaintToggle(){
+  var b=$("apToggle"); if(!b) return;
+  b.textContent=apOn?"⏸ 暫停播放":"▶ 自動播放";
+  b.classList.toggle("on",apOn);
+  b.setAttribute("aria-pressed",apOn?"true":"false");
+}
+async function apWakeOn(){
+  try{
+    if("wakeLock" in navigator&&!apWake){
+      apWake=await navigator.wakeLock.request("screen");
+      apWake.addEventListener("release",function(){apWake=null;});
+    }
+  }catch(e){apWake=null;}
+}
+function apWakeOff(){
+  try{ if(apWake){apWake.release();} }catch(e){}
+  apWake=null;
+}
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="visible"&&apOn) apWakeOn();
+});
+
+/* 從目前這張卡開始播 */
+function apStartCard(){
+  apToken++;
+  var token=apToken;
+  apCancelSpeech();
+  if(!apOn||!cardScreenVisible()) return;
+  var it=curItem();
+  var steps=apSteps(it), i=0;
+  function next(){
+    if(token!==apToken||!apOn) return;
+    if(i>=steps.length){apStartGap(token);return;}
+    var st=steps[i++];
+    apStatus("▶ 自動播放中："+st.label);
+    if(!("speechSynthesis" in window)){ setTimeout(next,300); return; }
+    var done=false;
+    function finish(){
+      if(done) return; done=true;
+      if(apFallback){clearTimeout(apFallback);apFallback=0;}
+      next();
+    }
+    try{
+      var u=new SpeechSynthesisUtterance(String(st.text));
+      u.lang=st.lang; u.rate=speechRate;
+      if(st.lang==="zh-TW"){ if(!zhVoice) pickZhVoice(); if(zhVoice) u.voice=zhVoice; }
+      u.onend=finish;
+      u.onerror=finish;
+      apFallback=setTimeout(finish, apEstimateMs(st.text,speechRate));
+      speechSynthesis.speak(u);
+    }catch(e){ finish(); }
+  }
+  next();
+}
+function apStartGap(token){
+  if(token!==apToken||!apOn) return;
+  var secs=apGapSec();
+  apGapLeft=secs;
+  var paint=function(){apStatus("▶ 自動播放中："+apGapLeft+" 秒後換下一張");};
+  paint();
+  apGapTick=setInterval(function(){apGapLeft--;if(apGapLeft>0)paint();},1000);
+  apGapTimer=setTimeout(function(){
+    apGapTimer=0;
+    if(apGapTick){clearInterval(apGapTick);apGapTick=0;}
+    if(token!==apToken||!apOn) return;
+    apAdvance();
+  },secs*1000);
+}
+/* 自動換下一張；到最後（或連續學習整個結束）就停 */
+function apAdvance(){
+  var before=pIdx, it=curItem();
+  if(it&&it.kind==="trans"){
+    goFromTransition();
+  }else{
+    practiceGo(1);
+  }
+  if(!cardScreenVisible()){ /* 到了完成畫面 */
+    apStop(false);
+    return;
+  }
+  if(pIdx===before){
+    /* 練習到最後一張：停在這裡 */
+    apStop(false);
+    apStatus("已播到最後一張");
+    return;
+  }
+  /* renderPractice 會呼叫 apStartCard（見下方掛勾） */
+}
+function apStop(showMsg){
+  apOn=false;
+  apToken++;
+  apCancelSpeech();
+  apWakeOff();
+  apPaintToggle();
+  if(showMsg!==false) apStatus("");
+}
+function apStart(){
+  if(!cardScreenVisible()) return;
+  apOn=true;
+  var it=curItem();
+  if(it&&it.kind==="trans"){
+    /* 過場卡：自動播放接手，停掉原本的倒數 */
+    clearTransTimer();
+    if($("transNote")) $("transNote").textContent="自動播放中，會自動換下一張。";
+  }
+  apPaintToggle();
+  apWakeOn();
+  apStartCard();
+}
+/* renderPractice / renderTransition 之後呼叫：自動播放中就從這張重新開始播 */
+function apOnCardShown(){
+  if(!apOn) return;
+  if(!cardScreenVisible()){apStop(false);return;}
+  apStartCard();
+}
+$("apToggle").addEventListener("click", function(){ if(apOn) apStop(); else apStart(); });
+$("apGear").addEventListener("click", function(){
+  var s=$("apSet"), open=s.classList.contains("hide");
+  s.classList.toggle("hide",!open);
+  this.setAttribute("aria-expanded",open?"true":"false");
+});
+$("apRate").addEventListener("input", function(){ setRate(this.value); });
+$("apPresets").addEventListener("click", function(ev){
+  var b=ev.target.closest(".ap-pre"); if(!b) return;
+  setRate(b.getAttribute("data-rate"));
+});
+function apSave(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function apLoadPrefs(){
+  try{
+    var v=localStorage.getItem(APREP); if(v&&$("apRepeat").querySelector('option[value="'+v+'"]')) $("apRepeat").value=v;
+    v=localStorage.getItem(APGAP); if(v&&$("apGap").querySelector('option[value="'+v+'"]')) $("apGap").value=v;
+    v=localStorage.getItem(APDEF); if(v!=null) $("apDef").checked=v==="1";
+    v=localStorage.getItem(APZH); if(v!=null) $("apZh").checked=v==="1";
+  }catch(e){}
+  paintRate();
+}
+["apRepeat","apGap","apDef","apZh"].forEach(function(id){
+  $(id).addEventListener("change", function(){
+    var key={apRepeat:APREP,apGap:APGAP,apDef:APDEF,apZh:APZH}[id];
+    apSave(key, this.type==="checkbox"?(this.checked?"1":"0"):this.value);
+  });
+});
+/* ===== 自動播放 end ===== */
+
 boxes=loadBoxes();
 fetch("./layers.json",{cache:"no-cache"}).then(function(r){
   if(!r.ok) throw new Error("HTTP "+r.status);
@@ -1501,6 +1783,7 @@ fetch("./layers.json",{cache:"no-cache"}).then(function(r){
   d.entries.forEach(function(e){byWord[e.word.toLowerCase()]=e;});
   buildGraphInfo();
   loadContPrefs();
+  apLoadPrefs();
   fillSetup();
   applyHash();
   updateContHint();
