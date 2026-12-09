@@ -29,6 +29,27 @@ function studiedIn(boxes,w){
   b=typeof v==="object"?Number(v.b!=null?v.b:v.box):Number(v);
   return b>=1;
 }
+/* ⭐ 我的字：和 Leitner 盒子分開存 */
+var STARKEY="engd-core-fc:starred";
+function loadStarred(){
+  var o=null;
+  try{o=JSON.parse(localStorage.getItem(STARKEY)||"{}");}catch(e){o=null;}
+  var out={};
+  if(Array.isArray(o)) o.forEach(function(w){if(w) out[String(w).toLowerCase()]=1;});
+  else if(o&&typeof o==="object") Object.keys(o).forEach(function(w){if(o[w]) out[String(w).toLowerCase()]=1;});
+  return out;
+}
+function toggleStarred(w){
+  var st=loadStarred(), k=String(w).toLowerCase();
+  if(st[k]) delete st[k]; else st[k]=1;
+  try{localStorage.setItem(STARKEY,JSON.stringify(st));}catch(e){}
+  return !!st[k];
+}
+function paintWtStar(b,on){
+  b.textContent=on?"⭐ 已在我的字":"☆ 加入我的字";
+  b.classList.toggle("on",on);
+  b.setAttribute("aria-pressed",on?"true":"false");
+}
 function speakText(text){
   if(!text||!("speechSynthesis" in window)) return;
   try{
@@ -69,6 +90,8 @@ var CSS=[
 ".wt-li.closed>ul{display:none}",
 ".wt-detail{margin:2px 0 6px 36px;background:#fff;border:1px solid #dde3ea;border-radius:12px;padding:10px 12px}",
 ".wt-detail[hidden]{display:none}",
+".wt-star.on{background:#fff4cc;border-color:#b8860b;color:#8a6100!important}",
+".wt-star-mark{font-size:14px}",
 ".wt-dh{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}",
 ".wt-dh b{font-size:20px}",
 ".wt-chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;background:#eef1f4;color:#47535f}",
@@ -139,7 +162,7 @@ function open(word,ctx){
     if(n.children.length) h+='<button type="button" class="wt-tog" data-act="tog" aria-expanded="true" aria-label="展開或收合 '+esc(e2.word)+'">▾</button>';
     else h+='<span class="wt-sp"></span>';
     h+='<button type="button" class="wt-node'+(st?"":" new")+'" data-act="info" style="color:'+c[0]+';background:'+c[1]+';border-color:'+c[0]+'" aria-label="'+esc(e2.word)+' '+esc(e2.zh)+(st?"，學過":"，還沒學")+'">'+
-      '<b>'+esc(e2.word)+'</b><span class="wt-zh">'+esc(e2.zh)+'</span><span class="wt-st">'+(st?"✓":"○")+'</span></button>';
+      '<b>'+esc(e2.word)+'</b><span class="wt-zh">'+esc(e2.zh)+'</span><span class="wt-st">'+(st?"✓":"○")+'</span><span class="wt-star-mark" data-star-mark="'+esc(String(n.word).toLowerCase())+'">'+(loadStarred()[String(n.word).toLowerCase()]?"⭐":"")+'</span></button>';
     if(n.repeat) h+='<button type="button" class="wt-rep" data-act="goto">已展開過 ↗</button>';
     h+='</div><div class="wt-detail" hidden></div>';
     if(n.children.length) h+='<ul>'+n.children.map(liHtml).join("")+'</ul>';
@@ -179,7 +202,9 @@ function open(word,ctx){
     var c=col(e2.layer), st=isStudied(n.word), uses=usesOf(e2,byWord);
     var h='<div class="wt-dh"><b style="color:'+c[0]+'">'+esc(e2.word)+'</b><span>'+esc(e2.zh)+'</span><span class="wt-chip" style="color:'+c[0]+';background:'+c[1]+'">'+esc(layerName(e2.layer))+'</span><span class="wt-chip">'+(st?"✓ 學過":"○ 還沒學")+'</span></div>';
     h+=e2.def?'<p>'+esc(e2.def)+'</p>':'<p>核心字：不再用別的字解釋。</p>';
-    h+='<div class="wt-da"><button type="button" class="wt-tb" data-act="say">🔊 朗讀</button>';
+    var starredNow=!!loadStarred()[String(n.word).toLowerCase()];
+    h+='<div class="wt-da"><button type="button" class="wt-tb wt-star'+(starredNow?" on":"")+'" data-act="star" aria-pressed="'+(starredNow?"true":"false")+'">'+(starredNow?"⭐ 已在我的字":"☆ 加入我的字")+'</button>';
+    h+='<button type="button" class="wt-tb" data-act="say">🔊 朗讀</button>';
     if(uses.length&&n.depth>0){
       if(ctx.onPath) h+='<button type="button" class="wt-tb" data-act="path">🧭 從這個字開始學習路徑</button>';
       else if(ctx.pathHref) h+='<a class="wt-tb" href="'+esc(ctx.pathHref(e2.word))+'">🧭 從這個字開始學習路徑</a>';
@@ -203,6 +228,16 @@ function open(word,ctx){
     if(act==="tog"){setOpen(o.li,o.li.classList.contains("closed"));return;}
     if(act==="info"){showDetail(o.li,o.n);return;}
     if(act==="say"){speakText(o.n.word);return;}
+    if(act==="star"){
+      var on=toggleStarred(o.n.word), kw=String(o.n.word).toLowerCase();
+      ov.querySelectorAll('.wt-star[data-act="star"]').forEach(function(b){
+        var li=b.closest(".wt-li"), nn=li?tree.nodes[Number(li.getAttribute("data-id"))]:null;
+        if(nn&&String(nn.word).toLowerCase()===kw) paintWtStar(b,on);
+      });
+      ov.querySelectorAll('.wt-star-mark[data-star-mark]').forEach(function(m){if(m.getAttribute("data-star-mark")===kw) m.textContent=on?"⭐":"";});
+      try{window.dispatchEvent(new CustomEvent("engd-star-changed"));}catch(e){}
+      return;
+    }
     if(act==="path"){var t=o.n.word;close();ctx.onPath(t);return;}
     if(act==="retree"){var t2=o.n.word;close();open(t2,ctx);return;}
     if(act==="goto"){

@@ -182,6 +182,12 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
   .top h1{font-size:15px}
   .actions .btn{flex:1 1 calc(50% - 8px)}
 }
+/* ⭐ 我的字 */
+.starbtn{flex:none;min-width:44px;min-height:44px;border-radius:999px;border:1px solid #d4a017;background:#fff;color:#b8860b;font-size:22px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.starbtn.on{background:#fff4cc;border-color:#b8860b}
+.star-filter{margin-top:10px;border:1px solid #e6c76a;background:#fffbea;border-radius:12px;padding:8px 10px}
+.star-filter .ro-title{color:#8a6100}
+.t-star{vertical-align:middle;margin-left:6px;font-size:24px}
 </style>
 </head>
 <body>
@@ -230,6 +236,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
         <legend>練習內容</legend>
         <label><input type="radio" name="contSource" id="contSrcNew" value="new" checked> <span>新字＋複習 <small>（目前的方式：一條一條學新字，中間穿插到期的複習）</small></span></label>
         <label><input type="radio" name="contSource" id="contSrcSeen" value="seen"> <span>只練看過的 <small>（只出學過的字，不熟的先，一直循環）</small></span></label>
+        <label><input type="radio" name="contSource" id="contSrcStar" value="star"> <span>⭐ 我的字 <small>（只出你加 ⭐ 的字，不熟的先，一直循環）</small></span></label>
       </fieldset>
       <button type="button" class="btn cont" id="contStart" disabled>▶ 連續學習（不用選目標字）</button>
       <div class="cont-opts" id="contNewOpts">
@@ -283,6 +290,12 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
       </label>
     </div>
     <div class="modes" style="margin-top:10px" id="modeHelp"></div>
+    <div class="reviewonly star-filter" id="starOnlyBox">
+      <label class="ro-toggle"><input type="checkbox" id="starOnly">
+        <span><span class="ro-title">⭐ 我的字 <small id="starOnlyCount"></small></span>
+        <span class="ro-desc">只出你加了 ⭐ 的字。用在「練習」和「測驗」；可以和上面的層、標籤一起用。</span></span>
+      </label>
+    </div>
     <div class="reviewonly" id="reviewOnlyBox">
       <label class="ro-toggle"><input type="checkbox" id="reviewOnly">
         <span><span class="ro-title">🔁 僅複習 <small>（只出學過、到期的字）</small></span>
@@ -314,7 +327,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
     </div>
     <div class="boxes" id="boxLine2" aria-label="五個盒子"></div>
     <div class="stage" id="stage" tabindex="0">
-      <div class="kicker" id="kicker"></div>
+      <div class="kicker-row" style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div class="kicker" id="kicker"></div><button type="button" class="starbtn" id="qStar" aria-pressed="false" aria-label="加入 ⭐ 我的字" title="⭐ 我的字">☆</button></div>
       <div id="face"></div>
     </div>
     <p class="hint">點卡片或按空白鍵翻面。1＝記得，2＝再一次。左右滑動也可以。</p>
@@ -374,6 +387,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
       <div class="p-kicker" id="pKicker"></div>
       <div class="p-wordrow">
         <div class="word" id="pWord"></div>
+        <button type="button" class="starbtn" id="pStar" aria-pressed="false" aria-label="加入 ⭐ 我的字" title="⭐ 我的字">☆</button>
         <button type="button" class="iconbtn speakbtn" id="pSpeakWord" aria-label="朗讀單字" title="朗讀單字"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
       </div>
       <div class="zh" id="pZh"></div>
@@ -514,9 +528,11 @@ function reviewOnlyOn(){var el=$("reviewOnly");return !!(el&&el.checked);}
 function scopeList(forReview){
   if(!data) return [];
   var layer=$("layer").value, tag=$("tag").value, weak=$("weak").checked, now=Date.now();
+  var star=starOnlyOn();
   return data.entries.filter(function(e){
     if(layer!=="all"&&String(e.layer)!==String(layer)) return false;
     if(tag&&(e.tags||[]).indexOf(tag)<0) return false;
+    if(star&&!isStarred(e.word)) return false;
     if(weak&&boxOf(e.word)>2) return false;
     if(forReview&&!isDue(e.word,now)) return false;
     return true;
@@ -548,8 +564,10 @@ function updatePoolHint(){
   $("dueEmptyText").textContent=learned?"今天沒有要複習的字 🎉":"還沒有學過的字，先學一些新字吧。";
   if(ro){
     $("poolHint").textContent=n?("僅複習：這一回合可出 "+n+" 張已學過且到期的字，不會出新字。"):"僅複習：目前沒有到期要複習的字。";
+  }else if(starOnlyOn()&&!n){
+    $("poolHint").textContent=starEmptyPracticeText();
   }else{
-    $("poolHint").textContent="符合 "+n+" 個字。第0層沒有英文解釋時，提示會改成中文。";
+    $("poolHint").textContent=(starOnlyOn()?"⭐ 我的字：":"")+"符合 "+n+" 個字。第0層沒有英文解釋時，提示會改成中文。";
   }
   $("start").disabled=!n;
   paintBoxes();
@@ -663,6 +681,7 @@ function renderCard(){
     $("face").innerHTML='<div id="front"><p class="prompt">'+esc(front)+'</p></div><div id="back" class="hide"><p class="word">'+esc(e.word)+'</p><p class="zh">'+esc(e.zh)+'</p>'+(e.def?'<p class="def">'+esc(e.def)+'</p>':'')+'</div>';
   }
   autoSpeak(e);
+  paintStarBtn($("qStar"),e.word);
 }
 function showHint(){
   if(!current) return;
@@ -855,7 +874,13 @@ function practiceScope(){
     return true;
   });
 }
-function practiceFilterKey(){return $("layer").value+"|"+($("tag").value||"")+"|"+($("practiceShuffle").checked?"r":"o");}
+/* 練習（非連續學習）的範圍：層＋標籤，加上 ⭐ 我的字 */
+function practiceOnlyScope(){
+  var list=practiceScope();
+  if(starOnlyOn()) list=list.filter(function(e){return isStarred(e.word);});
+  return list;
+}
+function practiceFilterKey(){return $("layer").value+"|"+($("tag").value||"")+"|"+($("practiceShuffle").checked?"r":"o")+(starOnlyOn()?"|star":"");}
 function loadPracticePos(){try{var o=JSON.parse(localStorage.getItem(PPOS)||"{}");return o&&typeof o==="object"?o:{};}catch(e){return {};}}
 function savePracticePos(){
   if(pMode!=="practice") return;
@@ -891,16 +916,22 @@ function speakText(text){
   }catch(e){}
 }
 function updatePracticeEntry(){
-  var list=practiceScope(), n=list.length, seen=0;
+  var list=practiceOnlyScope(), n=list.length, seen=0;
   for(var i=0;i<n;i++) if(hasState(list[i].word)) seen++;
   $("startPractice").disabled=!n;
-  $("practiceEntryHint").textContent=n?("會用下面選的「層」和「標籤」：共 "+n+" 張，其中 "+seen+" 張已學過、"+(n-seen)+" 張還沒看過。"):"這個層和標籤沒有字。";
+  var sc=starOnlyOn()?"⭐ 我的字、":"";
+  if(n) $("practiceEntryHint").textContent="會用下面選的「"+sc+"層」和「標籤」：共 "+n+" 張，其中 "+seen+" 張已學過、"+(n-seen)+" 張還沒看過。";
+  else $("practiceEntryHint").textContent=starOnlyOn()?starEmptyPracticeText():"這個層和標籤沒有字。";
+}
+function starEmptyPracticeText(){
+  if(!starCount()) return "⭐ 我的字還沒有字。在分層單字頁或卡片上點 ☆，就可以加進來。";
+  return "⭐ 我的字在這個層和標籤裡沒有字，換一個層或標籤看看。";
 }
 var PORDER="engd-core-fc:practice-order";
 function loadPracticeOrders(){try{var o=JSON.parse(localStorage.getItem(PORDER)||"{}");return o&&typeof o==="object"?o:{};}catch(e){return {};}}
 /* 隨機順序：同一個層＋標籤記住打亂後的順序，下次接著看時順序不變；資料有新增的字就排在最後 */
 function shuffledOrder(list){
-  var k=$("layer").value+"|"+($("tag").value||""), orders=loadPracticeOrders(), saved=orders[k];
+  var k=$("layer").value+"|"+($("tag").value||"")+(starOnlyOn()?"|star":""), orders=loadPracticeOrders(), saved=orders[k];
   var byKey={}, i;
   for(i=0;i<list.length;i++) byKey[keyOf(list[i].word)]=list[i];
   var out=[], used={};
@@ -920,7 +951,7 @@ function shuffledOrder(list){
 }
 function startPractice(){
   pMode="practice";
-  var list=practiceScope().slice();
+  var list=practiceOnlyScope().slice();
   if(!list.length){updatePracticeEntry();return;}
   if($("practiceShuffle").checked) list=shuffledOrder(list);
   contOn=false; contMixed=false;
@@ -978,7 +1009,7 @@ function renderPractice(){
   $("pNewPill").classList.toggle("hide",!pNewCount);
   var layerSel=$("layer"), tagSel=$("tag"), isPath=pMode==="path", hasUses=usesOf(e).length>0;
   if(cont&&contSeenOnly){
-    $("pScope").textContent="🔁 連續學習・只練看過的";
+    $("pScope").textContent=(contLoopKind==="star"?"":"🔁 ")+"連續學習・"+loopLabel(contLoopKind);
   }else if(cont){
     $("pScope").textContent=isReview?"🔁 複習":("連續學習 → "+(it.target||pathTarget));
   }else{
@@ -986,9 +1017,10 @@ function renderPractice(){
   }
   $("pReason").classList.toggle("hide",!(isPath||isReview));
   $("pReason").classList.toggle("review",isReview);
-  if(isReview) $("pReason").textContent=it.seenLoop?("🔁 只練看過的・第 "+it.round+" 輪（不熟的先，最久沒看的先）"):"🔁 複習：這個字之前學過，現在到期了（不打分數）";
+  if(isReview) $("pReason").textContent=it.seenLoop?((it.loopKind==="star"?"⭐ 我的字":"🔁 只練看過的")+"・第 "+it.round+" 輪（不熟的先，最久沒看的先）"):"🔁 複習：這個字之前學過，現在到期了（不打分數）";
   else if(isPath) $("pReason").textContent="🧭 "+(pathReasonOf(e.word)||"");
   paintSeenGrade(it);
+  paintStarBtn($("pStar"),e.word);
   $("pPathBtn").classList.toggle("hide",isPath||!hasUses);
   $("pTreeBtn").classList.toggle("hide",!hasUses);
   $("pPrev").disabled=pIdx<=0;
@@ -1485,7 +1517,7 @@ function appendNextTarget(){
   return true;
 }
 function startContinuous(firstTarget, fromDone){
-  if(contSourceIsSeen()){ startSeenLoop(); return; }
+  if(contSourceIsLoop()){ startSeenLoop(contSourceKind()); return; }
   contSeenOnly=false;
   var keepSkip=fromDone?contSkipReview:{};
   pList=[]; pNewCount=0; contOn=true; contMixed=false; contSession={new:0,review:0}; contSinceReview=0; contReviewed={}; contLearned={}; contSkipReview=keepSkip;
@@ -1513,7 +1545,7 @@ function stopContinuous(msg){
   contOn=false;
   show("setup");
   updatePoolHint(); updatePracticeEntry(); updatePathPreview(); updateContHint();
-  if(msg!==false) $("contHint").textContent=contSeenOnly?("已停止連續學習（只練看過的）。這次複習 "+contSession.review+" 個。"+todayText()):("已停止連續學習。這次學了 "+contSession.new+" 個新字・複習 "+contSession.review+" 個。"+todayText());
+  if(msg!==false) $("contHint").textContent=contSeenOnly?("已停止連續學習（"+loopLabel(contLoopKind)+"）。這次複習 "+contSession.review+" 個。"+todayText()):("已停止連續學習。這次學了 "+contSession.new+" 個新字・複習 "+contSession.review+" 個。"+todayText());
   contSeenOnly=false;
   try{$("pathEntry").scrollIntoView({block:"start"});}catch(e){}
 }
@@ -1542,9 +1574,10 @@ function renderTransition(it){
   $("pProgress").classList.add("hide");
   $("pExtra").classList.add("hide");
   $("pSwipeHint").classList.add("hide");
-  $("pTransition").innerHTML='<div class="t-kicker">🧭 下一個目標</div><div class="t-word">'+esc(t.word)+'</div><div class="t-zh">'+esc(t.zh)+'</div>'+
+  $("pTransition").innerHTML='<div class="t-kicker">🧭 下一個目標</div><div class="t-word">'+esc(t.word)+' <button type="button" class="starbtn t-star" data-star="'+esc(t.word)+'" aria-pressed="false" aria-label="加入 ⭐ 我的字" title="⭐ 我的字">☆</button></div><div class="t-zh">'+esc(t.zh)+'</div>'+
     '<div class="t-n">要學 '+it.n+' 個字</div>'+
     '<div class="t-note" id="transNote"></div>';
+  paintStarBtn($("pTransition").querySelector(".t-star"),t.word);
   $("pPosTop").textContent="";
   $("pScope").textContent="連續學習・"+scopeLabel();
   $("pNewPill").classList.add("hide");
@@ -1574,14 +1607,24 @@ function goFromTransition(){
 
 /* ===== 連續學習・只練看過的：只用學過的字，一輪一輪循環 ===== */
 var CSOURCE="engd-core-fc:cont-source";
-var contSeenOnly=false; /* 這次連續學習是不是「只練看過的」 */
+var contSeenOnly=false; /* 這次連續學習是不是循環模式（只練看過的 或 ⭐ 我的字） */
+var contLoopKind=""; /* "seen" | "star" */
 var seenRound=0;
 function contSourceIsSeen(){var el=$("contSrcSeen");return !!(el&&el.checked);}
-/* 範圍：學過的字（不管到期沒有）＋ 層／標籤 ＋ 只複習不熟的（盒子 1–2） */
-function seenPool(){
+function contSourceKind(){
+  if($("contSrcStar")&&$("contSrcStar").checked) return "star";
+  if(contSourceIsSeen()) return "seen";
+  return "new";
+}
+function contSourceIsLoop(){return contSourceKind()!=="new";}
+function loopLabel(kind){return kind==="star"?"⭐ 我的字":"只練看過的";}
+/* 範圍：只練看過的＝學過的字（不管到期沒有）；⭐ 我的字＝加了 ⭐ 的字（沒學過也算）。＋ 層／標籤 ＋ 只複習不熟的（盒子 1–2） */
+function seenPool(kind){
+  kind=kind||contLoopKind||"seen";
   var weak=$("weak").checked;
   var list=practiceScope().filter(function(e){
-    if(!hasState(e.word)) return false;
+    if(kind==="star"){ if(!isStarred(e.word)) return false; }
+    else if(!hasState(e.word)) return false;
     if(weak&&boxOf(e.word)>2) return false;
     return true;
   });
@@ -1598,7 +1641,14 @@ function seenPool(){
 function seenStudiedInScope(){
   var n=0; practiceScope().forEach(function(e){if(hasState(e.word)) n++;}); return n;
 }
-function seenEmptyText(){
+function seenEmptyText(kind){
+  kind=kind||contSourceKind();
+  if(kind==="star"){
+    if(!starCount()) return "⭐ 我的字還沒有字。在分層單字頁或卡片上點 ☆，就可以加進來。";
+    var inScope=practiceScope().some(function(e){return isStarred(e.word);});
+    if(!inScope) return "範圍："+scopeLabel()+"。⭐ 我的字在這個範圍裡沒有字，換一個層或標籤看看。";
+    return "範圍："+scopeLabel()+"。⭐ 我的字在這裡的字都不在「只複習不熟的（盒子 1–2）」裡，取消勾選就可以練。";
+  }
   if(!seenStudiedInScope()){
     var any=data.entries.some(function(e){return hasState(e.word);});
     if(!any) return "還沒有看過的字，先學一些新字吧。可以先用「練習」或「新字＋複習」的連續學習。";
@@ -1616,7 +1666,7 @@ function appendSeenRound(){
   }
   seenRound++;
   var r=seenRound, n=pool.length;
-  pool.forEach(function(e,i){pList.push({kind:"review",entry:e,seg:i+1,segLen:n,round:r,seenLoop:true});});
+  pool.forEach(function(e,i){pList.push({kind:"review",entry:e,seg:i+1,segLen:n,round:r,seenLoop:true,loopKind:contLoopKind});});
   return true;
 }
 /* 只留目前這一輪和前一輪，避免一直播放時清單越積越多 */
@@ -1626,12 +1676,13 @@ function trimSeenRounds(){
   while(cut<pIdx&&pList[cut].seenLoop&&pList[cut].round<minRound) cut++;
   if(cut>0){pList.splice(0,cut);pIdx-=cut;}
 }
-function startSeenLoop(){
+function startSeenLoop(kind){
+  contLoopKind=kind||"seen";
   pList=[]; pNewCount=0; contOn=true; contMixed=false; contSeenOnly=true; seenRound=0;
   contSession={new:0,review:0}; contSinceReview=0; contReviewed={}; contLearned={}; contSkipReview={};
   if(!appendSeenRound()){
-    contOn=false; contSeenOnly=false;
-    $("contHint").textContent=seenEmptyText();
+    contOn=false; contSeenOnly=false; contLoopKind="";
+    $("contHint").textContent=seenEmptyText(kind||"seen");
     return;
   }
   pIdx=0; pMode="path";
@@ -1643,13 +1694,13 @@ function finishSeenLoop(){
   apStop(false);
   clearTransTimer();
   contOn=false;
-  $("pdLine").textContent="只練看過的：目前範圍裡已經沒有可以練的字了。這次複習 "+contSession.review+" 個。";
+  $("pdLine").textContent=loopLabel(contLoopKind)+"：目前範圍裡已經沒有可以練的字了"+(contLoopKind==="star"?"（可能 ⭐ 都被取消了）":"")+"。這次複習 "+contSession.review+" 個。";
   $("pdToday").classList.remove("hide");
   $("pdCont").classList.add("hide");
   $("pdTree").classList.add("hide");
   paintToday();
   show("pathDone");
-  contSeenOnly=false;
+  contSeenOnly=false; contLoopKind="";
 }
 /* 卡片上的 ✗ 不會 / ✓ 會：和測驗的「再一次／記得」一樣改盒子和時間 */
 function paintSeenGrade(it){
@@ -1682,26 +1733,29 @@ $("pSeenYes").addEventListener("click", function(){gradeSeen(true);});
 $("pSeenNo").addEventListener("click", function(){gradeSeen(false);});
 
 function paintContSource(){
-  var seen=contSourceIsSeen();
+  var seen=contSourceIsLoop();
   $("contNewOpts").classList.toggle("hide",seen);
   $("interleave").closest("label").classList.toggle("hide",seen);
   $("transAuto").closest("label").classList.toggle("hide",seen);
 }
 function onContSourceChange(){
-  savePref(CSOURCE,contSourceIsSeen()?"seen":"new");
+  savePref(CSOURCE,contSourceKind());
   paintContSource();
   updateContHint();
 }
 $("contSrcNew").addEventListener("change", onContSourceChange);
 $("contSrcSeen").addEventListener("change", onContSourceChange);
+$("contSrcStar").addEventListener("change", onContSourceChange);
 $("weak").addEventListener("change", updateContHint);
 /* ===== 只練看過的 end ===== */
 function updateContHint(){
   if(!data) return;
-  if(contSourceIsSeen()){
-    var pool=seenPool();
+  if(contSourceIsLoop()){
+    var kind=contSourceKind();
+    var pool=seenPool(kind);
     $("contStart").disabled=!pool.length;
-    if(!pool.length) $("contHint").textContent=seenEmptyText();
+    if(!pool.length) $("contHint").textContent=seenEmptyText(kind);
+    else if(kind==="star") $("contHint").textContent="範圍："+scopeLabel()+"，⭐ 我的字有 "+pool.length+" 個"+($("weak").checked?"（只算盒子 1–2）":"")+"。不熟的（盒子小的，還沒學的也算最不熟）先，同盒子最久沒看的先；一輪看完會重新排序再來一輪，不會結束。";
     else $("contHint").textContent="範圍："+scopeLabel()+"，看過的字有 "+pool.length+" 個"+($("weak").checked?"（只算盒子 1–2）":"")+"。不熟的（盒子小的）先，同盒子最久沒看的先；一輪看完會重新排序再來一輪，不會結束。";
     paintToday();
     return;
@@ -1722,7 +1776,7 @@ function loadContPrefs(){
     v=localStorage.getItem(CEVERY); if(v&&$("reviewEvery").querySelector('option[value="'+v+'"]')) $("reviewEvery").value=v;
     v=localStorage.getItem(CAUTO); if(v!=null) $("transAuto").checked=v==="1";
     v=localStorage.getItem(CAUTOCONT); if(v!=null) $("autoCont").checked=v==="1";
-    v=localStorage.getItem(CSOURCE); if(v==="seen") $("contSrcSeen").checked=true; else if(v==="new") $("contSrcNew").checked=true;
+    v=localStorage.getItem(CSOURCE); if(v==="star"&&$("contSrcStar")) $("contSrcStar").checked=true; else if(v==="seen") $("contSrcSeen").checked=true; else if(v==="new") $("contSrcNew").checked=true;
   }catch(e){}
   paintContSource();
 }
@@ -1739,7 +1793,11 @@ $("pvCont").addEventListener("click", function(){
 });
 $("contStop").addEventListener("click", function(){stopContinuous();});
 $("transGo").addEventListener("click", goFromTransition);
-$("pTransition").addEventListener("click", goFromTransition);
+$("pTransition").addEventListener("click", function(ev){
+  var sb=ev.target.closest&&ev.target.closest(".starbtn");
+  if(sb){ev.stopPropagation();toggleStar(sb.getAttribute("data-star"));return;}
+  goFromTransition();
+});
 $("pdNextTarget").addEventListener("click", function(){startContinuous(null,true);});
 $("layer").addEventListener("change", updateContHint);
 $("tag").addEventListener("change", updateContHint);
@@ -1947,7 +2005,73 @@ function apLoadPrefs(){
 });
 /* ===== 自動播放 end ===== */
 
+/* ===== ⭐ 我的字（特別的盒子）：和 Leitner 盒子分開存 ===== */
+var STARKEY="engd-core-fc:starred";
+var STARONLY="engd-core-fc:star-only";
+var starred={};
+function loadStarred(){
+  var o=null;
+  try{o=JSON.parse(localStorage.getItem(STARKEY)||"{}");}catch(e){o=null;}
+  var out={};
+  if(Array.isArray(o)) o.forEach(function(w){if(w) out[keyOf(w)]=1;});
+  else if(o&&typeof o==="object") Object.keys(o).forEach(function(w){if(o[w]) out[keyOf(w)]=1;});
+  return out;
+}
+function saveStarred(){try{localStorage.setItem(STARKEY,JSON.stringify(starred));}catch(e){}}
+function isStarred(w){return !!starred[keyOf(w)];}
+function starCount(){
+  /* 只算 layers.json 裡有的字 */
+  var n=0; if(data) data.entries.forEach(function(e){if(isStarred(e.word)) n++;}); return n;
+}
+function paintStarBtn(btn,w){
+  if(!btn) return;
+  var on=!!w&&isStarred(w);
+  btn.textContent=on?"⭐":"☆";
+  btn.classList.toggle("on",on);
+  btn.setAttribute("aria-pressed",on?"true":"false");
+  btn.setAttribute("aria-label",(on?"從 ⭐ 我的字移除 ":"加入 ⭐ 我的字 ")+(w||""));
+  btn.style.visibility=w?"":"hidden";
+}
+function toggleStar(w){
+  if(!w) return;
+  var k=keyOf(w);
+  if(starred[k]) delete starred[k]; else starred[k]=1;
+  saveStarred();
+  onStarsChanged();
+}
+function cardWordForStar(){
+  var it=curItem(); if(!it) return null;
+  if(it.kind==="trans") return it.target;
+  return it.entry?it.entry.word:null;
+}
+function paintAllStars(){
+  paintStarBtn($("pStar"),cardWordForStar());
+  paintStarBtn($("qStar"),current?current.word:null);
+  if($("starOnlyCount")) $("starOnlyCount").textContent="（"+starCount()+"）";
+}
+$("pStar").addEventListener("click", function(ev){ev.stopPropagation(); toggleStar(cardWordForStar());});
+$("qStar").addEventListener("click", function(ev){ev.stopPropagation(); toggleStar(current?current.word:null);});
+window.addEventListener("engd-star-changed",function(){starred=loadStarred();onStarsChanged();});
+window.addEventListener("storage", function(ev){
+  if(ev.key===STARKEY||ev.key===null){starred=loadStarred();paintAllStars();onStarsChanged();}
+});
+function onStarsChanged(){
+  paintAllStars();
+  var ts=document.querySelectorAll(".t-star");
+  for(var i=0;i<ts.length;i++) paintStarBtn(ts[i],ts[i].getAttribute("data-star"));
+  updatePoolHint(); updatePracticeEntry(); updateContHint();
+}
+/* ⭐ 只出我的字（練習、測驗） */
+function starOnlyOn(){var el=$("starOnly");return !!(el&&el.checked);}
+$("starOnly").addEventListener("change", function(){
+  savePref(STARONLY,this.checked?"1":"0");
+  updatePoolHint(); updatePracticeEntry();
+});
+try{ if(localStorage.getItem(STARONLY)==="1") $("starOnly").checked=true; }catch(e){}
+/* ===== ⭐ 我的字 end ===== */
+
 boxes=loadBoxes();
+starred=loadStarred();
 fetch("./layers.json",{cache:"no-cache"}).then(function(r){
   if(!r.ok) throw new Error("HTTP "+r.status);
   return r.json();
@@ -1958,6 +2082,7 @@ fetch("./layers.json",{cache:"no-cache"}).then(function(r){
   buildGraphInfo();
   loadContPrefs();
   apLoadPrefs();
+  paintAllStars();
   fillSetup();
   applyHash();
   updateContHint();

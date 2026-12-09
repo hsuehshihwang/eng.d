@@ -65,6 +65,16 @@ main{max-width:1180px;margin:0 auto;padding:16px}
 .empty{padding:40px 10px;text-align:center;color:var(--muted)}
 .err{background:#fff3cd;border:1px solid #ffe08a;border-radius:var(--radius);padding:14px;margin:16px 0}
 footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 12px}
+/* ⭐ 我的字 */
+.starbtn{flex:none;margin-left:auto;min-width:44px;min-height:44px;border-radius:999px;border:1px solid #d4a017;background:#fff;color:#b8860b;font-size:22px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.starbtn.on{background:#fff4cc;border-color:#b8860b}
+.starbar{align-items:center;margin-top:-2px}
+.star-chip{border-color:#d4a017;color:#8a6100;font-weight:700;min-height:40px}
+.star-chip small{font-weight:600;margin-left:4px}
+.star-chip.on{background:#b8860b;border-color:#b8860b;color:#fff}
+.starbar-note{font-size:12px;color:var(--muted)}
+.tab.star-tab{border-color:#d4a017;color:#8a6100}
+.tab.star-tab.on{background:#b8860b;border-color:#b8860b;color:#fff}
 @media (max-width:520px){
   main{padding:12px}
   .top h1{font-size:15px}
@@ -89,6 +99,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 12px}
     <input type="search" id="q" placeholder="搜尋英文、中文或定義…" aria-label="搜尋" autocomplete="off">
   </div>
   <div class="chips" id="tagchips" aria-label="標籤篩選"></div>
+  <div class="chips starbar"><button type="button" class="chip star-chip" id="starChip" data-tab="star" aria-pressed="false">⭐ 我的字<small>0</small></button><span class="starbar-note">點每個字旁邊的 ☆，把它加進 ⭐ 我的字</span></div>
   <div class="legend" id="legend"></div>
   <p class="info" id="info" aria-live="polite"></p>
   <div id="list" class="grid"></div>
@@ -107,6 +118,46 @@ function $(id){return document.getElementById(id);}
 var data=null, byWord={}, usedBy={};
 var state={tab:'0',q:'',tag:'',usedBy:''};
 var CAND='cand';
+var STAR='star';
+var STARKEY='engd-core-fc:starred';
+var starred={};
+function loadStarred(){
+  var o=null;
+  try{o=JSON.parse(localStorage.getItem(STARKEY)||'{}');}catch(e){o=null;}
+  var out={};
+  if(Array.isArray(o)) o.forEach(function(w){if(w) out[String(w).toLowerCase()]=1;});
+  else if(o&&typeof o==='object') Object.keys(o).forEach(function(w){if(o[w]) out[String(w).toLowerCase()]=1;});
+  return out;
+}
+function isStarred(w){return !!starred[String(w).toLowerCase()];}
+function starCount(){var n=0; if(data) data.entries.forEach(function(e){if(isStarred(e.word)) n++;}); return n;}
+function paintStarBtn(b){
+  var on=isStarred(b.getAttribute('data-star'));
+  b.textContent=on?'⭐':'☆';
+  b.classList.toggle('on',on);
+  b.setAttribute('aria-pressed',on?'true':'false');
+  b.setAttribute('aria-label',(on?'從 ⭐ 我的字移除 ':'加入 ⭐ 我的字 ')+b.getAttribute('data-star'));
+}
+function paintStarTab(){
+  var c=$('starChip');
+  if(c){c.innerHTML='⭐ 我的字<small>'+starCount()+'</small>';var on=state.tab===STAR&&!state.usedBy;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on?'true':'false');}
+}
+function toggleStar(w){
+  var k=String(w).toLowerCase();
+  if(starred[k]) delete starred[k]; else starred[k]=1;
+  try{localStorage.setItem(STARKEY,JSON.stringify(starred));}catch(e){}
+  refreshStars();
+}
+/* 只更新畫面上的 ⭐ 按鈕和數量，不重新產生清單 */
+function refreshStars(){
+  document.querySelectorAll('.starbtn[data-star]').forEach(paintStarBtn);
+  paintStarTab();
+  /* 在「我的字」分頁：清單本身會變（取消或新增 ⭐），重新產生這一小份清單 */
+  if(state.tab===STAR&&!state.usedBy) render();
+}
+function starEmptyText(){return starCount()?'⭐ 我的字裡沒有符合搜尋或標籤的字。':'⭐ 我的字還沒有字。在每個字旁邊點 ☆，就可以加進來。';}
+window.addEventListener('engd-star-changed',function(){starred=loadStarred();refreshStars();});
+window.addEventListener('storage',function(ev){if(ev.key===STARKEY||ev.key===null){starred=loadStarred();refreshStars();}});
 
 function load(){
   fetch('layers.json',{cache:'no-cache'}).then(function(r){
@@ -119,6 +170,7 @@ function load(){
 
 function init(d){
   data=d;
+  starred=loadStarred();
   d.entries.forEach(function(e){byWord[e.word.toLowerCase()]=e;});
   d.entries.forEach(function(e){
     (e.uses||[]).forEach(function(u){(usedBy[u]=usedBy[u]||[]).push(e.word);});
@@ -155,6 +207,7 @@ function buildTabs(){
   });
   h+='<button class="tab" data-tab="'+CAND+'">待決定<small>'+data.candidates.length+'</small></button>';
   $('tabs').innerHTML=h;
+  paintStarTab();
 }
 
 function buildLegend(){
@@ -168,6 +221,8 @@ function buildLegend(){
 
 function bind(){
   document.addEventListener('click',function(ev){
+    var sb=ev.target.closest('.starbtn[data-star]');
+    if(sb){ev.preventDefault();toggleStar(sb.getAttribute('data-star'));return;}
     var t=ev.target.closest('[data-tab]');
     if(t){setTab(t.getAttribute('data-tab'));return;}
     var w=ev.target.closest('a.w');
@@ -229,6 +284,7 @@ function matches(e,q){
 function currentList(){
   var arr;
   if(state.tab===CAND) arr=data.candidates.map(function(c){return {word:c.word,zh:c.zh,tags:c.tags||[],cand:true,reason:c.reason,reason_zh:c.reason_zh,source:c.source};});
+  else if(state.tab===STAR) arr=data.entries.filter(function(e){return isStarred(e.word);});
   else arr=data.entries.filter(function(e){return String(e.layer)===state.tab;});
   if(state.usedBy){
     var set={}; (usedBy[state.usedBy]||[]).forEach(function(w){set[w.toLowerCase()]=1;});
@@ -272,7 +328,9 @@ function card(e){
   h+='<div class="head"><span class="word">'+esc(e.word)+'</span>';
   if(e.alt) h+='<span class="alt">('+esc(e.alt)+')</span>';
   h+='<span class="zh">'+esc(e.zh)+'</span>';
-  h+='<button class="spk" type="button" data-w="'+esc(e.word)+'" aria-label="朗讀 '+esc(e.word)+'">🔊 朗讀</button></div>';
+  h+='<button class="spk" type="button" data-w="'+esc(e.word)+'" aria-label="朗讀 '+esc(e.word)+'">🔊 朗讀</button>';
+  if(!e.cand) h+='<button class="starbtn'+(isStarred(e.word)?' on':'')+'" type="button" data-star="'+esc(e.word.toLowerCase())+'" aria-pressed="'+(isStarred(e.word)?'true':'false')+'" aria-label="'+(isStarred(e.word)?'從 ⭐ 我的字移除 ':'加入 ⭐ 我的字 ')+esc(e.word.toLowerCase())+'">'+(isStarred(e.word)?'⭐':'☆')+'</button>';
+  h+='</div>';
   if(e.cand){
     if(e.reason_zh) h+='<p class="reason">'+esc(e.reason_zh)+'</p>';
     h+='<p class="note">'+esc(e.reason||'')+'</p>';
@@ -299,10 +357,13 @@ function card(e){
 function render(){
   document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===state.tab&&!state.usedBy);});
   document.querySelectorAll('.stat[data-tab]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===state.tab&&!state.usedBy);});
+  paintStarTab();
   tagChips();
   var list=currentList(), info='';
   if(state.tab===CAND&&!state.usedBy){
     info='這些字還沒決定：太基本（可能要放進第0層），或沒辦法只用核心字好好解釋。你可以決定每個字要放哪裡。';
+  } else if(state.tab===STAR&&!state.usedBy){
+    info='⭐ 我的字：你加 ⭐ 想繼續學的字（另外存，和記憶盒子無關）。';
   } else if(state.usedBy){
     info='定義裡用到「'+state.usedBy+'」的字：';
   } else {
@@ -310,7 +371,7 @@ function render(){
     if(l) info=(l.note||'');
   }
   $('info').textContent=info+(list.length?'　共 '+list.length+' 個':'');
-  $('list').innerHTML=list.length?list.map(card).join(''):'<div class="empty">找不到符合的字。</div>';
+  $('list').innerHTML=list.length?list.map(card).join(''):'<div class="empty">'+((state.tab===STAR&&!state.usedBy)?starEmptyText():'找不到符合的字。')+'</div>';
 }
 
 /* speech */
