@@ -55,10 +55,12 @@ main{max-width:1180px;margin:0 auto;padding:16px}
 .def{margin:8px 0 6px;font-size:16px}
 .def a.w{text-decoration:none;border-bottom:2px solid;cursor:pointer;border-radius:3px;padding:0 1px}
 .def a.w:hover{filter:brightness(.85)}
-.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:12px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:12px}
 .badge{display:inline-block;padding:1px 8px;border-radius:999px;background:#eef1f4;color:#47535f}
 .note{font-size:14px;color:var(--muted);margin:8px 0 0}
 .reason{margin:8px 0 0;font-size:14px}
+.treebtn,a.pathlink{border:1px solid var(--brand);background:#fff;color:var(--brand);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.treebtn:hover,a.pathlink:hover{background:#e7f3ef}
 .used{border:none;background:none;color:var(--l0);cursor:pointer;font:inherit;font-size:13px;padding:0;text-decoration:underline}
 .empty{padding:40px 10px;text-align:center;color:var(--muted)}
 .err{background:#fff3cd;border:1px solid #ffe08a;border-radius:var(--radius);padding:14px;margin:16px 0}
@@ -93,6 +95,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 12px}
 </main>
 <footer>資料在 <a href="layers.json">layers.json</a>，可以直接修改。來源：Core English Vocabulary v1.1；C. K. Ogden, Basic English 850；A1：Cambridge Starters / Movers、Oxford 3000 A1；A2：Cambridge A2 Key、Oxford 3000 A2（標籤「A2 新增字」）；B1：Cambridge B1 Preliminary、Oxford 3000 B1（標籤「B1 新增字」）。</footer>
 
+<script src="wordtree.js"></script>
 <script>
 (function(){
 'use strict';
@@ -171,6 +174,11 @@ function bind(){
     if(w){ev.preventDefault();jumpTo(w.getAttribute('data-w'));return;}
     var s=ev.target.closest('.spk');
     if(s){speak(s);return;}
+    var tb=ev.target.closest('.treebtn');
+    if(tb){
+      if(window.WordTree) WordTree.open(tb.getAttribute('data-w'),{byWord:byWord,layers:data.layers,pathHref:function(w){return 'flashcards.html#path='+encodeURIComponent(String(w).toLowerCase());}});
+      return;
+    }
     var u=ev.target.closest('.used');
     if(u){state.usedBy=u.getAttribute('data-w');state.q='';state.tag='';$('q').value='';render();window.scrollTo({top:$('tabs').offsetTop-60,behavior:'smooth'});return;}
     var ch=ev.target.closest('.chip');
@@ -280,6 +288,10 @@ function card(e){
   (e.tags||[]).forEach(function(t){var T=data.tags[t];h+='<span class="badge">'+esc(T?T.zh:t)+'</span>';});
   var n=(usedBy[e.word.toLowerCase()]||[]).length;
   if(!e.cand&&n) h+='<button class="used" data-w="'+esc(e.word.toLowerCase())+'">被 '+n+' 個字的定義用到</button>';
+  if(!e.cand&&e.def){
+    h+='<button class="treebtn" type="button" data-w="'+esc(e.word.toLowerCase())+'">🌳 拆解</button>';
+    h+='<a class="pathlink" href="flashcards.html#path='+encodeURIComponent(e.word.toLowerCase())+'">🧭 學習路徑</a>';
+  }
   h+='</div></article>';
   return h;
 }

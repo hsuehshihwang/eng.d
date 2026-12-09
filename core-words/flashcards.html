@@ -23,7 +23,7 @@ main{max-width:760px;margin:0 auto;padding:16px}
 .panel h2{margin:0 0 10px;font-size:16px}
 label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted);min-width:0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-select,input[type=text]{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+select,input[type=text],input[type=search]{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .modes{display:grid;gap:8px}
 .mode{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;cursor:pointer;min-height:48px}
 .mode input{width:1.2rem;height:1.2rem;margin-top:2px}
@@ -100,6 +100,34 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
 .p-nav .p-count{flex:0 0 auto;font-weight:800;font-size:1.05rem;min-width:72px;text-align:center}
 .p-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:10px}
 .p-stage{touch-action:pan-y}
+/* 學習路徑 / 拆解 */
+.path-entry{border:2px solid #2a5db0;border-radius:var(--radius);padding:12px;background:#eef3fb;margin-bottom:12px}
+.path-entry h2{margin:0 0 4px;font-size:1.25rem;color:#1f4a8f}
+.path-entry .pe-desc{margin:0 0 8px;font-size:14px;color:var(--muted)}
+.ac-wrap{position:relative}
+.ac-wrap input{font-size:1.1rem}
+.ac-list{list-style:none;margin:4px 0 0;padding:4px;position:absolute;left:0;right:0;z-index:30;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(29,39,51,.18);max-height:320px;overflow:auto}
+.ac-list li{margin:0}
+.ac-item{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;width:100%;min-height:48px;padding:6px 10px;border:none;border-radius:8px;background:#fff;text-align:left;cursor:pointer}
+.ac-item:hover,.ac-item.on{background:#eef3fb}
+.ac-item b{font-size:1.05rem}
+.ac-item .ac-zh{color:var(--ink)}
+.ac-item small{color:var(--muted)}
+.btn.blue{background:#2a5db0;border-color:#2a5db0;color:#fff}
+.btn.blue.ghost{background:#fff;color:#1f4a8f}
+.pv{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.pv-head{font-size:1.15rem;font-weight:800}
+.pv-sum{margin:4px 0 8px;font-size:14px;color:var(--ink)}
+.pv-list{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.pv-list li{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;padding:6px 10px;border-bottom:1px solid var(--line)}
+.pv-list li:last-child{border-bottom:none}
+.pv-n{flex:0 0 2em;color:var(--muted);font-size:12px;text-align:right}
+.pv-list b{font-size:1.02rem}
+.pv-why{flex:1 0 100%;padding-left:calc(2em + 8px);font-size:12px;color:var(--muted)}
+.lchip{display:inline-block;padding:0 8px;border-radius:999px;font-size:12px;font-weight:700}
+.p-reason{margin:0 0 8px;padding:6px 10px;border-radius:10px;background:#eef3fb;border:1px solid #b9cdee;color:#1f4a8f;font-weight:700;font-size:14px}
+.p-extra{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.p-extra .btn{flex:1 1 200px;min-height:44px}
 @media(max-width:520px){
   main{padding:12px}
   .grid{grid-template-columns:1fr}
@@ -124,6 +152,29 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
       <label class="check"><input type="checkbox" id="practiceShuffle"> 隨機順序</label>
     </div>
     <p class="pe-hint" id="practiceEntryHint">會用下面選的「層」和「標籤」。</p>
+  </section>
+  <section id="pathEntry" class="path-entry">
+    <h2>🧭 學習路徑（從一個難字往下學）</h2>
+    <p class="pe-desc">想學會哪個字？選一個目標字，我會從它的解釋一層一層往下找，排出「先學什麼、再學什麼」。已經學過的字會略過。</p>
+    <div class="ac-wrap">
+      <input type="search" id="pathQ" placeholder="輸入英文或中文，例如 palace" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="pathSug" aria-autocomplete="list" aria-label="搜尋目標字">
+      <ul id="pathSug" class="ac-list hide" role="listbox" aria-label="符合的字"></ul>
+    </div>
+    <p class="pe-hint" id="pathMsg"></p>
+    <div id="pathPreview" class="pv hide">
+      <div class="pv-head" id="pvHead"></div>
+      <p class="pv-sum" id="pvSum"></p>
+      <ol class="pv-list" id="pvList"></ol>
+      <div class="ro-empty hide" id="pvDone">
+        <p>這條路徑上的字你都學過了 🎉</p>
+        <button type="button" class="btn blue ghost" id="pvViewTarget">只看目標字</button>
+      </div>
+      <div class="pe-row">
+        <button type="button" class="btn blue" id="pvStart">開始學習路徑</button>
+        <button type="button" class="btn blue ghost" id="pvTree">🌳 拆解</button>
+        <button type="button" class="btn ghost" id="pvClear">清除</button>
+      </div>
+    </div>
   </section>
   <section id="setup" class="panel">
     <h2>這一回合</h2>
@@ -200,6 +251,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
       <span class="pill" id="pNewPill"></span>
     </div>
     <div class="stage p-stage" id="pStage">
+      <div class="p-reason hide" id="pReason"></div>
       <div class="p-kicker" id="pKicker"></div>
       <div class="p-wordrow">
         <div class="word" id="pWord"></div>
@@ -218,9 +270,25 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
       <button type="button" class="btn amber" id="pNext">下一張 ›</button>
     </div>
     <p class="hint">左右滑動或按 ← → 方向鍵換張。</p>
+    <div class="p-extra">
+      <button type="button" class="btn blue ghost" id="pPathBtn">🧭 從這個字開始學習路徑</button>
+      <button type="button" class="btn blue ghost" id="pTreeBtn">🌳 拆解</button>
+    </div>
     <div class="p-foot">
       <label class="check"><input type="checkbox" id="pAuto"> 換張時自動朗讀單字</label>
       <button type="button" class="btn ghost" id="pBack">回設定</button>
+    </div>
+  </section>
+
+  <section id="pathDone" class="panel hide">
+    <h2>🎉 完成！</h2>
+    <p id="pdLine"></p>
+    <p class="hint">這些字已經記成「學過」，之後會出現在「僅複習」裡。</p>
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="btn blue" id="pdReview">去僅複習</button>
+      <button type="button" class="btn blue ghost" id="pdTree">🌳 拆解</button>
+      <button type="button" class="btn blue ghost" id="pdAgain">再看一遍</button>
+      <button type="button" class="btn ghost" id="pdBack">回設定</button>
     </div>
   </section>
 
@@ -237,6 +305,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
   <div id="loadErr" class="err hide"></div>
 </main>
 <footer>進度存在這台裝置（Leitner 五個盒子）。</footer>
+<script src="wordtree.js"></script>
 <script>
 (function(){
 "use strict";
@@ -376,8 +445,9 @@ function autoSpeak(entry){
   if(entry.def) speak(entry,false);
 }
 function show(id){
-  ["setup","study","summary","practice"].forEach(function(k){$(k).classList.toggle("hide",k!==id);});
+  ["setup","study","summary","practice","pathDone"].forEach(function(k){$(k).classList.toggle("hide",k!==id);});
   $("practiceEntry").classList.toggle("hide",id!=="setup");
+  $("pathEntry").classList.toggle("hide",id!=="setup");
 }
 function answerKey(s){return norm(s).replace(/^(?:to|a|the)\s+/,"");}
 function guessOk(entry, typed){
@@ -569,6 +639,7 @@ $("reset").addEventListener("click", function(){
   try{localStorage.removeItem(KEY);}catch(e){}
   updatePoolHint();
   updatePracticeEntry();
+  updatePathPreview();
 });
 $("know").addEventListener("click", function(){rate(true);});
 $("again").addEventListener("click", function(){rate(false);});
@@ -597,6 +668,7 @@ $("stage").addEventListener("touchend", function(e){
 document.addEventListener("keydown", function(ev){
   var tg=ev.target;
   var typing=tg&&(tg.tagName==="INPUT"||tg.tagName==="TEXTAREA"||tg.tagName==="SELECT");
+  if(document.querySelector(".wt-overlay")) return;
   if(practiceActive()){
     if(typing) return;
     if(ev.key==="ArrowRight"){ev.preventDefault();practiceGo(1);}
@@ -614,6 +686,8 @@ var PPOS="engd-core-fc:practice-pos";
 var PSHUF="engd-core-fc:practice-shuffle";
 var PAUTO="engd-core-fc:practice-autospeak";
 var pList=[], pIdx=0, pNewCount=0;
+var pMode="practice"; /* practice＝練習；path＝學習路徑 */
+var byWord={}, pathTarget="", pathInfo=null;
 function practiceActive(){return !$("practice").classList.contains("hide");}
 /* 練習用的範圍：只用「層」和「標籤」，不受 僅複習 / 只複習不熟的 影響（練習就是要看新字） */
 function practiceScope(){
@@ -628,6 +702,7 @@ function practiceScope(){
 function practiceFilterKey(){return $("layer").value+"|"+($("tag").value||"")+"|"+($("practiceShuffle").checked?"r":"o");}
 function loadPracticePos(){try{var o=JSON.parse(localStorage.getItem(PPOS)||"{}");return o&&typeof o==="object"?o:{};}catch(e){return {};}}
 function savePracticePos(){
+  if(pMode!=="practice") return;
   var e=pList[pIdx]; if(!e) return;
   var o=loadPracticePos(); o[practiceFilterKey()]=keyOf(e.word);
   try{localStorage.setItem(PPOS,JSON.stringify(o));}catch(err){}
@@ -688,6 +763,7 @@ function shuffledOrder(list){
   return out;
 }
 function startPractice(){
+  pMode="practice";
   var list=practiceScope().slice();
   if(!list.length){updatePracticeEntry();return;}
   if($("practiceShuffle").checked) list=shuffledOrder(list);
@@ -723,15 +799,21 @@ function renderPractice(){
   $("pDef").innerHTML=defHtml;
   $("pNewPill").textContent=pNewCount?("這次新看 "+pNewCount+" 張"):"";
   $("pNewPill").classList.toggle("hide",!pNewCount);
-  var layerSel=$("layer"), tagSel=$("tag");
-  $("pScope").textContent=layerSel.options[layerSel.selectedIndex].text+"・"+(tagSel.value?tagSel.options[tagSel.selectedIndex].text:"全部標籤");
+  var layerSel=$("layer"), tagSel=$("tag"), isPath=pMode==="path", hasUses=usesOf(e).length>0;
+  $("pScope").textContent=isPath?("學習路徑 → "+pathTarget):(layerSel.options[layerSel.selectedIndex].text+"・"+(tagSel.value?tagSel.options[tagSel.selectedIndex].text:"全部標籤"));
+  $("pReason").classList.toggle("hide",!isPath);
+  if(isPath) $("pReason").textContent="🧭 "+(pathReasonOf(e.word)||"");
+  $("pPathBtn").classList.toggle("hide",isPath||!hasUses);
+  $("pTreeBtn").classList.toggle("hide",!hasUses);
   $("pPrev").disabled=pIdx<=0;
-  $("pNext").disabled=pIdx>=pList.length-1;
+  $("pNext").disabled=isPath?false:pIdx>=pList.length-1;
+  $("pNext").textContent=(isPath&&pIdx>=pList.length-1)?"完成 ✓":"下一張 ›";
   savePracticePos();
   if($("pAuto").checked) speakText(e.word);
 }
 function practiceGo(step){
   var n=pIdx+step;
+  if(pMode==="path"&&n>=pList.length){finishPath();return;}
   if(n<0||n>=pList.length) return;
   pIdx=n;
   renderPractice();
@@ -743,7 +825,211 @@ function leavePractice(){
   show("setup");
   updatePoolHint();
   updatePracticeEntry();
+  if(pMode==="path") updatePathPreview();
 }
+
+/* ===== 學習路徑：從目標字往下，照 uses 做 DFS 後序（拓撲順序），先學最底層 ===== */
+function usesOf(e){
+  if(window.WordTree&&WordTree.usesOf) return WordTree.usesOf(e,byWord);
+  return (e.uses||[]).map(function(u){return String(u).toLowerCase();});
+}
+var pathReason={};
+function pathReasonOf(w){return pathReason[keyOf(w)];}
+/* 回傳 {target, order（整條路徑，含學過的）, queue（還沒學過的）, skipped, reasons} */
+function buildPath(target){
+  var visited={}, order=[], users={};
+  function dfs(w,parent){
+    var e=byWord[w]; if(!e) return;
+    if(parent) (users[w]=users[w]||[]).push(parent);
+    if(visited[w]) return;
+    visited[w]=1;
+    usesOf(e).forEach(function(u){dfs(u,w);});
+    order.push(w);
+  }
+  dfs(target,null);
+  var queue=order.filter(function(w){return !hasState(w);});
+  var inQ={}; queue.forEach(function(w){inQ[w]=1;});
+  var reasons={};
+  queue.forEach(function(w){
+    if(w===target){reasons[w]="你選的目標字（路徑的終點）";return;}
+    var us=users[w]||[], q=us.filter(function(x){return inQ[x];});
+    if(q.length){
+      reasons[w]=q[0]+" 會用到"+(q.length>1?"（路徑上共 "+q.length+" 個字用到它）":"");
+    }else if(us.length){
+      reasons[w]="你學過的 "+us[0]+" 會用到";
+    }else reasons[w]="";
+  });
+  return {target:target, order:order, queue:queue.map(function(w){return byWord[w];}), skipped:order.length-queue.length, reasons:reasons};
+}
+function pathSuggest(q){
+  q=norm(q); if(!q||!data) return [];
+  var exact=[], pre=[], inc=[], zh=[];
+  data.entries.forEach(function(e){
+    var w=e.word.toLowerCase();
+    if(w===q) exact.push(e);
+    else if(w.indexOf(q)===0) pre.push(e);
+    else if(w.indexOf(q)>=0) inc.push(e);
+    else if(String(e.zh||"").indexOf(q)>=0||(e.alt&&String(e.alt).toLowerCase().indexOf(q)>=0)) zh.push(e);
+  });
+  pre.sort(function(a,b){return a.word.length-b.word.length;});
+  inc.sort(function(a,b){return a.word.length-b.word.length;});
+  return exact.concat(pre,inc,zh).slice(0,8);
+}
+var sugList=[], sugIdx=-1;
+function hideSug(){
+  $("pathSug").classList.add("hide"); $("pathSug").innerHTML=""; sugList=[]; sugIdx=-1;
+  $("pathQ").setAttribute("aria-expanded","false");
+}
+function lchip(e){
+  var c={0:["#1565c0","#e8f1fc"],1:["#c2570c","#fdeee1"],2:["#2e7d32","#e6f4e7"],3:["#7b3fa0","#f1e7f7"],4:["#ad1457","#fbe4ee"]}[Number(e.layer)%5];
+  return '<span class="lchip" style="color:'+c[0]+';background:'+c[1]+'">'+esc(layerName(e.layer))+'</span>';
+}
+function paintSug(){
+  var q=$("pathQ").value;
+  sugList=pathSuggest(q); sugIdx=-1;
+  var box=$("pathSug");
+  if(!norm(q)){hideSug();return;}
+  if(!sugList.length){
+    box.innerHTML='<li><div class="ac-item" role="option" aria-disabled="true"><small>找不到「'+esc(q)+'」</small></div></li>';
+  }else{
+    box.innerHTML=sugList.map(function(e,i){
+      return '<li><button type="button" class="ac-item" role="option" data-i="'+i+'"><b>'+esc(e.word)+'</b><span class="ac-zh">'+esc(e.zh)+'</span>'+lchip(e)+(hasState(e.word)?'<small>✓ 學過</small>':'')+'</button></li>';
+    }).join("");
+  }
+  box.classList.remove("hide");
+  $("pathQ").setAttribute("aria-expanded","true");
+}
+function markSug(){
+  var items=$("pathSug").querySelectorAll(".ac-item[data-i]");
+  for(var i=0;i<items.length;i++) items[i].classList.toggle("on",i===sugIdx);
+  if(items[sugIdx]&&items[sugIdx].scrollIntoView) items[sugIdx].scrollIntoView({block:"nearest"});
+}
+function selectPathTarget(word, scroll){
+  var w=String(word).toLowerCase(), e=byWord[w];
+  if(!e){$("pathMsg").textContent="找不到「"+word+"」這個字。";return;}
+  if($("setup").classList.contains("hide")) show("setup");
+  pathTarget=w;
+  $("pathQ").value=e.word;
+  hideSug();
+  updatePathPreview();
+  try{history.replaceState(null,"","#path="+encodeURIComponent(w));}catch(err){}
+  if(scroll){try{$("pathEntry").scrollIntoView({behavior:"smooth",block:"start"});}catch(err){}}
+}
+function clearPath(){
+  pathTarget=""; pathInfo=null; $("pathQ").value=""; hideSug();
+  $("pathPreview").classList.add("hide"); $("pathMsg").textContent="";
+  try{history.replaceState(null,"",location.pathname+location.search);}catch(err){}
+}
+function updatePathPreview(){
+  if(!pathTarget||!byWord[pathTarget]){$("pathPreview").classList.add("hide");return;}
+  var info=buildPath(pathTarget), t=byWord[pathTarget];
+  pathInfo=info;
+  $("pathMsg").textContent="";
+  $("pathPreview").classList.remove("hide");
+  $("pvHead").innerHTML='🎯 '+esc(t.word)+' <small style="font-weight:600;color:var(--muted)">'+esc(t.zh)+'</small> '+lchip(t);
+  var n=info.queue.length;
+  var sum;
+  if(!n) sum="整條路徑一共 "+info.order.length+" 個字，你全部都學過了。";
+  else sum="要學 "+n+" 個字（整條路徑 "+info.order.length+" 個字"+(info.skipped?"，已學過的 "+info.skipped+" 個會略過":"")+"）。順序是先學最基本的字，"+(hasState(pathTarget)?"目標字你已經學過了。":"最後學目標字 "+t.word+"。");
+  $("pvSum").textContent=sum;
+  $("pvList").classList.toggle("hide",!n);
+  $("pvList").innerHTML=info.queue.map(function(e,i){
+    return '<li><span class="pv-n">'+(i+1)+'.</span><b>'+esc(e.word)+'</b><span>'+esc(e.zh)+'</span>'+lchip(e)+
+      (info.reasons[keyOf(e.word)]?'<span class="pv-why">'+esc(info.reasons[keyOf(e.word)])+'</span>':'')+'</li>';
+  }).join("");
+  $("pvDone").classList.toggle("hide",!!n);
+  $("pvViewTarget").textContent="只看 "+t.word;
+  $("pvStart").classList.toggle("hide",!n);
+  $("pvStart").textContent="開始學習路徑（"+n+" 個字）";
+  $("pvTree").classList.toggle("hide",!usesOf(t).length);
+}
+function startPath(list, reasons){
+  if(!list.length) return;
+  pMode="path"; pathReason=reasons||{};
+  pList=list; pIdx=0; pNewCount=0;
+  show("practice");
+  renderPractice();
+  try{window.scrollTo(0,0);}catch(e){}
+}
+function finishPath(){
+  try{ if("speechSynthesis" in window) speechSynthesis.cancel(); }catch(e){}
+  var t=byWord[pathTarget];
+  $("pdLine").textContent="你看完了 "+pList.length+" 個字。現在可以回頭看看「"+(t?t.word:pathTarget)+"」，試著用學到的字自己說說看。";
+  $("pdTree").classList.toggle("hide",!(t&&usesOf(t).length));
+  show("pathDone");
+  try{window.scrollTo(0,0);}catch(e){}
+}
+function openTree(word){
+  if(!window.WordTree||!data) return;
+  WordTree.open(word,{
+    byWord:byWord, layers:data.layers, studied:hasState,
+    onPath:function(w){selectPathTarget(w,true);}
+  });
+}
+$("pathQ").addEventListener("input", paintSug);
+$("pathQ").addEventListener("focus", function(){if(norm(this.value)&&!pathTarget) paintSug();});
+$("pathQ").addEventListener("keydown", function(ev){
+  var open=!$("pathSug").classList.contains("hide");
+  if(ev.key==="ArrowDown"&&sugList.length){ev.preventDefault();sugIdx=(sugIdx+1)%sugList.length;markSug();}
+  else if(ev.key==="ArrowUp"&&sugList.length){ev.preventDefault();sugIdx=(sugIdx<=0?sugList.length:sugIdx)-1;markSug();}
+  else if(ev.key==="Enter"){
+    ev.preventDefault();
+    if(sugIdx>=0&&sugList[sugIdx]) selectPathTarget(sugList[sugIdx].word,false);
+    else if(sugList.length) selectPathTarget(sugList[0].word,false);
+    else if(!open&&byWord[norm(this.value)]) selectPathTarget(norm(this.value),false);
+  }else if(ev.key==="Escape"){hideSug();}
+});
+$("pathSug").addEventListener("click", function(ev){
+  var b=ev.target.closest(".ac-item[data-i]"); if(!b) return;
+  var e=sugList[Number(b.getAttribute("data-i"))];
+  if(e) selectPathTarget(e.word,false);
+});
+document.addEventListener("click", function(ev){
+  if(!ev.target.closest(".ac-wrap")) hideSug();
+});
+$("pvStart").addEventListener("click", function(){
+  if(!pathInfo) return;
+  startPath(pathInfo.queue, pathInfo.reasons);
+});
+$("pvViewTarget").addEventListener("click", function(){
+  var t=byWord[pathTarget]; if(!t) return;
+  var r={}; r[keyOf(t.word)]="你選的目標字（路徑的終點）";
+  startPath([t], r);
+});
+$("pvTree").addEventListener("click", function(){if(pathTarget) openTree(pathTarget);});
+$("pvClear").addEventListener("click", clearPath);
+$("pPathBtn").addEventListener("click", function(){
+  var e=pList[pIdx]; if(!e) return;
+  try{ if("speechSynthesis" in window) speechSynthesis.cancel(); }catch(err){}
+  savePracticePos();
+  show("setup"); updatePoolHint(); updatePracticeEntry();
+  selectPathTarget(e.word,true);
+});
+$("pTreeBtn").addEventListener("click", function(){var e=pList[pIdx]; if(e) openTree(e.word);});
+$("pdTree").addEventListener("click", function(){if(pathTarget) openTree(pathTarget);});
+$("pdAgain").addEventListener("click", function(){
+  if(!pList.length) return;
+  pIdx=0; show("practice"); renderPractice();
+});
+$("pdBack").addEventListener("click", function(){
+  show("setup"); updatePoolHint(); updatePracticeEntry(); updatePathPreview();
+  try{$("pathEntry").scrollIntoView({block:"start"});}catch(e){}
+});
+$("pdReview").addEventListener("click", function(){
+  show("setup");
+  $("reviewOnly").checked=true;
+  updatePoolHint(); updatePracticeEntry(); updatePathPreview();
+  try{$("reviewOnlyBox").scrollIntoView({behavior:"smooth",block:"center"});}catch(e){}
+});
+function applyHash(){
+  var m=String(location.hash||"").match(/^#path=(.+)$/);
+  if(!m||!data) return;
+  var w; try{w=decodeURIComponent(m[1]).toLowerCase();}catch(e){w=m[1].toLowerCase();}
+  if(byWord[w]) selectPathTarget(w,true);
+  else $("pathMsg").textContent="找不到「"+w+"」這個字。";
+}
+window.addEventListener("hashchange", applyHash);
+/* ===== 學習路徑 end ===== */
 $("startPractice").addEventListener("click", startPractice);
 $("pPrev").addEventListener("click", function(){practiceGo(-1);});
 $("pNext").addEventListener("click", function(){practiceGo(1);});
@@ -777,7 +1063,10 @@ fetch("./layers.json",{cache:"no-cache"}).then(function(r){
   return r.json();
 }).then(function(d){
   data=d;
+  byWord={};
+  d.entries.forEach(function(e){byWord[e.word.toLowerCase()]=e;});
   fillSetup();
+  applyHash();
 }).catch(function(e){
   $("loadErr").classList.remove("hide");
   $("loadErr").textContent="讀不到 layers.json（"+e.message+"）。";
