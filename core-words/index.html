@@ -75,6 +75,11 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 12px}
 .starbar-note{font-size:12px;color:var(--muted)}
 .tab.star-tab{border-color:#d4a017;color:#8a6100}
 .tab.star-tab.on{background:#b8860b;border-color:#b8860b;color:#fff}
+/* 例句 */
+.sentbtn{border:1px solid #1f6f5c;background:#fff;color:#1f6f5c;border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:36px;display:inline-flex;align-items:center}
+.sentbtn[aria-expanded="true"]{background:#e7f3ef}
+.sentbtn.none{opacity:.45}
+.card>.ws-wrap{margin-top:8px}
 @media (max-width:520px){
   main{padding:12px}
   .top h1{font-size:15px}
@@ -221,6 +226,8 @@ function buildLegend(){
 
 function bind(){
   document.addEventListener('click',function(ev){
+    var snb=ev.target.closest('.sentbtn[data-sent-w]');
+    if(snb){toggleIndexSent(snb);return;}
     var sb=ev.target.closest('.starbtn[data-star]');
     if(sb){ev.preventDefault();toggleStar(sb.getAttribute('data-star'));return;}
     var t=ev.target.closest('[data-tab]');
@@ -346,6 +353,7 @@ function card(e){
   (e.tags||[]).forEach(function(t){var T=data.tags[t];h+='<span class="badge">'+esc(T?T.zh:t)+'</span>';});
   var n=(usedBy[e.word.toLowerCase()]||[]).length;
   if(!e.cand&&n) h+='<button class="used" data-w="'+esc(e.word.toLowerCase())+'">被 '+n+' 個字的定義用到</button>';
+  if(!e.cand) h+='<button class="sentbtn" type="button" data-sent-w="'+esc(e.word.toLowerCase())+'" data-sent-l="'+esc(String(e.layer))+'" aria-expanded="false">💬 例句</button>';
   if(!e.cand&&e.def){
     h+='<button class="treebtn" type="button" data-w="'+esc(e.word.toLowerCase())+'">🌳 拆解</button>';
     h+='<a class="pathlink" href="flashcards.html#path='+encodeURIComponent(e.word.toLowerCase())+'">🧭 學習路徑</a>';
@@ -400,6 +408,64 @@ function speak(btn){
   u.onend=u.onerror=function(){btn.classList.remove('on');if(speakingBtn===btn)speakingBtn=null;};
   btn.classList.add('on'); speakingBtn=btn;
   speechSynthesis.speak(u);
+}
+
+/* 例句：點「💬 例句」才讀那個層的例句檔，只在這一張卡片裡顯示 */
+function toggleIndexSent(btn){
+  var WS=window.WordSentences; if(!WS) return;
+  var cardEl=btn.closest('article.card'); if(!cardEl) return;
+  var wrap=cardEl.querySelector(':scope > .ws-wrap');
+  if(wrap&&!wrap.hidden){wrap.hidden=true;btn.setAttribute('aria-expanded','false');return;}
+  var w=btn.getAttribute('data-sent-w'), L=btn.getAttribute('data-sent-l');
+  WS.injectCss();
+  if(!wrap){
+    var tmp=document.createElement('div');
+    tmp.innerHTML=WS.rowHtml('x');
+    wrap=tmp.firstChild;
+    wrap.removeAttribute('id');
+    cardEl.appendChild(wrap);
+    wrap.addEventListener('click',function(ev){
+      var b=ev.target.closest('[data-ws]'); if(!b) return;
+      var ww=wrap.getAttribute('data-word'), LL=wrap.getAttribute('data-layer');
+      var list=WS.get(ww,LL); if(!list.length) return;
+      var act=b.getAttribute('data-ws');
+      if(act==='next'){WS.next(ww,list.length);WS.paintRow(wrap,ww,list);}
+      else if(act==='say'){speakSentence(list[WS.index(ww,list.length)]);}
+      else if(act==='all'){WS.openSheet(ww,list,speakSentence);}
+    });
+  }
+  wrap.setAttribute('data-word',w); wrap.setAttribute('data-layer',L);
+  btn.setAttribute('aria-expanded','true');
+  var token=String(Date.now())+Math.random();
+  wrap.setAttribute('data-token',token);
+  WS.forWord(w,L).then(function(list){
+    if(wrap.getAttribute('data-token')!==token) return;
+    if(!list.length){
+      /* 沒有例句檔或這個字沒有例句：安靜地不顯示 */
+      wrap.hidden=true;
+      btn.setAttribute('aria-expanded','false');
+      btn.classList.add('none');
+      btn.title='這個字還沒有例句';
+      return;
+    }
+    if(!wrap.querySelector('.ws-row')){
+      var tmp2=document.createElement('div'); tmp2.innerHTML=WS.rowHtml('y');
+      wrap.innerHTML=tmp2.firstChild.innerHTML;
+    }
+    WS.paintRow(wrap,w,list);
+  });
+}
+function speakSentence(text){
+  if(!text||!('speechSynthesis' in window)) return;
+  try{
+    speechSynthesis.cancel();
+    if(speakingBtn){speakingBtn.classList.remove('on');speakingBtn=null;}
+    var u=new SpeechSynthesisUtterance(String(text));
+    u.lang='en-US';
+    u.rate=(function(){try{var v=Number(localStorage.getItem('engd-core-fc:speech-rate'));if(isFinite(v)&&v>=0.5&&v<=2) return v;}catch(e){}return 0.8;})();
+    u.onerror=function(){};
+    speechSynthesis.speak(u);
+  }catch(e){}
 }
 
 load();

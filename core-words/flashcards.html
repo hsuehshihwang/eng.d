@@ -187,6 +187,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
 .starbtn.on{background:#fff4cc;border-color:#b8860b}
 .star-filter{margin-top:10px;border:1px solid #e6c76a;background:#fffbea;border-radius:12px;padding:8px 10px}
 .star-filter .ro-title{color:#8a6100}
+.ap-content select{width:100%;min-height:44px}
 .t-star{vertical-align:middle;margin-left:6px;font-size:24px}
 </style>
 </head>
@@ -329,6 +330,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
     <div class="stage" id="stage" tabindex="0">
       <div class="kicker-row" style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div class="kicker" id="kicker"></div><button type="button" class="starbtn" id="qStar" aria-pressed="false" aria-label="加入 ⭐ 我的字" title="⭐ 我的字">☆</button></div>
       <div id="face"></div>
+      <div class="ws-wrap" id="qSent" hidden></div>
     </div>
     <p class="hint">點卡片或按空白鍵翻面。1＝記得，2＝再一次。左右滑動也可以。</p>
     <div class="actions">
@@ -374,6 +376,16 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
             <select id="apGap"><option value="1">1 秒</option><option value="2" selected>2 秒</option><option value="3">3 秒</option><option value="4">4 秒</option><option value="5">5 秒</option></select>
           </label>
         </div>
+        <div class="ap-content">
+          <label class="f">念的內容
+            <select id="apContent">
+              <option value="word">只念單字</option>
+              <option value="sent">只念例句</option>
+              <option value="both" selected>單字＋例句</option>
+              <option value="all">全部（單字＋所有例句）</option>
+            </select>
+          </label>
+        </div>
         <div class="ap-checks">
           <label class="check"><input type="checkbox" id="apDef"> 也念解釋</label>
           <label class="check"><input type="checkbox" id="apZh"> 也念中文</label>
@@ -396,6 +408,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:18px 12px}
         <p class="def" id="pDef"></p>
         <button type="button" class="btn ghost" id="pSpeakDef" style="margin-top:8px;min-height:44px">朗讀解釋</button>
       </div>
+      <div class="ws-wrap" id="pSent" hidden></div>
       <div class="p-seen-grade hide" id="pSeenGrade" role="group" aria-label="這個字會不會">
         <button type="button" class="btn sg-no" id="pSeenNo">✗ 不會</button>
         <button type="button" class="btn sg-yes" id="pSeenYes">✓ 會</button>
@@ -682,6 +695,7 @@ function renderCard(){
   }
   autoSpeak(e);
   paintStarBtn($("qStar"),e.word);
+  quizSentUpdate();
 }
 function showHint(){
   if(!current) return;
@@ -717,6 +731,7 @@ function flip(){
   if(f) f.classList.toggle("hide",flipped);
   if(b) b.classList.toggle("hide",!flipped);
   if(flipped&&$("autoSpeak").checked) speak(current,true);
+  quizSentUpdate();
 }
 function grade(){
   if(!current) return;
@@ -728,6 +743,7 @@ function grade(){
   res.textContent=ok?"正確":"不正確。正確答案是 "+current.word;
   try{input.blur();}catch(err){}
   if($("autoSpeak").checked) speak(current,true);
+  quizSentUpdate();
 }
 function rate(know){
   if(guessTimer){clearTimeout(guessTimer);guessTimer=0;}
@@ -1021,6 +1037,7 @@ function renderPractice(){
   else if(isPath) $("pReason").textContent="🧭 "+(pathReasonOf(e.word)||"");
   paintSeenGrade(it);
   paintStarBtn($("pStar"),e.word);
+  sentShow("pSent",e);
   $("pPathBtn").classList.toggle("hide",isPath||!hasUses);
   $("pTreeBtn").classList.toggle("hide",!hasUses);
   $("pPrev").disabled=pIdx<=0;
@@ -1576,7 +1593,9 @@ function renderTransition(it){
   $("pSwipeHint").classList.add("hide");
   $("pTransition").innerHTML='<div class="t-kicker">🧭 下一個目標</div><div class="t-word">'+esc(t.word)+' <button type="button" class="starbtn t-star" data-star="'+esc(t.word)+'" aria-pressed="false" aria-label="加入 ⭐ 我的字" title="⭐ 我的字">☆</button></div><div class="t-zh">'+esc(t.zh)+'</div>'+
     '<div class="t-n">要學 '+it.n+' 個字</div>'+
+    '<div class="ws-wrap t-sent" id="tSent" hidden></div>'+
     '<div class="t-note" id="transNote"></div>';
+  sentShow("tSent",byWord[it.target]||null);
   paintStarBtn($("pTransition").querySelector(".t-star"),t.word);
   $("pPosTop").textContent="";
   $("pScope").textContent="連續學習・"+scopeLabel();
@@ -1796,6 +1815,7 @@ $("transGo").addEventListener("click", goFromTransition);
 $("pTransition").addEventListener("click", function(ev){
   var sb=ev.target.closest&&ev.target.closest(".starbtn");
   if(sb){ev.stopPropagation();toggleStar(sb.getAttribute("data-star"));return;}
+  if(ev.target.closest&&ev.target.closest(".ws-wrap")) return; /* 例句列的按鈕不換張 */
   goFromTransition();
 });
 $("pdNextTarget").addEventListener("click", function(){startContinuous(null,true);});
@@ -1832,20 +1852,37 @@ function apRepeat(){var n=Number($("apRepeat").value);return n>=1&&n<=3?n:1;}
 function apGapSec(){var n=Number($("apGap").value);return n>=1&&n<=5?n:2;}
 
 /* 這張卡要念的內容 */
+function apEntryOf(it){
+  if(!it) return null;
+  if(it.kind==="trans") return byWord[it.target]||null;
+  return it.entry||null;
+}
+/* 一張卡要念的順序：
+   只念單字：單字×N →（解釋）→（中文）
+   只念例句：目前顯示的例句（沒有例句就念單字）→（解釋）→（中文）
+   單字＋例句：單字×N → 目前顯示的例句 →（解釋）→（中文）
+   全部：單字×N → 所有例句依序（例句之間短暫停頓，卡片同步顯示那一句）→（解釋）→（中文）
+   過場卡：不念解釋（跟原本一樣） */
 function apSteps(it){
-  var steps=[], e, i;
-  if(!it) return steps;
-  if(it.kind==="trans"){
-    e=byWord[it.target];
-    if(e){
-      for(i=0;i<apRepeat();i++) steps.push({text:e.word,lang:"en-US",label:"念單字"});
-      if($("apZh").checked&&e.zh) steps.push({text:e.zh,lang:"zh-TW",label:"念中文"});
-    }
-    return steps;
+  var steps=[], e=apEntryOf(it), i;
+  if(!e) return steps;
+  var isTrans=it.kind==="trans";
+  var mode=apContentMode();
+  var list=sentListNow(e);
+  var wordSteps=[];
+  for(i=0;i<apRepeat();i++) wordSteps.push({text:e.word,lang:"en-US",label:"念單字"});
+  if(mode==="word"||!list.length){
+    steps=steps.concat(wordSteps);
+  }else if(mode==="sent"){
+    steps.push({text:list[WS.index(e.word,list.length)],lang:"en-US",label:"念例句",sentOf:e,sentIdx:WS.index(e.word,list.length)});
+  }else if(mode==="both"){
+    steps=steps.concat(wordSteps);
+    steps.push({text:list[WS.index(e.word,list.length)],lang:"en-US",label:"念例句",sentOf:e,sentIdx:WS.index(e.word,list.length)});
+  }else{ /* all */
+    steps=steps.concat(wordSteps);
+    for(i=0;i<list.length;i++) steps.push({text:list[i],lang:"en-US",label:"念例句 "+(i+1)+"/"+list.length,sentOf:e,sentIdx:i,pauseBefore:SENT_GAP_MS});
   }
-  e=it.entry; if(!e) return steps;
-  for(i=0;i<apRepeat();i++) steps.push({text:e.word,lang:"en-US",label:"念單字"});
-  if($("apDef").checked&&e.def) steps.push({text:e.def,lang:"en-US",label:"念解釋"});
+  if(!isTrans&&$("apDef").checked&&e.def) steps.push({text:e.def,lang:"en-US",label:"念解釋"});
   if($("apZh").checked&&e.zh) steps.push({text:e.zh,lang:"zh-TW",label:"念中文"});
   return steps;
 }
@@ -1890,11 +1927,31 @@ function apStartCard(){
   apCancelSpeech();
   if(!apOn||!cardScreenVisible()) return;
   var it=curItem();
-  var steps=apSteps(it), i=0;
+  var steps=null, i=0;
   function next(){
     if(token!==apToken||!apOn) return;
+    if(steps===null){
+      /* 例句：那個層的檔還沒讀就先讀（讀不到也會繼續，改念單字） */
+      var e0=apEntryOf(it), L0=sentLayerOf(e0);
+      if(WS&&e0&&apContentMode()!=="word"&&!WS.layerLoaded(L0)){
+        WS.loadLayer(L0).then(function(){ if(token===apToken&&apOn) next(); });
+        return;
+      }
+      steps=apSteps(it);
+    }
     if(i>=steps.length){apStartGap(token);return;}
     var st=steps[i++];
+    if(st.pauseBefore&&i>1){
+      /* 「全部」：例句之間的短暫停頓 */
+      apStatus("▶ 自動播放中："+st.label);
+      apGapTimer=setTimeout(function(){ apGapTimer=0; speakStep(st); }, st.pauseBefore);
+      return;
+    }
+    speakStep(st);
+  }
+  function speakStep(st){
+    if(token!==apToken||!apOn) return;
+    if(st.sentOf&&st.sentIdx!=null) sentShowIndexOnCard(st.sentOf,st.sentIdx);
     apStatus("▶ 自動播放中："+st.label);
     if(!("speechSynthesis" in window)){ setTimeout(next,300); return; }
     var done=false;
@@ -1994,16 +2051,92 @@ function apLoadPrefs(){
     v=localStorage.getItem(APGAP); if(v&&$("apGap").querySelector('option[value="'+v+'"]')) $("apGap").value=v;
     v=localStorage.getItem(APDEF); if(v!=null) $("apDef").checked=v==="1";
     v=localStorage.getItem(APZH); if(v!=null) $("apZh").checked=v==="1";
+    v=localStorage.getItem(APCONTENT); if(v&&$("apContent")&&$("apContent").querySelector('option[value="'+v+'"]')) $("apContent").value=v;
   }catch(e){}
   paintRate();
 }
-["apRepeat","apGap","apDef","apZh"].forEach(function(id){
+["apRepeat","apGap","apDef","apZh","apContent"].forEach(function(id){
   $(id).addEventListener("change", function(){
-    var key={apRepeat:APREP,apGap:APGAP,apDef:APDEF,apZh:APZH}[id];
+    var key={apRepeat:APREP,apGap:APGAP,apDef:APDEF,apZh:APZH,apContent:APCONTENT}[id];
     apSave(key, this.type==="checkbox"?(this.checked?"1":"0"):this.value);
   });
 });
 /* ===== 自動播放 end ===== */
+
+/* ===== 例句（共用 WordSentences，在 wordtree.js） ===== */
+var WS=window.WordSentences||null;
+var APCONTENT="engd-core-fc:ap-content";
+var SENT_GAP_MS=600; /* 「全部」時例句之間的短暫停頓 */
+function sentLayerOf(e){return e&&e.layer!=null?String(e.layer):"";}
+function sentListNow(e){return WS&&e?WS.get(e.word,sentLayerOf(e)):[];}
+function sentSpeak(text){
+  if(!text) return;
+  if(apOn) apStop();
+  speakText(text);
+}
+/* 初始化一個例句列（放入 HTML、綁按鈕） */
+function sentInitRow(id){
+  var wrap=$(id); if(!wrap||!WS) return;
+  WS.injectCss();
+  if(!wrap.getAttribute("data-init")){
+    var tmp=document.createElement("div");
+    tmp.innerHTML=WS.rowHtml("wsTmp");
+    wrap.innerHTML=tmp.firstChild.innerHTML;
+    wrap.setAttribute("data-init","1");
+    wrap.addEventListener("click", function(ev){
+      var b=ev.target.closest("[data-ws]"); if(!b) return;
+      ev.stopPropagation();
+      var w=wrap.getAttribute("data-word"), L=wrap.getAttribute("data-layer");
+      var list=WS.get(w,L); if(!list.length) return;
+      var act=b.getAttribute("data-ws");
+      if(act==="next"){ WS.next(w,list.length); WS.paintRow(wrap,w,list); }
+      else if(act==="say"){ sentSpeak(list[WS.index(w,list.length)]); }
+      else if(act==="all"){ WS.openSheet(w,list,sentSpeak); }
+    });
+  }
+}
+/* 顯示某張卡的例句：先看記憶體，沒讀過就讀那個層的檔，讀到再畫（不擋住卡片） */
+function sentShow(id,e){
+  var wrap=$(id); if(!wrap) return;
+  if(!WS||!e){wrap.hidden=true;return;}
+  sentInitRow(id);
+  var L=sentLayerOf(e), w=e.word;
+  wrap.setAttribute("data-word",String(w).toLowerCase());
+  wrap.setAttribute("data-layer",L);
+  if(WS.layerLoaded(L)){ WS.paintRow(wrap,w,WS.get(w,L)); return; }
+  wrap.hidden=true;
+  WS.forWord(w,L).then(function(list){
+    /* 讀檔期間可能已經換到別張卡 */
+    if(wrap.getAttribute("data-word")!==String(w).toLowerCase()) return;
+    WS.paintRow(wrap,w,list);
+  });
+}
+/* 自動播放「全部」：把卡片上的例句列切到第 i 句 */
+function sentShowIndexOnCard(e,i){
+  if(!WS||!e) return;
+  var L=sentLayerOf(e), list=WS.get(e.word,L); if(!list.length) return;
+  WS.setIndex(e.word,((i%list.length)+list.length)%list.length);
+  ["pSent","qSent"].forEach(function(id){
+    var wrap=$(id);
+    if(wrap&&wrap.getAttribute("data-word")===String(e.word).toLowerCase()&&!wrap.hidden) WS.paintRow(wrap,e.word,list);
+  });
+  var tw=document.querySelector("#pTransition .ws-wrap");
+  if(tw&&tw.getAttribute("data-word")===String(e.word).toLowerCase()&&!tw.hidden) WS.paintRow(tw,e.word,list);
+}
+/* 測驗：例句裡通常有答案，所以只在翻到背面（或拼字檢查過）才顯示 */
+function quizAnswerShown(){
+  if($("study").classList.contains("hide")) return false;
+  if($("mode").value==="spell") return !!checked;
+  var b=$("back");
+  return !!(b&&!b.classList.contains("hide"));
+}
+function quizSentUpdate(){
+  var wrap=$("qSent"); if(!wrap) return;
+  if(!current||!quizAnswerShown()){wrap.hidden=true;return;}
+  sentShow("qSent",current);
+}
+function apContentMode(){var el=$("apContent");var v=el?el.value:"both";return /^(word|sent|both|all)$/.test(v)?v:"both";}
+/* ===== 例句 end ===== */
 
 /* ===== ⭐ 我的字（特別的盒子）：和 Leitner 盒子分開存 ===== */
 var STARKEY="engd-core-fc:starred";
