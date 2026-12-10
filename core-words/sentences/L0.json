@@ -1,0 +1,2027 @@
+{
+ "a": [
+  "I have a new house.",
+  "She is eating a fresh fruit.",
+  "We saw a big tree near the river."
+ ],
+ "about": [
+  "Tell me about your day.",
+  "We talked about the food for a long time.",
+  "He knows much about animals."
+ ],
+ "above": [
+  "The sun is above the clouds.",
+  "A light is above the middle of the room.",
+  "The moon was high above the mountain."
+ ],
+ "across": [
+  "We walked across the road together.",
+  "He lives across the river.",
+  "She looked across the room at me."
+ ],
+ "afraid": [
+  "The little boy is afraid of the dark.",
+  "Do not be afraid of the water.",
+  "I was afraid of the big animal."
+ ],
+ "after": [
+  "We play outside after work.",
+  "Wash your hands after you eat.",
+  "After the rain, the sky was blue."
+ ],
+ "again": [
+  "Please say it again more slowly.",
+  "We will meet again next week.",
+  "He tried again and again."
+ ],
+ "air": [
+  "The air is fresh in the morning.",
+  "A fire needs air to grow.",
+  "Go outside and get some air."
+ ],
+ "all": [
+  "All the children are happy.",
+  "I ate all the food.",
+  "We all went home together."
+ ],
+ "almost": [
+  "It is almost night, so let us go home.",
+  "I almost forgot my money.",
+  "The glass is almost full."
+ ],
+ "also": [
+  "I like fruit, and I also like meat.",
+  "She is also nine years old.",
+  "Tom can also cook very well."
+ ],
+ "always": [
+  "I always wash my hands before I eat.",
+  "The sun always comes up in the morning.",
+  "She is always kind to me."
+ ],
+ "am": [
+  "I am ten years old.",
+  "I am happy right now.",
+  "I am not tired at all."
+ ],
+ "an": [
+  "I ate an old fruit and felt ill.",
+  "She has an old house by the sea.",
+  "It is an easy answer."
+ ],
+ "and": [
+  "Tom and Amy are in the same group.",
+  "I eat meat and fruit.",
+  "The sky is blue and the sun is warm."
+ ],
+ "angry": [
+  "Mother was angry with me.",
+  "Please do not get angry.",
+  "The angry man did not say anything."
+ ],
+ "animal": [
+  "Some animals live in the sea.",
+  "We saw many animals on the mountain.",
+  "Which animal do you like most?"
+ ],
+ "another": [
+  "Can I have another glass of water?",
+  "She went to another room.",
+  "Let us try another way."
+ ],
+ "answer": [
+  "I know the answer to that.",
+  "Please answer me when I ask you.",
+  "He did not answer when I said his name."
+ ],
+ "anything": [
+  "Do you need anything from me?",
+  "I did not eat anything this morning.",
+  "You can ask me anything."
+ ],
+ "are": [
+  "You are a good person.",
+  "They are in the house.",
+  "We are ready to go."
+ ],
+ "arm": [
+  "My left arm hurts after work.",
+  "She held the baby in her arms.",
+  "He put his arm around his little boy."
+ ],
+ "around": [
+  "We walked around the house.",
+  "Look around you before you go.",
+  "The children sat around the fire."
+ ],
+ "as": [
+  "She works as a cook.",
+  "He is as tall as his father.",
+  "Do it as I do."
+ ],
+ "ask": [
+  "Can I ask you something?",
+  "She asked me my name.",
+  "Ask your mother for help."
+ ],
+ "at": [
+  "We are at home now.",
+  "Look at me when I talk to you.",
+  "I wake up at seven."
+ ],
+ "baby": [
+  "The baby is sleeping in her room.",
+  "She has two little babies at home.",
+  "The baby woke up in the night."
+ ],
+ "back": [
+  "Come back in an hour.",
+  "My back hurts after work.",
+  "She sat at the back of the room."
+ ],
+ "bad": [
+  "It was a bad day for me.",
+  "Too much sweet food is bad for you.",
+  "The meat smells bad, so do not eat it."
+ ],
+ "be": [
+  "Please be kind to animals.",
+  "I want to be a cook.",
+  "It will be cold this night."
+ ],
+ "because": [
+  "I am tired because I worked hard.",
+  "We stayed home because it rained.",
+  "He is happy because his father came home."
+ ],
+ "become": [
+  "The little tree will become a big tree.",
+  "She became a mother last year.",
+  "It is becoming cold outside now."
+ ],
+ "before": [
+  "Wash your hands before you eat.",
+  "I was home before night.",
+  "Have you been here before?"
+ ],
+ "believe": [
+  "I believe you, because you never lie.",
+  "She believes in herself and works hard.",
+  "I cannot believe my eyes!"
+ ],
+ "below": [
+  "The stones are below the water.",
+  "Write your name below the line.",
+  "The sun went below the mountains."
+ ],
+ "bend": [
+  "Bend your knees when you jump.",
+  "The tree bends in the wind.",
+  "He bent down to touch the ground."
+ ],
+ "between": [
+  "Sit between Tom and Amy.",
+  "The house is between two trees.",
+  "The river is between two mountains."
+ ],
+ "big": [
+  "That is a big house.",
+  "Some animals are very big.",
+  "His feet are too big."
+ ],
+ "bitter": [
+  "This green drink is very bitter.",
+  "Some fruit tastes a little bitter.",
+  "The green part is a little bitter."
+ ],
+ "black": [
+  "She has long black hair.",
+  "The sky is black at night.",
+  "He wears black clothes to work."
+ ],
+ "blue": [
+  "The sky is blue and the sun is warm.",
+  "He has blue eyes like his father.",
+  "I like the blue one."
+ ],
+ "body": [
+  "Water is good for your body.",
+  "The body needs food and sleep.",
+  "My body feels tired after work."
+ ],
+ "bottom": [
+  "There are stones at the bottom of the river.",
+  "Write your name at the bottom.",
+  "The bottom of the glass is wet."
+ ],
+ "boy": [
+  "The boy is running fast.",
+  "Two boys are playing in the sand.",
+  "He is a kind boy."
+ ],
+ "break": [
+  "Do not break the glass.",
+  "He broke his arm last year.",
+  "The paper will break if it gets wet."
+ ],
+ "breathe": [
+  "Breathe in the fresh air.",
+  "Some animals breathe under water.",
+  "I cannot breathe in this hot room."
+ ],
+ "bring": [
+  "Bring your money with you.",
+  "She brought me some fruit.",
+  "Please bring some water for the plants."
+ ],
+ "broken": [
+  "The glass is broken, so be slow with it.",
+  "He has a broken leg.",
+  "This old machine is broken again."
+ ],
+ "brown": [
+  "The ground is brown and dry.",
+  "She has brown hair and brown eyes.",
+  "The tree is brown and green."
+ ],
+ "build": [
+  "They will build a new house.",
+  "We built a house of sand by the sea.",
+  "People build roads across the mountains."
+ ],
+ "but": [
+  "I am tired, but I am happy.",
+  "It is small but strong.",
+  "He tried, but he could not do it."
+ ],
+ "buy": [
+  "I want to buy some fruit.",
+  "She bought new clothes for her little boy.",
+  "Where can I buy water?"
+ ],
+ "by": [
+  "Come and sit by me, please.",
+  "The house by the river is old.",
+  "This house was built by my father."
+ ],
+ "can": [
+  "I can run very fast.",
+  "Can you help me with this work?",
+  "She cannot come this week."
+ ],
+ "carry": [
+  "Can you carry this for me?",
+  "She is carrying a baby.",
+  "He carried the stones home."
+ ],
+ "change": [
+  "I want to change my clothes.",
+  "The wind changed and it got cold.",
+  "People change as they grow."
+ ],
+ "child": [
+  "The child is playing in the sand.",
+  "All children need love and good food.",
+  "She is my only child."
+ ],
+ "choose": [
+  "Choose one thing you like.",
+  "I chose the red one.",
+  "It is hard to choose."
+ ],
+ "circle": [
+  "Make a circle with your fingers.",
+  "We sat in a circle.",
+  "The moon looks like a circle."
+ ],
+ "clean": [
+  "My room is clean and nice.",
+  "Please clean your hands before you eat.",
+  "She cleaned the house all morning."
+ ],
+ "close": [
+  "Close your mouth when you eat.",
+  "Close your eyes and sleep.",
+  "My house is close to the river."
+ ],
+ "closed": [
+  "The house is closed for the night.",
+  "His eyes were closed, but he was not sleeping.",
+  "Keep your eyes closed for a minute."
+ ],
+ "cloth": [
+  "She made clothes from old cloth.",
+  "This cloth is soft and warm.",
+  "Clean the glass with a wet cloth."
+ ],
+ "clothes": [
+  "Put on your clothes and come down.",
+  "She washed the clothes in the river.",
+  "I need new clothes for the cold."
+ ],
+ "cloud": [
+  "There is a big cloud in the sky.",
+  "The clouds are gray, so it may rain.",
+  "The moon is under a cloud."
+ ],
+ "cold": [
+  "It is cold this morning.",
+  "I like cold water on a hot day.",
+  "Wear warm clothes when it is cold."
+ ],
+ "come": [
+  "Come here and look at this.",
+  "She came home late last night.",
+  "Will you come with me?"
+ ],
+ "cook": [
+  "My father can cook very well.",
+  "She is cooking meat for us.",
+  "He cooked food for us."
+ ],
+ "curved": [
+  "The road is curved near the river.",
+  "Some fruit is long and curved.",
+  "She made a curved line."
+ ],
+ "cut": [
+  "Cut the paper in two.",
+  "He cut his finger on the glass.",
+  "She is cutting the meat."
+ ],
+ "dark": [
+  "It is dark outside, so stay inside.",
+  "She has long dark hair.",
+  "The room got dark at night."
+ ],
+ "day": [
+  "Have a nice day at work!",
+  "It was a long day.",
+  "I work five days a week."
+ ],
+ "decide": [
+  "I cannot decide which one to take.",
+  "She decided to stay home.",
+  "Let us decide together what to eat."
+ ],
+ "deep": [
+  "The river is deep in the middle.",
+  "Breathe in deep and slow.",
+  "The hole is very deep."
+ ],
+ "die": [
+  "Plants die without water and light.",
+  "The old tree died last year.",
+  "Some animals die in the cold."
+ ],
+ "different": [
+  "We have different names but the same face.",
+  "My house is different from yours.",
+  "Every person in the world is different."
+ ],
+ "difficult": [
+  "This answer is difficult to find.",
+  "It is difficult to wake up early.",
+  "The work was difficult for me."
+ ],
+ "dirty": [
+  "My hands are dirty after work.",
+  "Do not wear dirty clothes.",
+  "The ground is dirty after the rain."
+ ],
+ "do": [
+  "What do you want to eat?",
+  "I do my work every day.",
+  "She did all the work."
+ ],
+ "down": [
+  "Sit down, please, and eat with us.",
+  "The stone fell down the mountain.",
+  "He looked down at his feet."
+ ],
+ "drink": [
+  "I want a drink of water.",
+  "She drinks warm water every morning.",
+  "He drank all the water."
+ ],
+ "dry": [
+  "The clothes are dry now.",
+  "The ground is very dry.",
+  "Dry your hands well before you eat."
+ ],
+ "during": [
+  "Do not talk during the work.",
+  "It rained during the night.",
+  "He slept during the day."
+ ],
+ "each": [
+  "Each child has a name.",
+  "We always help each other at home.",
+  "Each one is a little different."
+ ],
+ "ear": [
+  "Some animals have long ears.",
+  "My left ear hurts in the cold.",
+  "She said it in my ear."
+ ],
+ "early": [
+  "I wake up early every morning.",
+  "He came early this morning.",
+  "It is too early to go."
+ ],
+ "easy": [
+  "This answer is easy for me.",
+  "It is easy to cook meat.",
+  "The work was easy for him."
+ ],
+ "eat": [
+  "I eat at seven every morning.",
+  "She is eating some fruit.",
+  "We ate together at night."
+ ],
+ "edge": [
+  "Do not stand at the edge.",
+  "The glass is at the edge.",
+  "The paper has a sharp edge."
+ ],
+ "eight": [
+  "Eight people live in this house.",
+  "He is eight years old.",
+  "Work starts at eight in the morning."
+ ],
+ "empty": [
+  "The glass is empty, so I want more.",
+  "The room was empty and dark.",
+  "My hands are empty, so I can help."
+ ],
+ "end": [
+  "This is the end of the day.",
+  "The work ends at four.",
+  "Walk to the end of the road."
+ ],
+ "enough": [
+  "I have enough money for food.",
+  "Is there enough food for all of us?",
+  "We had enough time to eat."
+ ],
+ "even": [
+  "Even a child can do it.",
+  "It is even colder now.",
+  "He did not even say goodbye."
+ ],
+ "explain": [
+  "Can you explain this to me?",
+  "She explained the answer to me.",
+  "Let me explain it again."
+ ],
+ "eye": [
+  "Close your eyes and go to sleep.",
+  "She has big brown eyes.",
+  "My left eye hurts in the sun."
+ ],
+ "face": [
+  "Wash your face with cold water.",
+  "She has a happy face.",
+  "His face turned red in the sun."
+ ],
+ "fall": [
+  "Walk slowly, or you will fall.",
+  "Rain falls from the clouds.",
+  "He fell down on the road."
+ ],
+ "false": [
+  "Is it true or false?",
+  "That answer is false, so try again.",
+  "He gave a false name."
+ ],
+ "far": [
+  "My house is not far from here.",
+  "How far is the river from here?",
+  "The mountain is very far."
+ ],
+ "fast": [
+  "He runs very fast in the morning.",
+  "This machine is very fast.",
+  "Do not eat too fast."
+ ],
+ "father": [
+  "My father is a cook.",
+  "Her father is tall and strong.",
+  "He is a good father."
+ ],
+ "feel": [
+  "I feel happy when the sun is out.",
+  "How do you feel now?",
+  "The water feels cold on my feet."
+ ],
+ "few": [
+  "I know a few people here.",
+  "Few people came because of the rain.",
+  "Wait a few minutes, please."
+ ],
+ "find": [
+  "I cannot find my money.",
+  "She found a stone in the sand.",
+  "Did you find your money?"
+ ],
+ "finger": [
+  "I cut my finger on the paper.",
+  "Point with your finger to the house.",
+  "She has long, thin fingers."
+ ],
+ "fire": [
+  "The fire is hot, so stay back.",
+  "Do not play with fire.",
+  "We sat by the fire."
+ ],
+ "first": [
+  "I was the first one here.",
+  "This is my first time.",
+  "First, wash your hands and face."
+ ],
+ "five": [
+  "I have five fingers on each hand.",
+  "She is five years old.",
+  "Wait five minutes, then come in."
+ ],
+ "flat": [
+  "The ground is flat near the sea.",
+  "Put it on a flat place.",
+  "The land near the sea is flat."
+ ],
+ "food": [
+  "We need food and water.",
+  "The food is very good.",
+  "What food do you like?"
+ ],
+ "foot": [
+  "My foot hurts after the long walk.",
+  "We went there on foot.",
+  "She has small feet and small hands."
+ ],
+ "for": [
+  "This fruit is for you.",
+  "We waited for an hour.",
+  "Thanks for your help this morning."
+ ],
+ "forget": [
+  "Do not forget your money.",
+  "I forgot his name again.",
+  "I will never forget you."
+ ],
+ "four": [
+  "Four people live in this house.",
+  "There are four people in my house.",
+  "It is four in the morning."
+ ],
+ "fresh": [
+  "The meat is fresh and red.",
+  "I like fresh fruit in the morning.",
+  "Let us get some fresh air."
+ ],
+ "from": [
+  "I am from Taiwan, and you?",
+  "This money is from my mother.",
+  "We walked from home to the river."
+ ],
+ "front": [
+  "Please sit in the front of the room.",
+  "There is a tree in front of the house.",
+  "The front of the house is white."
+ ],
+ "fruit": [
+  "I eat fruit every day.",
+  "This fruit is sweet and soft.",
+  "She bought some fruit for us."
+ ],
+ "full": [
+  "The glass is full of water.",
+  "I am full now, thank you.",
+  "The room is full of people."
+ ],
+ "get": [
+  "I get up at seven.",
+  "She got some money from her father.",
+  "It is getting cold, so put on warm clothes."
+ ],
+ "girl": [
+  "The girl is reading in her room.",
+  "Two girls are playing in the sand.",
+  "She is a happy girl."
+ ],
+ "give": [
+  "Give me the paper, please.",
+  "She gave me some money.",
+  "I will give it back."
+ ],
+ "glass": [
+  "Can I have a glass of water?",
+  "This glass is very old.",
+  "He broke a glass this morning."
+ ],
+ "go": [
+  "Let us go home now.",
+  "She goes to work early.",
+  "We went to the mountain."
+ ],
+ "good": [
+  "This is a good answer.",
+  "She is good at cooking.",
+  "Good morning, how are you?"
+ ],
+ "goodbye": [
+  "Say goodbye to your mother.",
+  "She said goodbye and left.",
+  "Goodbye, see you next week."
+ ],
+ "gray": [
+  "The sky is gray this morning.",
+  "My grandpa has gray hair.",
+  "She wore gray clothes to work."
+ ],
+ "green": [
+  "The trees are green in the warm months.",
+  "I like green fruit more than red fruit.",
+  "The light turned green, so we can go."
+ ],
+ "ground": [
+  "The ground is wet after the rain.",
+  "He sat on the ground.",
+  "The stone fell to the ground."
+ ],
+ "group": [
+  "We work in groups of four.",
+  "A group of children came.",
+  "Come and be in our group."
+ ],
+ "grow": [
+  "Plants grow in the sun.",
+  "She grew tall very fast.",
+  "I want to grow some plants."
+ ],
+ "hair": [
+  "She has long black hair.",
+  "Wash your hair with warm water.",
+  "His hair is black and short."
+ ],
+ "hand": [
+  "Put up your hand if you know.",
+  "Wash your hands before you eat.",
+  "She held my hand when we walked."
+ ],
+ "happen": [
+  "What happened here last night?",
+  "Bad things happen to good people sometimes.",
+  "It happened last night near the river."
+ ],
+ "happy": [
+  "I am happy to see you.",
+  "She has a happy face.",
+  "The children are very happy."
+ ],
+ "hard": [
+  "This stone is very hard.",
+  "The work is hard but good.",
+  "He works hard every day."
+ ],
+ "have": [
+  "I have two hands and two feet.",
+  "She has long hair and brown eyes.",
+  "We had meat and fruit at night."
+ ],
+ "he": [
+  "He is my father, and he is a cook.",
+  "He likes fruit very much.",
+  "Where does he live now?"
+ ],
+ "head": [
+  "My head hurts in the hot sun.",
+  "She turned her head and looked at me.",
+  "He put his hand on his head."
+ ],
+ "hear": [
+  "Can you hear me from there?",
+  "I heard the rain on the house.",
+  "She hears the rain on the house."
+ ],
+ "heavy": [
+  "This stone is very heavy.",
+  "This stone is too heavy for me.",
+  "Heavy rain fell all night."
+ ],
+ "hello": [
+  "Hello, how are you this morning?",
+  "Say hello to your mother.",
+  "She said hello with a happy face."
+ ],
+ "help": [
+  "Can you help me with this?",
+  "She helps her mother at home.",
+  "Thanks for your help with the work."
+ ],
+ "her": [
+  "This is her house by the river.",
+  "I gave her some fruit.",
+  "Her hair is long and soft."
+ ],
+ "here": [
+  "Come here and sit with me.",
+  "I live here with my mother.",
+  "Here is your money, thank you."
+ ],
+ "high": [
+  "The mountain is very high.",
+  "The sun is high in the sky.",
+  "She can jump very high."
+ ],
+ "his": [
+  "This is his house by the sea.",
+  "His eyes are brown like mine.",
+  "He put his money in a safe place."
+ ],
+ "hit": [
+  "Do not hit people when you are angry.",
+  "He hit his head on a big stone.",
+  "The stone hit me on the arm."
+ ],
+ "hold": [
+  "Hold my hand when we walk.",
+  "She is holding a baby.",
+  "He held the glass with two hands."
+ ],
+ "hole": [
+  "There is a hole in the ground.",
+  "My clothes have a hole.",
+  "The animal lives in a hole."
+ ],
+ "home": [
+  "I go home at five.",
+  "I go home after work every day.",
+  "She stayed at home all day."
+ ],
+ "hot": [
+  "It is hot this morning.",
+  "Do not touch it, the water is hot.",
+  "I do not like hot food."
+ ],
+ "hour": [
+  "I sleep eight hours a night.",
+  "Please wait an hour for me.",
+  "The work took two hours."
+ ],
+ "house": [
+  "This is my house, come inside.",
+  "Their house is very big.",
+  "We have a new house."
+ ],
+ "how": [
+  "How are you this morning?",
+  "How old is your little girl?",
+  "I know how to cook."
+ ],
+ "hundred": [
+  "There are a hundred people here.",
+  "A hundred people live on this mountain.",
+  "I have told you a hundred times."
+ ],
+ "hurt": [
+  "My leg hurts after the long walk.",
+  "Did you hurt yourself when you fell?",
+  "He hurt his arm at work."
+ ],
+ "I": [
+  "I am a boy, and I am ten.",
+  "I like to read at night.",
+  "I live near the river."
+ ],
+ "if": [
+  "If it rains, we will stay home.",
+  "Ask me if you need help.",
+  "If you are tired, go to sleep."
+ ],
+ "ill": [
+  "She is ill this week.",
+  "He was ill for a month.",
+  "I feel ill, so I will stay home."
+ ],
+ "in": [
+  "The fruit is in the glass.",
+  "We live in a small house in Taiwan.",
+  "She is in her room."
+ ],
+ "inside": [
+  "Come inside, it is cold.",
+  "What is inside the house?",
+  "The children play inside when it rains."
+ ],
+ "is": [
+  "She is my mother, and she is kind.",
+  "It is very hot this morning.",
+  "The sky is blue and the sun is out."
+ ],
+ "it": [
+  "It is a nice day.",
+  "I like it very much.",
+  "It is raining now, so stay inside."
+ ],
+ "its": [
+  "The animal hurt its leg.",
+  "The animal hurt its leg.",
+  "The animal is washing its face."
+ ],
+ "jump": [
+  "Can you jump over the hole?",
+  "The boy jumped into the water.",
+  "She is jumping up and down."
+ ],
+ "keep": [
+  "Keep your hands clean when you cook.",
+  "Can I keep it for a week?",
+  "She kept the money in a safe place."
+ ],
+ "kind": [
+  "She is very kind to old people.",
+  "What kind of fruit do you like?",
+  "Be kind to animals and plants."
+ ],
+ "knee": [
+  "My knee hurts when I walk.",
+  "She fell and hurt her knee.",
+  "Bend your knees and jump."
+ ],
+ "know": [
+  "I know his name, but not his face.",
+  "Do you know the answer?",
+  "She knew it was true."
+ ],
+ "land": [
+  "The land here is good for plants.",
+  "The land near the river is green.",
+  "This land is flat and dry."
+ ],
+ "last": [
+  "This is the last one.",
+  "I saw him last week.",
+  "The rain lasted all night."
+ ],
+ "late": [
+  "I am late for work.",
+  "He came home late last night.",
+  "It is too late now."
+ ],
+ "learn": [
+  "I want to learn to cook.",
+  "She is learning to cook very fast.",
+  "We learned many new things this year."
+ ],
+ "leave": [
+  "Please leave the room for a minute.",
+  "She left home at seven.",
+  "Do not leave your money here."
+ ],
+ "left": [
+  "Turn left at the river.",
+  "My left hand is weak.",
+  "He left home an hour before me."
+ ],
+ "leg": [
+  "My leg hurts after the long walk.",
+  "Some animals have six legs.",
+  "She has long, thin legs."
+ ],
+ "less": [
+  "I want less food, please.",
+  "This one is less heavy.",
+  "Eat less meat and more fruit."
+ ],
+ "let": [
+  "Let me help you with that.",
+  "Let us go home together.",
+  "Mother let me play outside."
+ ],
+ "lie": [
+  "Lie down and close your eyes.",
+  "Do not lie to me.",
+  "The baby is lying on the ground."
+ ],
+ "light": [
+  "Turn on the light, it is dark.",
+  "This paper is very light.",
+  "She has light brown hair."
+ ],
+ "like": [
+  "I like fruit more than meat.",
+  "She looks like her mother.",
+  "They like to play outside."
+ ],
+ "line": [
+  "Make a straight line on the paper.",
+  "We stood in a line.",
+  "Write your name on the line."
+ ],
+ "listen": [
+  "Please listen to me for a minute.",
+  "She is listening to the rain.",
+  "He never listens to his mother."
+ ],
+ "little": [
+  "I have a little money.",
+  "She is a little girl.",
+  "Wait a little, I am almost ready."
+ ],
+ "live": [
+  "Where do you live now?",
+  "They live near the sea.",
+  "Plants need water to live."
+ ],
+ "long": [
+  "She has long black hair.",
+  "It is a long road.",
+  "We waited a long time."
+ ],
+ "look": [
+  "Look at the stars in the sky.",
+  "She looks happy this morning.",
+  "I am looking for my money."
+ ],
+ "love": [
+  "I love my mother very much.",
+  "She loves animals and plants.",
+  "We love to play outside."
+ ],
+ "low": [
+  "The sun is low in the sky.",
+  "Speak low, the baby is sleeping.",
+  "This tree is low and wide."
+ ],
+ "machine": [
+  "This machine makes paper from wood.",
+  "The machine is broken again.",
+  "We use machines every day."
+ ],
+ "make": [
+  "I can make food for you.",
+  "She made new clothes from old cloth.",
+  "Do not make the baby wake up."
+ ],
+ "man": [
+  "The man is tall and strong.",
+  "Two men are working on the road.",
+  "He is a kind man."
+ ],
+ "many": [
+  "I have many things to do.",
+  "How many people are here?",
+  "There are many trees on the mountain."
+ ],
+ "maybe": [
+  "Maybe it will rain this night.",
+  "Maybe he is right about that.",
+  "Maybe we can go next week."
+ ],
+ "me": [
+  "Give it to me, please.",
+  "She helped me with my work.",
+  "Come with me to the river."
+ ],
+ "meat": [
+  "I do not eat meat.",
+  "The meat is hot, so wait a minute.",
+  "She cooked some meat for us."
+ ],
+ "meet": [
+  "Nice to meet you, my name is Amy.",
+  "Let us meet at seven.",
+  "I met him at the river."
+ ],
+ "metal": [
+  "This is made of metal.",
+  "Metal gets hot in the sun.",
+  "This tool is made of metal."
+ ],
+ "middle": [
+  "Stand in the middle of the room.",
+  "It is the middle of the night.",
+  "The house is in the middle of the land."
+ ],
+ "minute": [
+  "Wait a minute, I am coming.",
+  "It takes five minutes to walk there.",
+  "I will be back in ten minutes."
+ ],
+ "money": [
+  "I have no money with me.",
+  "She keeps her money in a safe place.",
+  "How much money do you need?"
+ ],
+ "month": [
+  "I will see you next month.",
+  "She is five months old.",
+  "It rained all month, so we stayed home."
+ ],
+ "moon": [
+  "The moon is round and white.",
+  "Look at the moon in the night sky.",
+  "The moon goes around the world."
+ ],
+ "more": [
+  "I want more water, please.",
+  "She needs more time for her work.",
+  "Give me some more fruit, please."
+ ],
+ "morning": [
+  "Good morning, did you sleep well?",
+  "I run every morning before work.",
+  "She came this morning at seven."
+ ],
+ "most": [
+  "Most people like sweet fruit.",
+  "She has the most money.",
+  "I like this one most."
+ ],
+ "mother": [
+  "My mother is a cook.",
+  "Her mother is very kind.",
+  "She is a good mother."
+ ],
+ "mountain": [
+  "The mountain is very high.",
+  "We walked up the mountain.",
+  "There is snow on the mountains."
+ ],
+ "mouth": [
+  "Open your mouth so I can look.",
+  "Do not talk with food in your mouth.",
+  "She has a small mouth."
+ ],
+ "move": [
+  "Do not move, stay where you are.",
+  "We moved to a new house.",
+  "The machine is moving very slowly."
+ ],
+ "much": [
+  "How much money do you have?",
+  "I do not have much time.",
+  "Thank you very much for the food."
+ ],
+ "my": [
+  "This is my house by the sea.",
+  "My hair is black and short.",
+  "My mother is very kind to me."
+ ],
+ "name": [
+  "What is your name, little girl?",
+  "My name is Tom, and I am ten.",
+  "I forgot her name again."
+ ],
+ "narrow": [
+  "The road is narrow and long.",
+  "This room is long and narrow.",
+  "The river is narrow here."
+ ],
+ "near": [
+  "My house is near the river.",
+  "Come near me and sit down.",
+  "The river is very near my house."
+ ],
+ "neck": [
+  "My neck hurts after sleeping.",
+  "She has a long neck.",
+  "He wore something around his neck."
+ ],
+ "need": [
+  "I need water after the long walk.",
+  "Do you need help with that?",
+  "Plants need light and water."
+ ],
+ "never": [
+  "I never eat meat at night.",
+  "She never forgets my name.",
+  "Never give up, try again."
+ ],
+ "new": [
+  "I have a new house.",
+  "Her clothes are new and clean.",
+  "We met a new person."
+ ],
+ "next": [
+  "See you next week at work.",
+  "Who is next in the line?",
+  "He lives next to me."
+ ],
+ "nice": [
+  "It is a nice day.",
+  "She is a nice person.",
+  "Nice to meet you, I am Ben."
+ ],
+ "night": [
+  "Good night, and sleep well.",
+  "It rained all night long.",
+  "The moon comes out at night."
+ ],
+ "nine": [
+  "I wake up at nine.",
+  "She is nine years old.",
+  "There are nine people here."
+ ],
+ "no": [
+  "No, thank you, I am full.",
+  "There is no water in the glass.",
+  "I have no money with me."
+ ],
+ "nose": [
+  "My nose is cold this morning.",
+  "The animal has a long nose.",
+  "Touch your nose with your finger."
+ ],
+ "not": [
+  "I am not tired at all.",
+  "It is not true, I did not do it.",
+  "Do not run near the water."
+ ],
+ "nothing": [
+  "There is nothing in the glass.",
+  "I know nothing about it.",
+  "Nothing happened while you were out."
+ ],
+ "now": [
+  "I am working now, so come back.",
+  "Go home now, it is late.",
+  "It is raining now, so stay inside."
+ ],
+ "number": [
+  "What is your house number?",
+  "Write down the number on this paper.",
+  "A big number of people came."
+ ],
+ "of": [
+  "A glass of water, please.",
+  "She is the mother of two.",
+  "This is made of wood."
+ ],
+ "okay": [
+  "Are you okay after the fall?",
+  "It is okay, do not be sad.",
+  "Okay, let us go home now."
+ ],
+ "old": [
+  "My house is old but nice.",
+  "How old are you now?",
+  "He is an old man."
+ ],
+ "on": [
+  "The glass is on the ground.",
+  "Put it on the ground.",
+  "Turn on the light, please."
+ ],
+ "one": [
+  "I have only one child.",
+  "One day, I will be a cook.",
+  "Give me one fruit, please."
+ ],
+ "only": [
+  "I have only one hour to eat.",
+  "She is my only child.",
+  "It is only five minutes."
+ ],
+ "open": [
+  "Open your eyes and look at me.",
+  "The front of the house is open.",
+  "She opened her mouth to speak."
+ ],
+ "or": [
+  "Do you want water or something hot?",
+  "Is it true or false?",
+  "Go now, or you will be late."
+ ],
+ "other": [
+  "Where is the other one?",
+  "Other people came late because of the rain.",
+  "Use your other hand to hold it."
+ ],
+ "our": [
+  "This is our house by the river.",
+  "Our mother is kind to us.",
+  "We love our home very much."
+ ],
+ "out": [
+  "Go out and play in the sun.",
+  "She went out after work.",
+  "Get out of the water."
+ ],
+ "outside": [
+  "Let us play outside in the snow.",
+  "It is cold outside, so wear warm clothes.",
+  "He is waiting outside for you."
+ ],
+ "pain": [
+  "I have a pain in my leg.",
+  "She is in pain after the fall.",
+  "The pain stopped after an hour."
+ ],
+ "paper": [
+  "I need some paper to write on.",
+  "Write it on the paper.",
+  "The paper is white and thin."
+ ],
+ "part": [
+  "This is the best part.",
+  "Cut it into four parts.",
+  "Part of the house is old."
+ ],
+ "people": [
+  "Many people live in this place.",
+  "People need food and water.",
+  "Some people are kind, and some are not."
+ ],
+ "person": [
+  "She is a kind person.",
+  "Each person has a name.",
+  "He is a good person."
+ ],
+ "place": [
+  "This is a nice place.",
+  "Put it in a safe place.",
+  "Is there a place to sit?"
+ ],
+ "plant": [
+  "This plant needs more water.",
+  "She plants trees every year.",
+  "The plants are green and tall."
+ ],
+ "plastic": [
+  "This is made of plastic.",
+  "Do not throw plastic into the sea.",
+  "This glass is made of plastic."
+ ],
+ "play": [
+  "Let us play outside after work.",
+  "The children are playing in the sand.",
+  "She played with her little boy."
+ ],
+ "please": [
+  "Please sit down and eat.",
+  "Help me, please, it is heavy.",
+  "Please speak low, the baby is sleeping."
+ ],
+ "point": [
+  "Do not point at people.",
+  "He pointed at the sky.",
+  "The point of the stone is sharp."
+ ],
+ "pull": [
+  "Pull it hard with both hands.",
+  "Do not pull my hair.",
+  "She pulled the baby out of the water."
+ ],
+ "push": [
+  "Push the machine to the side.",
+  "Do not push me, please.",
+  "He pushed the heavy machine."
+ ],
+ "put": [
+  "Put it on the ground, please.",
+  "She put her money in a safe place.",
+  "Put on your warm clothes."
+ ],
+ "rain": [
+  "It is raining hard this morning.",
+  "I like to sleep when it rains.",
+  "The rain stopped in the morning."
+ ],
+ "read": [
+  "I like to read in my room.",
+  "She is reading in the sun.",
+  "He read the paper this morning."
+ ],
+ "ready": [
+  "Are you ready to go now?",
+  "The food is ready, come and eat.",
+  "I am ready to go."
+ ],
+ "really": [
+  "I really like this house.",
+  "Is it really true, or a lie?",
+  "She is really kind to animals."
+ ],
+ "red": [
+  "I like red fruit more than green fruit.",
+  "Her face turned red in the sun.",
+  "The light is red, so stop."
+ ],
+ "remember": [
+  "I remember you from last year.",
+  "Do you remember his name?",
+  "Remember to wash your hands."
+ ],
+ "right": [
+  "You are right, and I was wrong.",
+  "Turn right at the big tree.",
+  "Put up your right hand."
+ ],
+ "river": [
+  "We play in the river when it is hot.",
+  "The river is wide and deep.",
+  "There is a house by the river."
+ ],
+ "road": [
+  "Walk on the side of the road.",
+  "The road to the mountain is long.",
+  "We walked down the road together."
+ ],
+ "room": [
+  "This is my room, come inside.",
+  "The room is clean and warm.",
+  "There are four rooms in the house."
+ ],
+ "rough": [
+  "The stone is rough on one side.",
+  "His hands are rough from hard work.",
+  "The road is rough and narrow."
+ ],
+ "round": [
+  "The moon is round and white.",
+  "This fruit is round and red.",
+  "The fruit is round and red."
+ ],
+ "rubber": [
+  "This soft thing is made of rubber.",
+  "Rubber is soft and does not break.",
+  "The machine has rubber feet."
+ ],
+ "run": [
+  "I can run very fast.",
+  "The children are running in the sand.",
+  "He ran home in the rain."
+ ],
+ "sad": [
+  "I feel sad when you go.",
+  "She looks sad this morning.",
+  "The child was sad all day."
+ ],
+ "safe": [
+  "Keep your money in a safe place.",
+  "It is safe here, do not be afraid.",
+  "Are you safe in that old house?"
+ ],
+ "salty": [
+  "The sea water is salty.",
+  "This food is too salty.",
+  "I like salty food with my meat."
+ ],
+ "same": [
+  "We have the same name.",
+  "We wear the same clothes.",
+  "They have the same brown eyes."
+ ],
+ "sand": [
+  "The children play in the sand.",
+  "The sand is hot in the sun.",
+  "There is sand in my hair."
+ ],
+ "say": [
+  "What did you say to her?",
+  "She says hello every morning.",
+  "He said goodbye and left."
+ ],
+ "sea": [
+  "I love to look at the sea.",
+  "We played in the sea all day.",
+  "The sea is blue and deep."
+ ],
+ "second": [
+  "Wait a second, I am coming.",
+  "This is my second time.",
+  "She came second in the group."
+ ],
+ "see": [
+  "I can see the moon.",
+  "Did you see that big animal?",
+  "She saw a star in the sky."
+ ],
+ "sell": [
+  "They sell fruit by the road.",
+  "He sold his house last year.",
+  "Do you sell water here?"
+ ],
+ "send": [
+  "Please send me some money.",
+  "She sent me some money.",
+  "I will send it to you."
+ ],
+ "seven": [
+  "I wake up at seven.",
+  "There are seven days in a week.",
+  "She is seven years old."
+ ],
+ "sharp": [
+  "This tool is very sharp.",
+  "Do not touch it, it is sharp.",
+  "The stone has a sharp edge."
+ ],
+ "she": [
+  "She is my mother, and she is kind.",
+  "She likes to read at night.",
+  "Where does she live now?"
+ ],
+ "short": [
+  "She has short black hair.",
+  "He is short, but very strong.",
+  "It was a short day."
+ ],
+ "show": [
+  "Show me your hands, please.",
+  "She showed me the house.",
+  "Can you show me the way?"
+ ],
+ "side": [
+  "Walk on this side of the road.",
+  "He sat at my side.",
+  "The other side of the river is green."
+ ],
+ "sit": [
+  "Please sit down here with me.",
+  "She is sitting on the ground.",
+  "He sat next to me."
+ ],
+ "six": [
+  "Six people live in that house.",
+  "He is six years old.",
+  "Wake me up at six."
+ ],
+ "skin": [
+  "Her skin is soft and smooth.",
+  "The sun can hurt your skin.",
+  "The fruit has thin skin."
+ ],
+ "sky": [
+  "The sky is blue this morning.",
+  "Look at the stars in the sky.",
+  "The sky is dark and full of stars."
+ ],
+ "sleep": [
+  "I go to sleep at ten.",
+  "The baby is sleeping in her room.",
+  "He slept all morning after work."
+ ],
+ "slow": [
+  "The old man is slow.",
+  "Please be slow with the hot water.",
+  "This machine is old and slow."
+ ],
+ "small": [
+  "The house is small but nice.",
+  "She has small hands and feet.",
+  "It is a small animal."
+ ],
+ "smell": [
+  "The food smells very good.",
+  "I can smell the rain.",
+  "What is that bad smell?"
+ ],
+ "smooth": [
+  "The baby has smooth skin.",
+  "The stone is smooth and round.",
+  "The new road is flat and smooth."
+ ],
+ "snow": [
+  "It is snowing on the mountain.",
+  "The snow is white and cold.",
+  "We played in the snow."
+ ],
+ "so": [
+  "I am tired, so I will sleep.",
+  "She is so kind to me.",
+  "It was so cold that we stayed home."
+ ],
+ "soft": [
+  "This cloth is soft and warm.",
+  "Her hair is soft and long.",
+  "The fruit is soft and sweet."
+ ],
+ "some": [
+  "I want some water, please.",
+  "Some people like the rain.",
+  "She gave me some fruit."
+ ],
+ "something": [
+  "I want to eat something.",
+  "Something is wrong with this machine.",
+  "She said something to me."
+ ],
+ "sorry": [
+  "I am sorry I am late.",
+  "Sorry, I did not see you.",
+  "He said sorry to his mother."
+ ],
+ "sour": [
+  "This fruit is very sour.",
+  "This fruit is green and sour.",
+  "I do not like sour food."
+ ],
+ "speak": [
+  "Can you speak more slowly?",
+  "She speaks very slowly to children.",
+  "He spoke to me this morning."
+ ],
+ "square": [
+  "Cut the paper into a square.",
+  "A square has four sides.",
+  "Cut the meat into small squares."
+ ],
+ "stand": [
+  "Please stand up when you answer.",
+  "She is standing by the river.",
+  "He stood in the rain for an hour."
+ ],
+ "star": [
+  "I can see a star in the sky.",
+  "We looked at the stars all night.",
+  "The sun is a star."
+ ],
+ "start": [
+  "Let us start the work now.",
+  "The rain started at night.",
+  "She starts work at eight."
+ ],
+ "stay": [
+  "Please stay here with me.",
+  "We stayed at home all day.",
+  "Stay back from the fire."
+ ],
+ "stone": [
+  "He sat on a big stone.",
+  "The house is made of stone.",
+  "She threw a small stone into the river."
+ ],
+ "stop": [
+  "Please stop the machine now.",
+  "The rain stopped in the morning.",
+  "He stopped and looked around."
+ ],
+ "straight": [
+  "Walk straight down this road.",
+  "She has long straight hair.",
+  "Make a straight line on the paper."
+ ],
+ "strong": [
+  "My father is very strong.",
+  "The wind is strong this morning.",
+  "This metal is strong and hard."
+ ],
+ "sun": [
+  "The sun is hot this morning.",
+  "The sun comes up early.",
+  "Plants need the sun to grow."
+ ],
+ "sweet": [
+  "This fruit is very sweet.",
+  "I like sweet food very much.",
+  "She is a sweet child."
+ ],
+ "take": [
+  "Take some fruit with you.",
+  "She took the baby home.",
+  "It takes an hour to get there."
+ ],
+ "talk": [
+  "Let us talk about it after work.",
+  "She talks to her plants.",
+  "We talked all night about the world."
+ ],
+ "tall": [
+  "My father is very tall.",
+  "That tree is tall and green.",
+  "She is taller than her mother."
+ ],
+ "taste": [
+  "This food tastes very good.",
+  "Can I taste it, please?",
+  "The fruit has a sweet taste."
+ ],
+ "tell": [
+  "Tell me your name, please.",
+  "She told me the answer.",
+  "Do not tell other people."
+ ],
+ "ten": [
+  "I have ten fingers on my hands.",
+  "She is ten years old.",
+  "Wait ten minutes, please, then come in."
+ ],
+ "than": [
+  "He is taller than me.",
+  "This one is better than that one.",
+  "I have more money than you."
+ ],
+ "thanks": [
+  "Thanks for your help this morning.",
+  "Thanks for the food, it was good.",
+  "She said thanks and left."
+ ],
+ "that": [
+  "That is my house by the river.",
+  "I know that you are right.",
+  "Look at that big tree."
+ ],
+ "the": [
+  "The sun is hot this morning.",
+  "The baby is sleeping now.",
+  "Wash the glass when you are done."
+ ],
+ "their": [
+  "This is their house by the sea.",
+  "Their children are kind and happy.",
+  "They washed their hands before eating."
+ ],
+ "them": [
+  "I gave them some fruit.",
+  "She helped them with the work.",
+  "Tell them to come here."
+ ],
+ "then": [
+  "We ate, and then we slept.",
+  "I was young then, and I lived here.",
+  "First wash your hands, then eat."
+ ],
+ "there": [
+  "There is a tree near my house.",
+  "Put it over there, by the tree.",
+  "There are many people here."
+ ],
+ "these": [
+  "These fruits are sweet and fresh.",
+  "I like these new clothes.",
+  "These people are very kind."
+ ],
+ "they": [
+  "They are my children, Tom and Amy.",
+  "They live near the sea.",
+  "They went home early this morning."
+ ],
+ "thick": [
+  "The paper is very thick.",
+  "She has thick black hair.",
+  "The snow is thick on the ground."
+ ],
+ "thin": [
+  "The paper is very thin.",
+  "He is tall and thin.",
+  "This cloth is thin and soft."
+ ],
+ "thing": [
+  "What is that thing on the ground?",
+  "I have many things to do.",
+  "She bought some nice things."
+ ],
+ "think": [
+  "I think it will rain.",
+  "What do you think about it?",
+  "She thought for a long time."
+ ],
+ "this": [
+  "This is my mother, and this is my father.",
+  "I like this house very much.",
+  "What is this thing in my hand?"
+ ],
+ "those": [
+  "Those trees are very old.",
+  "Who are those people over there?",
+  "I like those red clothes."
+ ],
+ "thousand": [
+  "A thousand people came to see it.",
+  "This house is a thousand years old.",
+  "There are thousands of stars in the sky."
+ ],
+ "three": [
+  "I have three children, two boys and a girl.",
+  "She is three years old.",
+  "Wait three minutes, and the food will be ready."
+ ],
+ "through": [
+  "We walked through the trees.",
+  "The light comes through the glass.",
+  "The light comes through the glass."
+ ],
+ "throw": [
+  "Throw it to me, please.",
+  "He threw a stone into the river.",
+  "Do not throw things at people."
+ ],
+ "time": [
+  "What time is it now?",
+  "I have no time to play.",
+  "We had a good time."
+ ],
+ "tired": [
+  "I am very tired this morning.",
+  "She looks tired after work.",
+  "He was too tired to eat."
+ ],
+ "to": [
+  "I go to work every day.",
+  "Give it to me, please.",
+  "She wants to sleep now."
+ ],
+ "together": [
+  "Let us work together on this.",
+  "We ate together at home.",
+  "They went home together after work."
+ ],
+ "too": [
+  "This stone is too heavy for me.",
+  "I am tired too, so let us sleep.",
+  "It is too late to go."
+ ],
+ "tool": [
+  "This machine is a good tool for the work.",
+  "He has many tools in his house.",
+  "Use the right tool for the work."
+ ],
+ "top": [
+  "There is snow on top of the mountain.",
+  "We walked to the top of the mountain.",
+  "Write your name at the top."
+ ],
+ "touch": [
+  "Do not touch the fire.",
+  "She touched my face with her hand.",
+  "The baby touched my face."
+ ],
+ "toward": [
+  "The child ran toward his mother.",
+  "Walk toward the river and turn left.",
+  "She turned toward me and said hello."
+ ],
+ "tree": [
+  "There is a big tree near my house.",
+  "The children are playing under the tree.",
+  "These trees are very old."
+ ],
+ "true": [
+  "Is it true that you are ill?",
+  "It is true that he is ill.",
+  "What she said was true."
+ ],
+ "try": [
+  "Try to eat some meat.",
+  "She tried again and again.",
+  "I am trying to sleep."
+ ],
+ "turn": [
+  "Turn left at the river.",
+  "She turned her head and looked at me.",
+  "It is your turn to play."
+ ],
+ "two": [
+  "I have two hands and two feet.",
+  "She has two children, a boy and a girl.",
+  "We waited for two hours."
+ ],
+ "type": [
+  "What type of food do you like?",
+  "This is a new type of machine.",
+  "There are many types of trees here."
+ ],
+ "under": [
+  "The animal is sleeping under the house.",
+  "We sat under a big tree.",
+  "Put the money under the paper."
+ ],
+ "understand": [
+  "I do not understand you.",
+  "Do you understand the answer?",
+  "She understood it very fast."
+ ],
+ "up": [
+  "Please stand up now and go.",
+  "The sun comes up in the morning.",
+  "He walked up the mountain."
+ ],
+ "us": [
+  "Please come with us to the sea.",
+  "She gave us some fruit.",
+  "Mother helped us with the work."
+ ],
+ "use": [
+  "Can I use your machine?",
+  "She uses a machine to wash clothes.",
+  "We used wood to make a fire."
+ ],
+ "very": [
+  "It is very hot this morning.",
+  "She is very kind to me.",
+  "Thank you very much for the help."
+ ],
+ "wait": [
+  "Please wait for me here.",
+  "We waited for an hour.",
+  "I am waiting for my mother."
+ ],
+ "wake": [
+  "I wake up at seven every day.",
+  "Please do not wake the baby.",
+  "She woke up early this morning."
+ ],
+ "walk": [
+  "I walk to work every day.",
+  "We walked next to the river.",
+  "She is walking with her mother."
+ ],
+ "want": [
+  "I want some water, please.",
+  "She wants to be a cook.",
+  "What do you want to eat?"
+ ],
+ "warm": [
+  "It is warm this morning.",
+  "Wear warm clothes in the cold.",
+  "The water is warm and nice."
+ ],
+ "was": [
+  "I was tired last night.",
+  "She was very happy to see me.",
+  "It was a cold morning."
+ ],
+ "wash": [
+  "Wash your hands before you eat.",
+  "She is washing the clothes.",
+  "He washed his face with cold water."
+ ],
+ "water": [
+  "Can I have some water?",
+  "Plants need water to grow.",
+  "The water in the river is cold."
+ ],
+ "way": [
+  "This is the way to my house.",
+  "Is there an easy way to do it?",
+  "We could not find our way home."
+ ],
+ "we": [
+  "We are happy to see you.",
+  "We live near the sea.",
+  "We went home together at night."
+ ],
+ "weak": [
+  "I feel weak after being ill.",
+  "The baby is small and weak.",
+  "His left arm is weak."
+ ],
+ "wear": [
+  "I wear warm clothes in the cold.",
+  "She is wearing red clothes.",
+  "He wore black clothes to work."
+ ],
+ "week": [
+  "I work five days a week.",
+  "See you next week at the river.",
+  "She was ill for a week."
+ ],
+ "well": [
+  "She cooks very well for her children.",
+  "I do not feel well.",
+  "He did the work well."
+ ],
+ "were": [
+  "We were very tired after work.",
+  "They were at home last night.",
+  "You were right about the rain."
+ ],
+ "wet": [
+  "My clothes are wet from the rain.",
+  "The ground is wet after the rain.",
+  "Do not touch the wet paper."
+ ],
+ "what": [
+  "What is your name, please?",
+  "What do you want to eat?",
+  "I know what you want."
+ ],
+ "when": [
+  "When do you wake up?",
+  "I was happy when you came.",
+  "Tell me when you are ready."
+ ],
+ "where": [
+  "Where do you live now?",
+  "Where is my money? I cannot find it.",
+  "This is the house where I live."
+ ],
+ "which": [
+  "Which one do you want?",
+  "Which way is the river?",
+  "I know which house is yours."
+ ],
+ "while": [
+  "I sleep while it rains.",
+  "She read while I cooked.",
+  "Wait here for a while."
+ ],
+ "white": [
+  "Snow is white and cold.",
+  "She has white hair and kind eyes.",
+  "He wore white clothes to work."
+ ],
+ "who": [
+  "Who is that man over there?",
+  "Who wants some more fruit?",
+  "The girl who lives next to me is kind."
+ ],
+ "whose": [
+  "Whose house is this by the river?",
+  "Whose money is on the ground?",
+  "I know whose it is."
+ ],
+ "why": [
+  "Why are you sad this morning?",
+  "Why did you go home early?",
+  "Tell me why you are angry."
+ ],
+ "wide": [
+  "The river is very wide.",
+  "Open your mouth wide, please.",
+  "The road is wide and flat."
+ ],
+ "will": [
+  "I will help you with your work.",
+  "It will rain this night.",
+  "Will you come with me?"
+ ],
+ "wind": [
+  "The wind is cold this morning.",
+  "The wind moved the trees.",
+  "There is a strong wind."
+ ],
+ "with": [
+  "I live with my mother.",
+  "Cut the meat with a sharp tool.",
+  "Come with me to the sea, please."
+ ],
+ "without": [
+  "I cannot live without water.",
+  "She left without saying goodbye.",
+  "Do not go out without warm clothes."
+ ],
+ "woman": [
+  "The woman is very tall.",
+  "Two women are talking by the road.",
+  "She is a kind woman."
+ ],
+ "wood": [
+  "The house is made of wood.",
+  "We need wood for the fire.",
+  "This wood is hard and heavy."
+ ],
+ "work": [
+  "My father works very hard.",
+  "I go to work at eight.",
+  "The work is easy for me."
+ ],
+ "world": [
+  "The world is very big.",
+  "People from all over the world came.",
+  "She wants to see the world."
+ ],
+ "write": [
+  "Please write your name here.",
+  "She writes to her mother every week.",
+  "He wrote his name on the paper."
+ ],
+ "wrong": [
+  "Your answer is wrong, try again.",
+  "What is wrong with you?",
+  "I took the wrong road."
+ ],
+ "year": [
+  "I am ten years old.",
+  "See you next year in Taiwan.",
+  "She worked here for a year."
+ ],
+ "yellow": [
+  "The sun is yellow and hot.",
+  "She wore yellow clothes this morning.",
+  "The leaves turn yellow in the cold."
+ ],
+ "yes": [
+  "Yes, I am ready to go.",
+  "She said yes with a happy face.",
+  "Yes, I can help you."
+ ],
+ "you": [
+  "You are very kind to me.",
+  "I love you very much.",
+  "Can you help me, please?"
+ ],
+ "young": [
+  "She is very young and strong.",
+  "He has two young children.",
+  "When I was young, I lived near the sea."
+ ],
+ "your": [
+  "What is your name, little boy?",
+  "Wash your hands before you eat.",
+  "Is this your house by the sea?"
+ ]
+}
