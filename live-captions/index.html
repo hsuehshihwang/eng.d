@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>即時中英字幕 Live Captions</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dark">
+<header>
+  <h1>即時中英字幕 <small>Live Captions</small></h1>
+  <button id="themeBtn" class="small" title="切換深色/淺色">☀️</button>
+</header>
+
+<main>
+  <section class="controls">
+    <button id="startBtn" class="big">開始 Start</button>
+    <p class="hint" id="hint">
+      按「開始」後，在分享視窗選 <b>Chrome 分頁</b>，並勾選左下角的
+      <b>「分享分頁音訊 / Share tab audio」</b>，再按「分享」。
+    </p>
+
+    <details class="settings">
+      <summary>設定 Settings</summary>
+      <label>語音辨識模型 Model
+        <select id="modelSel">
+          <option value="base">base.en（較準，首次約 77–145 MB）</option>
+          <option value="tiny">tiny.en（較快，首次約 41–60 MB）</option>
+        </select>
+      </label>
+      <label>運算裝置 Device
+        <select id="deviceSel">
+          <option value="auto">自動 Auto（有 WebGPU 就用）</option>
+          <option value="webgpu">WebGPU</option>
+          <option value="wasm">CPU (WASM)</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="skipSilence" checked> 安靜時不顯示字（過濾幻聽）</label>
+    </details>
+  </section>
+
+  <section class="status">
+    <div id="status">準備好了。Ready.</div>
+    <div id="progressWrap" hidden>
+      <progress id="progress" max="100" value="0"></progress>
+      <span id="progressText"></span>
+    </div>
+    <div class="badges">
+      <span id="asrBadge" class="badge">語音 Speech: –</span>
+      <span id="mtBadge" class="badge">翻譯 Translator: –</span>
+    </div>
+  </section>
+
+  <section class="toolbar">
+    <button id="fontMinus" class="small" title="字變小">A−</button>
+    <button id="fontPlus" class="small" title="字變大">A＋</button>
+    <button id="dlTxt" class="small">下載字幕 .txt</button>
+    <button id="dlSrt" class="small">下載字幕 .srt</button>
+    <button id="popBtn" class="small">小視窗 Pop-out</button>
+    <button id="clearBtn" class="small">清除 Clear</button>
+  </section>
+
+  <section id="captions" class="captions" aria-live="polite">
+    <p class="empty" id="emptyMsg">字幕會顯示在這裡。Captions will appear here.</p>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/opencc-js@1.4.2/dist/umd/full.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
