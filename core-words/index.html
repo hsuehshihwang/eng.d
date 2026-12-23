@@ -124,6 +124,9 @@ var data=null, byWord={}, usedBy={};
 var state={tab:'0',q:'',tag:'',usedBy:''};
 var CAND='cand';
 var STAR='star';
+var ALL='all';
+var LEVELS=['a1','A2','B1','B2','C1'];
+var NOLEVEL='nolevel';
 var STARKEY='engd-core-fc:starred';
 var starred={};
 function loadStarred(){
@@ -207,6 +210,7 @@ function buildStats(){
 
 function buildTabs(){
   var c=counts(), h='';
+  h+='<button class="tab" data-tab="'+ALL+'">全部<small>'+data.entries.length+'</small></button>';
   data.layers.forEach(function(l){
     h+='<button class="tab" data-tab="'+l.id+'">'+esc(l.name)+'<small>'+c[l.id]+'</small></button>';
   });
@@ -288,16 +292,24 @@ function matches(e,q){
   return s.indexOf(q)>=0;
 }
 
+function hasLevel(e){
+  var tags=e.tags||[];
+  for(var i=0;i<LEVELS.length;i++) if(tags.indexOf(LEVELS[i])>=0) return true;
+  return false;
+}
+
 function currentList(){
   var arr;
   if(state.tab===CAND) arr=data.candidates.map(function(c){return {word:c.word,zh:c.zh,tags:c.tags||[],cand:true,reason:c.reason,reason_zh:c.reason_zh,source:c.source};});
   else if(state.tab===STAR) arr=data.entries.filter(function(e){return isStarred(e.word);});
+  else if(state.tab===ALL) arr=data.entries.slice();
   else arr=data.entries.filter(function(e){return String(e.layer)===state.tab;});
   if(state.usedBy){
     var set={}; (usedBy[state.usedBy]||[]).forEach(function(w){set[w.toLowerCase()]=1;});
     arr=data.entries.filter(function(e){return set[e.word.toLowerCase()];});
   }
-  if(state.tag) arr=arr.filter(function(e){return (e.tags||[]).indexOf(state.tag)>=0||(state.tag==='src:gap'&&e.source==='gap')||(state.tag==='src:850'&&e.source==='basic-850');});
+  if(state.tag===NOLEVEL) arr=arr.filter(function(e){return !hasLevel(e);});
+  else if(state.tag) arr=arr.filter(function(e){return (e.tags||[]).indexOf(state.tag)>=0||(state.tag==='src:gap'&&e.source==='gap')||(state.tag==='src:850'&&e.source==='basic-850');});
   if(state.q) arr=arr.filter(function(e){return matches(e,state.q.trim());});
   return arr;
 }
@@ -306,6 +318,12 @@ function tagChips(){
   var h='', list=[];
   if(state.tab===CAND){
     list=[['src:850','Basic English 850 的字'],['src:gap','定義時缺的字（不在 850 裡）']];
+  } else if(state.tab===ALL&&!state.usedBy){
+    LEVELS.forEach(function(id){
+      var t=data.tags[id];
+      list.push([id,t?t.zh:id]);
+    });
+    list.push([NOLEVEL,'沒有程度標籤']);
   } else if(!state.usedBy){
     var L=Number(state.tab);
     Object.keys(data.tags).forEach(function(id){
@@ -372,6 +390,8 @@ function render(){
     info='這些字還沒決定：太基本（可能要放進第0層），或沒辦法只用核心字好好解釋。你可以決定每個字要放哪裡。';
   } else if(state.tab===STAR&&!state.usedBy){
     info='⭐ 我的字：你加 ⭐ 想繼續學的字（另外存，和記憶盒子無關）。';
+  } else if(state.tab===ALL&&!state.usedBy){
+    info='全部已分層的字。點程度標籤，可以一次看完同一程度、跨各層的字。';
   } else if(state.usedBy){
     info='定義裡用到「'+state.usedBy+'」的字：';
   } else {
