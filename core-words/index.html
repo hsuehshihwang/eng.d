@@ -18,7 +18,8 @@ a{color:inherit}
 .top{position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
 .top a.home{color:#fff;text-decoration:none;font-weight:600;padding:8px 12px;border:1px solid rgba(255,255,255,.55);border-radius:999px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
 .top a.home:hover{background:rgba(255,255,255,.15)}
-.top a.cards{margin-left:auto;background:#fff;color:var(--brand);text-decoration:none;font-weight:700;padding:8px 14px;border-radius:999px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.top a.cards{background:#fff;color:var(--brand);text-decoration:none;font-weight:700;padding:8px 14px;border-radius:999px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.top a.cards[href="describe.html"]{margin-left:auto}
 .top a.cards:hover{background:#e7f3ef}
 .top h1{font-size:17px;margin:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
 main{max-width:1180px;margin:0 auto;padding:16px}
@@ -83,7 +84,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 12px}
 @media (max-width:520px){
   main{padding:12px}
   .top h1{font-size:15px}
-  .top a.cards{flex:1 1 100%;justify-content:center;margin-left:0}
+  .top a.cards{flex:1 1 calc(50% - 8px);justify-content:center;margin-left:0}
   .word{font-size:20px}
   .grid{grid-template-columns:1fr}
   .stat b{font-size:22px}
@@ -94,6 +95,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 12px}
 <header class="top">
   <a class="home" href="../">回首頁</a>
   <h1>核心單字分層</h1>
+  <a class="cards" href="describe.html">描述的字</a>
   <a class="cards" href="flashcards.html">🃏 單字卡複習</a>
 </header>
 <main>
