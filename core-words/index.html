@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f6f5c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="核心單字">
 <title>核心單字分層 · eng.d</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
 :root{
   --bg:#f5f7fa; --card:#fff; --ink:#1d2733; --muted:#66727f; --line:#dde3ea; --brand:#1f6f5c;
@@ -493,5 +501,6 @@ function speakSentence(text){
 load();
 })();
 </script>
+<script src="pwa.js"></script>
 </body>
 </html>
