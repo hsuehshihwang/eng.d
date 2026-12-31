@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var CACHE = "engd-core-words-v1";
+  var CACHE = "engd-core-words-v2";
 
   function standaloneApp() {
     return window.matchMedia("(display-mode: standalone)").matches

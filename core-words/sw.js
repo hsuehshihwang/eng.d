@@ -2,7 +2,7 @@
    Cache names use the engd-core-words- prefix. Bump CACHE on future changes.
    Activate deletes only old caches with that prefix, never abplayer caches. */
 var CACHE_PREFIX = "engd-core-words-";
-var CACHE = "engd-core-words-v1";
+var CACHE = "engd-core-words-v2";
 var PRECACHE = [
   "./",
   "./index.html",
