@@ -34,6 +34,9 @@ main{max-width:980px;margin:0 auto;padding:16px}
 .tab{flex:1 1 0;min-height:48px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
 .tab.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .cat{margin:18px 0 8px;font-size:15px;font-weight:800;color:var(--brand)}
+.catbar{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin:0 0 8px;-webkit-overflow-scrolling:touch}
+.catbar .chip{flex:0 0 auto;font-weight:700}
+.catbar .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px}
 .card h2{margin:0;font-size:1.2rem}
 .card .sub{margin:2px 0 8px;color:var(--muted);font-size:14px}
@@ -114,12 +117,16 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 12px}
   </div>
   <div id="loadErr" class="err hide"></div>
 
+  <div class="catbar" id="catBar" aria-label="類別"></div>
   <section id="study"></section>
 
   <section id="practiceSetup" class="hide">
     <div class="panel">
       <h2>這一回合</h2>
-      <label class="f">哪一組
+      <label class="f">哪一類
+        <select id="catSel"></select>
+      </label>
+      <label class="f" style="margin-top:10px">哪一組
         <select id="groupSel"></select>
       </label>
       <div class="modes" style="margin-top:12px" id="modeBox">
@@ -170,7 +177,7 @@ var WKEY='engd-describe:wrong';
 var GKEY='engd-describe:groups';
 var ROUND=10;
 var groups=[], byId={}, layers=null, byWord={}, layerNames={};
-var view='study', openWord=null, openGroup=null;
+var view='study', openWord=null, openGroup=null, studyCat='all';
 var round=null;
 
 function $(id){return document.getElementById(id);}
@@ -263,8 +270,10 @@ function setView(v){
     $('practiceSetup').classList.add('hide');
     $('round').classList.add('hide');
     $('summary').classList.add('hide');
+    $('catBar').classList.remove('hide');
     renderStudy();
   }else{
+    $('catBar').classList.add('hide');
     if(round&&!round.done){
       $('practiceSetup').classList.add('hide');
       $('summary').classList.add('hide');
@@ -293,12 +302,30 @@ function detailHtml(g, item){
     '</div>';
 }
 
+function categories(){
+  var out=[], seen={};
+  groups.forEach(function(g){
+    if(seen[g.category]) return;
+    seen[g.category]=1;
+    out.push({id:g.category, zh:g.category_zh||g.category});
+  });
+  return out;
+}
+function paintCatBar(){
+  var h='<button type="button" class="chip'+(studyCat==='all'?' on':'')+'" data-cat="all">全部</button>';
+  categories().forEach(function(c){
+    h+='<button type="button" class="chip'+(studyCat===c.id?' on':'')+'" data-cat="'+esc(c.id)+'">'+esc(c.zh)+'</button>';
+  });
+  $('catBar').innerHTML=h;
+}
 function renderStudy(){
+  paintCatBar();
   var html='', lastCat='';
   groups.forEach(function(g){
+    if(studyCat!=='all' && g.category!==studyCat) return;
     if(g.category!==lastCat){
       lastCat=g.category;
-      html+='<h2 class="cat">'+esc(g.category_zh||g.category)+' · '+esc(g.category)+'</h2>';
+      html+='<h2 class="cat" id="cat-'+esc(g.category.replace(/[^A-Za-z0-9]+/g,'-'))+'">'+esc(g.category_zh||g.category)+' · '+esc(g.category)+'</h2>';
     }
     html+='<article class="card" id="g-'+esc(g.id)+'">';
     html+='<h2>'+esc(g.anchor)+' · '+esc(g.title_zh)+'</h2>';
@@ -333,9 +360,18 @@ function renderStudy(){
 }
 
 function fillSetup(){
-  var sel=$('groupSel');
+  var cat=$('catSel');
+  cat.innerHTML='<option value="all">全部</option>';
+  categories().forEach(function(c){
+    cat.innerHTML+='<option value="'+esc(c.id)+'">'+esc(c.zh)+' · '+esc(c.id)+'</option>';
+  });
+  fillGroupSel();
+}
+function fillGroupSel(){
+  var sel=$('groupSel'), cat=$('catSel').value;
   sel.innerHTML='<option value="all">全部</option>';
   groups.forEach(function(g){
+    if(cat!=='all' && g.category!==cat) return;
     sel.innerHTML+='<option value="'+esc(g.id)+'">'+esc(g.anchor)+' · '+esc(g.title_zh)+'</option>';
   });
 }
@@ -352,9 +388,10 @@ function paintProgressHint(){
 }
 
 function selectedGroups(){
-  var id=$('groupSel').value;
-  if(id==='all') return groups.slice();
-  return byId[id]?[byId[id]]:[];
+  var id=$('groupSel').value, cat=$('catSel').value;
+  var list=groups.filter(function(g){return cat==='all'||g.category===cat;});
+  if(id==='all') return list;
+  return byId[id]&&(cat==='all'||byId[id].category===cat)?[byId[id]]:[];
 }
 function selectedMode(){
   var el=document.querySelector('input[name="pmode"]:checked');
@@ -388,14 +425,14 @@ function weightedPick(list, weightFn){
 function scaleWindow(g){
   var s=g.scale||[];
   if(s.length<=6) return s.slice();
-  var n=4+Math.floor(Math.random()*3);
+  var n=Math.min(s.length, 4+Math.floor(Math.random()*3));
   if(n>s.length) n=s.length;
   var start=Math.floor(Math.random()*(s.length-n+1));
   return s.slice(start, start+n);
 }
 
 function makeOrderQ(gs){
-  var pool=gs.filter(function(g){return (g.scale||[]).length>=4;});
+  var pool=gs.filter(function(g){return (g.scale||[]).length>=3;});
   if(!pool.length) return null;
   var g=weightedPick(pool, function(gr){
     var n=0; (gr.scale||[]).forEach(function(it){n+=weightWord(it.word)-1;}); return 1+n;
@@ -604,6 +641,13 @@ function bind(){
   document.addEventListener('click', function(ev){
     var tab=ev.target.closest('.tab[data-view]');
     if(tab){setView(tab.getAttribute('data-view')); return;}
+    var catBtn=ev.target.closest('#catBar .chip[data-cat]');
+    if(catBtn){
+      studyCat=catBtn.getAttribute('data-cat')||'all';
+      openGroup=null; openWord=null;
+      renderStudy();
+      return;
+    }
     var chip=ev.target.closest('.chip[data-w]');
     if(chip && view==='study'){
       var gid=chip.getAttribute('data-g'), w=chip.getAttribute('data-w');
@@ -640,6 +684,7 @@ function bind(){
       gradeChoice(opt.getAttribute('data-opt'));
     }
   });
+  $('catSel').addEventListener('change', fillGroupSel);
   $('startBtn').addEventListener('click', startRound);
   $('checkBtn').addEventListener('click', gradeOrder);
   $('nextBtn').addEventListener('click', showQuestion);

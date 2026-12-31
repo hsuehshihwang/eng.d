@@ -1,9 +1,436 @@
 {
   "meta": {
     "title": "描述的字：錨點尺",
-    "about": "Each group has an anchor word the learner already knows. New words sit on a scale from one end to the other, plus opposite pairs."
+    "about": "Each group has an anchor word the learner already knows. New words sit on a scale from one end to the other, plus opposite pairs. Groups cover everyday life: looks, senses, things, people, judging, time, food, weather, home, clothes, and places."
   },
   "groups": [
+    {
+      "id": "big",
+      "anchor": "big",
+      "category": "Looks/Size",
+      "category_zh": "樣子／大小",
+      "title_zh": "極小到巨大",
+      "scale_ends_zh": "極小 → 巨大",
+      "note_zh": "先想 big（大的）。tiny 比 small 更小。huge 和 enormous 都比 big 更大。medium 是不大不小。giant 和 vast 也是很大；vast 常用在很大的地方。",
+      "scale": [
+        {
+          "word": "tiny",
+          "zh": "極小的",
+          "explain": "Tiny means very, very small. An ant is tiny.",
+          "example": "A tiny ant is on the leaf."
+        },
+        {
+          "word": "small",
+          "zh": "小的",
+          "explain": "Small means not big. A mouse is small.",
+          "example": "The mouse is small."
+        },
+        {
+          "word": "big",
+          "zh": "大的",
+          "explain": "Big means not small. A dog is bigger than a mouse.",
+          "example": "They have a big dog."
+        },
+        {
+          "word": "large",
+          "zh": "大的",
+          "explain": "Large means big. People often use large for rooms, bags, and sizes.",
+          "example": "We need a large room."
+        },
+        {
+          "word": "huge",
+          "zh": "巨大的",
+          "explain": "Huge means very big. An elephant is huge.",
+          "example": "The elephant is huge."
+        },
+        {
+          "word": "enormous",
+          "zh": "非常巨大的",
+          "explain": "Enormous means extremely big, even bigger than huge in this list.",
+          "example": "The enormous whale was longer than our boat."
+        }
+      ],
+      "related": [
+        {
+          "word": "medium",
+          "zh": "中等的",
+          "explain": "Medium means not big and not small.",
+          "example": "I want a medium bag."
+        },
+        {
+          "word": "giant",
+          "zh": "巨大的",
+          "explain": "Giant means very, very big.",
+          "example": "They saw a giant tree."
+        },
+        {
+          "word": "vast",
+          "zh": "廣大的",
+          "explain": "Vast means very big, like a large area of land.",
+          "example": "The desert is vast."
+        },
+        {
+          "word": "immense",
+          "zh": "巨大的",
+          "explain": "Immense means extremely big.",
+          "example": "The immense hall can hold many people."
+        },
+        {
+          "word": "little",
+          "zh": "小的",
+          "explain": "Little means small.",
+          "example": "The little bird is in the tree."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "tiny",
+          "b": "enormous"
+        },
+        {
+          "a": "small",
+          "b": "big"
+        },
+        {
+          "a": "small",
+          "b": "large"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "I can hardly see it. A ___ insect is on the leaf.",
+          "answer": "tiny",
+          "distractors": [
+            "small",
+            "huge"
+          ]
+        },
+        {
+          "sentence": "This shirt is too ___. I need a bigger one.",
+          "answer": "small",
+          "distractors": [
+            "big",
+            "huge"
+          ]
+        },
+        {
+          "sentence": "The ___ whale was longer than our boat. It was the biggest animal we saw.",
+          "answer": "enormous",
+          "distractors": [
+            "tiny",
+            "small"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wide",
+      "anchor": "wide",
+      "category": "Looks/Width",
+      "category_zh": "樣子／寬窄",
+      "title_zh": "窄的到寬的",
+      "scale_ends_zh": "窄 → 寬",
+      "note_zh": "先想 wide（寬的）。narrow 是窄。broad 也是寬，常用在路和河。",
+      "scale": [
+        {
+          "word": "very narrow",
+          "zh": "非常窄的",
+          "explain": "Very narrow means much more narrow than narrow.",
+          "example": "The very narrow path is hard for a bike."
+        },
+        {
+          "word": "narrow",
+          "zh": "窄的",
+          "explain": "Narrow means not wide.",
+          "example": "The street is narrow."
+        },
+        {
+          "word": "wide",
+          "zh": "寬的",
+          "explain": "Wide means far from one side to the other.",
+          "example": "The river is wide."
+        },
+        {
+          "word": "very wide",
+          "zh": "非常寬的",
+          "explain": "Very wide means much wider than wide.",
+          "example": "The very wide road has four lines for cars."
+        }
+      ],
+      "related": [
+        {
+          "word": "broad",
+          "zh": "寬闊的",
+          "explain": "Broad means wide.",
+          "example": "They walked on a broad road."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "narrow",
+          "b": "wide"
+        },
+        {
+          "a": "very narrow",
+          "b": "very wide"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "Two cars cannot pass. The street is too ___.",
+          "answer": "narrow",
+          "distractors": [
+            "wide",
+            "very wide"
+          ]
+        },
+        {
+          "sentence": "The river is ___. You need a boat to go to the other side.",
+          "answer": "wide",
+          "distractors": [
+            "narrow",
+            "very narrow"
+          ]
+        },
+        {
+          "sentence": "This shelf is ___. Only one book can stand on it.",
+          "answer": "narrow",
+          "distractors": [
+            "wide",
+            "very wide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thick",
+      "anchor": "thick",
+      "category": "Looks/Thickness",
+      "category_zh": "樣子／厚薄",
+      "title_zh": "薄的到厚的",
+      "scale_ends_zh": "薄 → 厚",
+      "note_zh": "說紙、書、衣服的厚薄，用 thin 和 thick。thin 也可以說人瘦，那是另一組。",
+      "scale": [
+        {
+          "word": "very thin",
+          "zh": "非常薄的",
+          "explain": "Very thin means much thinner than thin.",
+          "example": "This very thin paper tears easily."
+        },
+        {
+          "word": "thin",
+          "zh": "薄的",
+          "explain": "Thin means not thick.",
+          "example": "This paper is thin."
+        },
+        {
+          "word": "thick",
+          "zh": "厚的",
+          "explain": "Thick means not thin, like a thick book.",
+          "example": "This is a thick book."
+        },
+        {
+          "word": "very thick",
+          "zh": "非常厚的",
+          "explain": "Very thick means much thicker than thick.",
+          "example": "The very thick wall keeps the room warm."
+        }
+      ],
+      "related": [],
+      "opposites": [
+        {
+          "a": "thin",
+          "b": "thick"
+        },
+        {
+          "a": "very thin",
+          "b": "very thick"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "This paper is ___. I can see the words on the other side.",
+          "answer": "thin",
+          "distractors": [
+            "thick",
+            "very thick"
+          ]
+        },
+        {
+          "sentence": "I need a ___ coat. The thin one is not warm enough.",
+          "answer": "thick",
+          "distractors": [
+            "thin",
+            "very thin"
+          ]
+        },
+        {
+          "sentence": "The ice on the lake is ___. Do not walk on it.",
+          "answer": "thin",
+          "distractors": [
+            "thick",
+            "very thick"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tall",
+      "anchor": "tall",
+      "category": "Looks/Height",
+      "category_zh": "樣子／高矮",
+      "title_zh": "矮的到高的",
+      "scale_ends_zh": "矮 → 高",
+      "note_zh": "說人和樹的高矮，用 short 和 tall。說山、牆、樓的高低，用 low 和 high，放在旁邊。",
+      "scale": [
+        {
+          "word": "very short",
+          "zh": "非常矮的",
+          "explain": "Very short means much shorter than short.",
+          "example": "The very short boy cannot reach the shelf."
+        },
+        {
+          "word": "short",
+          "zh": "矮的、短的",
+          "explain": "Short can mean not tall.",
+          "example": "My brother is short."
+        },
+        {
+          "word": "tall",
+          "zh": "高的",
+          "explain": "Tall means high, for people and trees.",
+          "example": "The tree is tall."
+        },
+        {
+          "word": "very tall",
+          "zh": "非常高的",
+          "explain": "Very tall means much taller than tall.",
+          "example": "The very tall man can touch the top of the door."
+        }
+      ],
+      "related": [
+        {
+          "word": "low",
+          "zh": "低的",
+          "explain": "Low means not high. A low wall is easy to climb.",
+          "example": "The wall is low."
+        },
+        {
+          "word": "high",
+          "zh": "高的",
+          "explain": "High means far up. A high mountain is hard to climb.",
+          "example": "The mountain is high."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "short",
+          "b": "tall"
+        },
+        {
+          "a": "low",
+          "b": "high"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "My brother is ___. He cannot reach the top shelf.",
+          "answer": "short",
+          "distractors": [
+            "tall",
+            "very tall"
+          ]
+        },
+        {
+          "sentence": "The tree is ___. Birds live near the top.",
+          "answer": "tall",
+          "distractors": [
+            "short",
+            "very short"
+          ]
+        },
+        {
+          "sentence": "The basketball player is ___. He is much taller than tall.",
+          "answer": "very tall",
+          "distractors": [
+            "short",
+            "very short"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deep",
+      "anchor": "deep",
+      "category": "Looks/Depth",
+      "category_zh": "樣子／深淺",
+      "title_zh": "淺的到深的",
+      "scale_ends_zh": "淺 → 深",
+      "note_zh": "先想 deep（深的）。shallow 是淺，水不深，可以站。",
+      "scale": [
+        {
+          "word": "very shallow",
+          "zh": "非常淺的",
+          "explain": "Very shallow water is only a little deep.",
+          "example": "The very shallow pool is good for small children."
+        },
+        {
+          "word": "shallow",
+          "zh": "淺的",
+          "explain": "Shallow means not deep.",
+          "example": "The water is shallow."
+        },
+        {
+          "word": "deep",
+          "zh": "深的",
+          "explain": "Deep means far down.",
+          "example": "The lake is deep."
+        },
+        {
+          "word": "very deep",
+          "zh": "非常深的",
+          "explain": "Very deep means much deeper than deep.",
+          "example": "The very deep hole is dangerous."
+        }
+      ],
+      "related": [],
+      "opposites": [
+        {
+          "a": "shallow",
+          "b": "deep"
+        },
+        {
+          "a": "very shallow",
+          "b": "very deep"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "Small children can stand here. The water is ___.",
+          "answer": "shallow",
+          "distractors": [
+            "deep",
+            "very deep"
+          ]
+        },
+        {
+          "sentence": "Do not jump. The lake is ___.",
+          "answer": "deep",
+          "distractors": [
+            "shallow",
+            "very shallow"
+          ]
+        },
+        {
+          "sentence": "The hole is ___. You cannot see the bottom.",
+          "answer": "very deep",
+          "distractors": [
+            "shallow",
+            "very shallow"
+          ]
+        }
+      ]
+    },
     {
       "id": "flat",
       "anchor": "flat",
@@ -44,167 +471,290 @@
           "zh": "坡度小的",
           "explain": "A gentle hill goes up only a little. It is not steep.",
           "example": "We walked up a gentle hill."
+        },
+        {
+          "word": "sheer",
+          "zh": "陡峭的",
+          "explain": "Sheer means very steep, almost vertical.",
+          "example": "The sheer cliff is dangerous."
+        },
+        {
+          "word": "straight",
+          "zh": "直的",
+          "explain": "Straight means not curved.",
+          "example": "Draw a straight line."
+        },
+        {
+          "word": "curved",
+          "zh": "彎曲的",
+          "explain": "Curved means not straight.",
+          "example": "The curved road goes around the hill."
+        },
+        {
+          "word": "bent",
+          "zh": "彎曲的",
+          "explain": "Bent means not straight now.",
+          "example": "The bent spoon is hard to use."
         }
       ],
       "opposites": [
-        {"a": "flat", "b": "vertical"},
-        {"a": "gentle", "b": "steep"}
+        {
+          "a": "flat",
+          "b": "vertical"
+        },
+        {
+          "a": "gentle",
+          "b": "steep"
+        }
       ],
       "practice": [
         {
           "sentence": "You can put a cup on this table because the top is ___.",
           "answer": "flat",
-          "distractors": ["steep", "vertical"]
+          "distractors": [
+            "steep",
+            "vertical"
+          ]
         },
         {
           "sentence": "This mountain road is very ___. The car must go slowly, and walking up is hard.",
           "answer": "steep",
-          "distractors": ["flat", "sloped"]
+          "distractors": [
+            "flat",
+            "sloped"
+          ]
         },
         {
           "sentence": "The wall is ___. It goes straight up, like the side of a box.",
           "answer": "vertical",
-          "distractors": ["flat", "sloped"]
+          "distractors": [
+            "flat",
+            "sloped"
+          ]
         }
       ]
     },
     {
-      "id": "big",
-      "anchor": "big",
-      "category": "Looks/Size",
-      "category_zh": "樣子／大小",
-      "title_zh": "極小到巨大",
-      "scale_ends_zh": "極小 → 巨大",
-      "note_zh": "先想 big（大的）。tiny 比 small 更小。huge 和 enormous 都比 big 更大；enormous 是這條尺上最大的。large 和 big 很接近，large 比較常用在比較正式的說法。",
+      "id": "bright",
+      "anchor": "bright",
+      "category": "Looks/Color",
+      "category_zh": "樣子／顏色與光線",
+      "title_zh": "暗的到刺眼的",
+      "scale_ends_zh": "暗 → 刺眼",
+      "note_zh": "先想 bright（明亮的）。dark 是暗。dim 是有一點光、不夠亮。dazzling 是亮到眼睛不舒服。pale 是顏色淡，放在旁邊。",
       "scale": [
         {
-          "word": "tiny",
-          "zh": "極小的",
-          "explain": "Tiny means very, very small. An ant is tiny.",
-          "example": "A tiny ant is on the leaf."
+          "word": "dark",
+          "zh": "暗的",
+          "explain": "Dark means there is little or no light.",
+          "example": "The room is dark."
         },
         {
-          "word": "small",
-          "zh": "小的",
-          "explain": "Small means not big. A mouse is small.",
-          "example": "The mouse is small."
+          "word": "dim",
+          "zh": "昏暗的",
+          "explain": "Dim means there is some light, but not much.",
+          "example": "The dim lamp is not enough for reading."
         },
         {
-          "word": "big",
-          "zh": "大的",
-          "explain": "Big means not small. A dog is bigger than a mouse.",
-          "example": "They have a big dog."
+          "word": "bright",
+          "zh": "明亮的",
+          "explain": "Bright means there is a lot of light.",
+          "example": "The kitchen is bright."
         },
         {
-          "word": "large",
-          "zh": "大的",
-          "explain": "Large means big. People often use large for rooms, bags, and sizes.",
-          "example": "We need a large room."
-        },
-        {
-          "word": "huge",
-          "zh": "巨大的",
-          "explain": "Huge means very big. An elephant is huge.",
-          "example": "The elephant is huge."
-        },
-        {
-          "word": "enormous",
-          "zh": "非常巨大的",
-          "explain": "Enormous means extremely big, even bigger than huge in this list.",
-          "example": "The enormous whale was longer than our boat."
-        }
-      ],
-      "related": [],
-      "opposites": [
-        {"a": "tiny", "b": "enormous"},
-        {"a": "small", "b": "big"},
-        {"a": "small", "b": "large"}
-      ],
-      "practice": [
-        {
-          "sentence": "I can hardly see it. A ___ insect is on the leaf.",
-          "answer": "tiny",
-          "distractors": ["small", "huge"]
-        },
-        {
-          "sentence": "This shirt is too ___. I need a bigger one.",
-          "answer": "small",
-          "distractors": ["big", "huge"]
-        },
-        {
-          "sentence": "The ___ whale was longer than our boat. It was the biggest animal we saw.",
-          "answer": "enormous",
-          "distractors": ["tiny", "small"]
-        }
-      ]
-    },
-    {
-      "id": "old",
-      "anchor": "old",
-      "category": "Things/Condition",
-      "category_zh": "東西／狀況",
-      "title_zh": "新的到古代的",
-      "scale_ends_zh": "新 → 古代",
-      "note_zh": "這條尺是給東西用的：new → used → old → worn → ancient。說人年紀大，用 old 或 elderly，不用 ancient。worn 是用久了、看起來舊了。",
-      "scale": [
-        {
-          "word": "new",
-          "zh": "新的",
-          "explain": "New means you just got it, or it was just made.",
-          "example": "These shoes are new."
-        },
-        {
-          "word": "used",
-          "zh": "用過的、二手的",
-          "explain": "Used means not new. Someone had it before.",
-          "example": "I bought a used bike."
-        },
-        {
-          "word": "old",
-          "zh": "舊的",
-          "explain": "Old means it has been there for a long time. It is not new.",
-          "example": "This is an old book."
-        },
-        {
-          "word": "worn",
-          "zh": "用舊的、磨損的",
-          "explain": "Worn means old from a lot of use. It looks tired.",
-          "example": "My worn shoes have holes."
-        },
-        {
-          "word": "ancient",
-          "zh": "古代的",
-          "explain": "Ancient means from a very, very long time ago, like 1000 years.",
-          "example": "We saw an ancient city."
+          "word": "dazzling",
+          "zh": "刺眼的、耀眼的",
+          "explain": "Dazzling means so bright that your eyes hurt.",
+          "example": "The dazzling sun made me close my eyes."
         }
       ],
       "related": [
         {
-          "word": "elderly",
-          "zh": "年長的（人）",
-          "explain": "Elderly is for people, not things. An elderly man is old.",
-          "example": "Please help the elderly man."
+          "word": "pale",
+          "zh": "淡的、蒼白的",
+          "explain": "Pale means the color is light, not strong.",
+          "example": "She wore a pale blue shirt."
+        },
+        {
+          "word": "shiny",
+          "zh": "閃亮的",
+          "explain": "Shiny means it sends back light.",
+          "example": "The shiny car looks new."
+        },
+        {
+          "word": "light",
+          "zh": "淺色的",
+          "explain": "Light can mean the color is not dark.",
+          "example": "I like a light green bag."
+        },
+        {
+          "word": "colorful",
+          "zh": "色彩繽紛的",
+          "explain": "Colorful means it has many colors.",
+          "example": "The colorful kite is easy to see."
+        },
+        {
+          "word": "golden",
+          "zh": "金色的",
+          "explain": "Golden means the color of gold.",
+          "example": "The golden light came at sunset."
         }
       ],
       "opposites": [
-        {"a": "new", "b": "old"},
-        {"a": "new", "b": "ancient"}
+        {
+          "a": "dark",
+          "b": "bright"
+        },
+        {
+          "a": "dim",
+          "b": "dazzling"
+        }
       ],
       "practice": [
         {
-          "sentence": "These shoes are ___. I bought them today, and no one has worn them.",
-          "answer": "new",
-          "distractors": ["used", "old"]
+          "sentence": "I cannot see my book. The room is ___.",
+          "answer": "dark",
+          "distractors": [
+            "bright",
+            "dazzling"
+          ]
         },
         {
-          "sentence": "I bought a ___ bike. It is not new, because another boy had it last year.",
-          "answer": "used",
-          "distractors": ["new", "ancient"]
+          "sentence": "The lamp is ___. There is some light, but I still cannot read well.",
+          "answer": "dim",
+          "distractors": [
+            "dark",
+            "dazzling"
+          ]
         },
         {
-          "sentence": "The ___ city has buildings from 2000 years ago.",
-          "answer": "ancient",
-          "distractors": ["new", "used"]
+          "sentence": "The sun is ___. I must close my eyes.",
+          "answer": "dazzling",
+          "distractors": [
+            "dim",
+            "dark"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beautiful",
+      "anchor": "beautiful",
+      "category": "Looks/Appearance",
+      "category_zh": "樣子／外表",
+      "title_zh": "醜的到非常漂亮的",
+      "scale_ends_zh": "醜 → 非常漂亮",
+      "note_zh": "先想 beautiful（美麗的）。ugly 是醜。pretty 是漂亮。gorgeous 和 stunning 是非常漂亮。handsome 多用來形容男生，放在旁邊。",
+      "scale": [
+        {
+          "word": "ugly",
+          "zh": "醜的",
+          "explain": "Ugly means not nice to look at.",
+          "example": "The old bag is ugly."
+        },
+        {
+          "word": "plain",
+          "zh": "樸素的",
+          "explain": "Plain means simple, not pretty and not ugly.",
+          "example": "She wore a plain white shirt."
+        },
+        {
+          "word": "pretty",
+          "zh": "漂亮的",
+          "explain": "Pretty means nice to look at.",
+          "example": "The garden is pretty."
+        },
+        {
+          "word": "beautiful",
+          "zh": "美麗的",
+          "explain": "Beautiful means very nice to look at.",
+          "example": "The lake is beautiful."
+        },
+        {
+          "word": "gorgeous",
+          "zh": "非常漂亮的",
+          "explain": "Gorgeous means extremely beautiful.",
+          "example": "The sunset was gorgeous."
+        }
+      ],
+      "related": [
+        {
+          "word": "handsome",
+          "zh": "英俊的",
+          "explain": "Handsome means good-looking, often for a man.",
+          "example": "The handsome man smiled."
+        },
+        {
+          "word": "attractive",
+          "zh": "有吸引力的",
+          "explain": "Attractive means people like to look at it or at the person.",
+          "example": "The shop window is attractive."
+        },
+        {
+          "word": "stunning",
+          "zh": "極美的",
+          "explain": "Stunning means so beautiful that people stop and look.",
+          "example": "The stunning view was from the hill."
+        },
+        {
+          "word": "lovely",
+          "zh": "可愛的、很好的",
+          "explain": "Lovely means beautiful or very nice.",
+          "example": "What a lovely day."
+        },
+        {
+          "word": "cute",
+          "zh": "可愛的",
+          "explain": "Cute means pretty in a small, nice way.",
+          "example": "The cute puppy is asleep."
+        },
+        {
+          "word": "elegant",
+          "zh": "優雅的",
+          "explain": "Elegant means beautiful in a fine, simple way.",
+          "example": "The elegant dress is for the party."
+        },
+        {
+          "word": "charming",
+          "zh": "迷人的",
+          "explain": "Charming means pleasant and attractive.",
+          "example": "The charming village has small shops."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "ugly",
+          "b": "beautiful"
+        },
+        {
+          "a": "ugly",
+          "b": "gorgeous"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "Nobody wants that ___ old bag. It is not nice to look at.",
+          "answer": "ugly",
+          "distractors": [
+            "pretty",
+            "beautiful"
+          ]
+        },
+        {
+          "sentence": "The garden is ___. The flowers look nice.",
+          "answer": "pretty",
+          "distractors": [
+            "ugly",
+            "plain"
+          ]
+        },
+        {
+          "sentence": "The sunset was ___. Everyone stopped to look. It was extremely beautiful.",
+          "answer": "gorgeous",
+          "distractors": [
+            "ugly",
+            "plain"
+          ]
         }
       ]
     },
@@ -254,84 +804,155 @@
           "example": "The water is boiling."
         }
       ],
-      "related": [],
+      "related": [
+        {
+          "word": "icy",
+          "zh": "結冰的",
+          "explain": "Icy means as cold as ice.",
+          "example": "The road is icy."
+        },
+        {
+          "word": "mild",
+          "zh": "溫和的",
+          "explain": "Mild weather is not hot and not cold.",
+          "example": "It is a mild day."
+        },
+        {
+          "word": "frozen",
+          "zh": "結冰的、冷凍的",
+          "explain": "Frozen means it has become ice, or it is kept very cold.",
+          "example": "The frozen peas are in the bag."
+        }
+      ],
       "opposites": [
-        {"a": "freezing", "b": "boiling"},
-        {"a": "cold", "b": "hot"},
-        {"a": "cool", "b": "warm"}
+        {
+          "a": "freezing",
+          "b": "boiling"
+        },
+        {
+          "a": "cold",
+          "b": "hot"
+        },
+        {
+          "a": "cool",
+          "b": "warm"
+        }
       ],
       "practice": [
         {
           "sentence": "There is ice on the lake. The water is ___.",
           "answer": "freezing",
-          "distractors": ["cool", "warm"]
+          "distractors": [
+            "cool",
+            "warm"
+          ]
         },
         {
           "sentence": "The bath water is ___. It feels nice, not hot and not cold.",
           "answer": "warm",
-          "distractors": ["freezing", "boiling"]
+          "distractors": [
+            "freezing",
+            "boiling"
+          ]
         },
         {
           "sentence": "You can see bubbles, and steam is coming up. The water is ___.",
           "answer": "boiling",
-          "distractors": ["cool", "warm"]
+          "distractors": [
+            "cool",
+            "warm"
+          ]
         }
       ]
     },
     {
-      "id": "wet",
-      "anchor": "wet",
+      "id": "texture",
+      "anchor": "smooth",
       "category": "Senses/Touch",
       "category_zh": "感覺／觸摸",
-      "title_zh": "乾的到濕透的",
-      "scale_ends_zh": "乾 → 濕透",
-      "note_zh": "先想 wet（濕的）。damp 是有一點濕。soaked 是濕透了，水會滴下來。dry 是完全沒有水。",
+      "title_zh": "粗糙到平滑",
+      "scale_ends_zh": "粗糙 → 平滑",
+      "note_zh": "先想 smooth（平滑的）。rough 是粗糙。sticky 是黏的，slippery 是滑的，這兩件事不在同一條尺上，放在旁邊。",
       "scale": [
         {
-          "word": "dry",
-          "zh": "乾的",
-          "explain": "Dry means there is no water on it.",
-          "example": "The towel is dry."
+          "word": "very rough",
+          "zh": "非常粗糙的",
+          "explain": "Very rough means much rougher than rough.",
+          "example": "The very rough rock hurt my hand."
         },
         {
-          "word": "damp",
-          "zh": "有點濕的",
-          "explain": "Damp means a little wet, not dry.",
-          "example": "The grass is damp."
+          "word": "rough",
+          "zh": "粗糙的",
+          "explain": "Rough means not smooth.",
+          "example": "The rough towel is old."
         },
         {
-          "word": "wet",
-          "zh": "濕的",
-          "explain": "Wet means there is water on it.",
-          "example": "My hair is wet."
+          "word": "smooth",
+          "zh": "平滑的",
+          "explain": "Smooth means not rough.",
+          "example": "The table is smooth."
         },
         {
-          "word": "soaked",
-          "zh": "濕透的",
-          "explain": "Soaked means very wet. Water can drip from it.",
-          "example": "My clothes are soaked."
+          "word": "very smooth",
+          "zh": "非常平滑的",
+          "explain": "Very smooth means much smoother than smooth.",
+          "example": "The very smooth glass has no marks."
         }
       ],
-      "related": [],
+      "related": [
+        {
+          "word": "sticky",
+          "zh": "黏的",
+          "explain": "Sticky means it holds on to your hand, like honey.",
+          "example": "The sticky sweet is on my fingers."
+        },
+        {
+          "word": "slippery",
+          "zh": "滑的",
+          "explain": "Slippery means you can fall because it is hard to hold or stand.",
+          "example": "The wet floor is slippery."
+        },
+        {
+          "word": "soft",
+          "zh": "軟的",
+          "explain": "Soft can also mean nice to touch.",
+          "example": "The soft cloth is nice on my face."
+        }
+      ],
       "opposites": [
-        {"a": "dry", "b": "wet"},
-        {"a": "dry", "b": "soaked"}
+        {
+          "a": "rough",
+          "b": "smooth"
+        },
+        {
+          "a": "very rough",
+          "b": "very smooth"
+        }
       ],
       "practice": [
         {
-          "sentence": "The towel is ___. There is no water on it.",
-          "answer": "dry",
-          "distractors": ["wet", "soaked"]
+          "sentence": "The old towel is ___. It is not nice on my face.",
+          "answer": "rough",
+          "distractors": [
+            "smooth",
+            "very smooth"
+          ]
         },
         {
-          "sentence": "The grass is ___. It is a little wet from the morning, but not very wet.",
-          "answer": "damp",
-          "distractors": ["dry", "soaked"]
+          "sentence": "The table is ___. My hand moves easily on it.",
+          "answer": "smooth",
+          "distractors": [
+            "rough",
+            "very rough"
+          ]
         },
         {
-          "sentence": "I walked in the rain with no coat. Now my clothes are ___. Water is dripping.",
-          "answer": "soaked",
-          "distractors": ["dry", "damp"]
+          "sentence": "The glass is ___. There are no marks, and it feels nicer than smooth.",
+          "answer": "very smooth",
+          "distractors": [
+            "rough",
+            "very rough"
+          ]
         }
       ]
     },
@@ -375,27 +996,1627 @@
           "zh": "易碎的",
           "explain": "Fragile means it can break easily. A glass cup is fragile.",
           "example": "This glass is fragile."
+        },
+        {
+          "word": "solid",
+          "zh": "堅固的",
+          "explain": "Solid means hard and strong, not easy to break.",
+          "example": "The solid table does not move."
+        },
+        {
+          "word": "delicate",
+          "zh": "脆弱的、精緻的",
+          "explain": "Delicate means it can break easily, or it is fine and light.",
+          "example": "The delicate glass needs care."
         }
       ],
       "opposites": [
-        {"a": "soft", "b": "hard"},
-        {"a": "soft", "b": "stiff"}
+        {
+          "a": "soft",
+          "b": "hard"
+        },
+        {
+          "a": "soft",
+          "b": "stiff"
+        }
       ],
       "practice": [
         {
           "sentence": "The pillow is ___. I can press it with my hand.",
           "answer": "soft",
-          "distractors": ["hard", "stiff"]
+          "distractors": [
+            "hard",
+            "stiff"
+          ]
         },
         {
           "sentence": "The rock is ___. I cannot press it.",
           "answer": "hard",
-          "distractors": ["soft", "firm"]
+          "distractors": [
+            "soft",
+            "firm"
+          ]
         },
         {
           "sentence": "After sitting all day, my neck is ___. I cannot turn it easily.",
           "answer": "stiff",
-          "distractors": ["soft", "firm"]
+          "distractors": [
+            "soft",
+            "firm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wet",
+      "anchor": "wet",
+      "category": "Senses/Touch",
+      "category_zh": "感覺／觸摸",
+      "title_zh": "乾的到濕透的",
+      "scale_ends_zh": "乾 → 濕透",
+      "note_zh": "先想 wet（濕的）。damp 是有一點濕。soaked 是濕透了，水會滴下來。dry 是完全沒有水。",
+      "scale": [
+        {
+          "word": "dry",
+          "zh": "乾的",
+          "explain": "Dry means there is no water on it.",
+          "example": "The towel is dry."
+        },
+        {
+          "word": "damp",
+          "zh": "有點濕的",
+          "explain": "Damp means a little wet, not dry.",
+          "example": "The grass is damp."
+        },
+        {
+          "word": "wet",
+          "zh": "濕的",
+          "explain": "Wet means there is water on it.",
+          "example": "My hair is wet."
+        },
+        {
+          "word": "soaked",
+          "zh": "濕透的",
+          "explain": "Soaked means very wet. Water can drip from it.",
+          "example": "My clothes are soaked."
+        }
+      ],
+      "related": [
+        {
+          "word": "humid",
+          "zh": "潮濕的",
+          "explain": "Humid air has a lot of water. It feels wet.",
+          "example": "The air is humid today."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "dry",
+          "b": "wet"
+        },
+        {
+          "a": "dry",
+          "b": "soaked"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "The towel is ___. There is no water on it.",
+          "answer": "dry",
+          "distractors": [
+            "wet",
+            "soaked"
+          ]
+        },
+        {
+          "sentence": "The grass is ___. It is a little wet from the morning, but not very wet.",
+          "answer": "damp",
+          "distractors": [
+            "dry",
+            "soaked"
+          ]
+        },
+        {
+          "sentence": "I walked in the rain with no coat. Now my clothes are ___. Water is dripping.",
+          "answer": "soaked",
+          "distractors": [
+            "dry",
+            "damp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "taste",
+      "anchor": "delicious",
+      "category": "Senses/Taste",
+      "category_zh": "感覺／味道",
+      "title_zh": "難吃到美味",
+      "scale_ends_zh": "難吃 → 美味",
+      "note_zh": "先想 delicious（美味的）。這條尺說食物好不好吃。甜、酸、鹹、苦、辣是不同的味道，放在旁邊。bland 是味道淡、不夠味。",
+      "scale": [
+        {
+          "word": "awful",
+          "zh": "難吃的、糟糕的",
+          "explain": "Awful food tastes very bad.",
+          "example": "The awful soup went in the bin."
+        },
+        {
+          "word": "bland",
+          "zh": "味道淡的",
+          "explain": "Bland food has little taste.",
+          "example": "The rice is bland. Please add salt."
+        },
+        {
+          "word": "tasty",
+          "zh": "好吃的",
+          "explain": "Tasty means the food tastes good.",
+          "example": "The tasty noodles were hot."
+        },
+        {
+          "word": "delicious",
+          "zh": "美味的",
+          "explain": "Delicious means the food tastes very good.",
+          "example": "The delicious cake is for Dad."
+        }
+      ],
+      "related": [
+        {
+          "word": "sweet",
+          "zh": "甜的",
+          "explain": "Sweet means it tastes like sugar.",
+          "example": "The sweet orange is good."
+        },
+        {
+          "word": "sour",
+          "zh": "酸的",
+          "explain": "Sour means it tastes like a lemon.",
+          "example": "The sour lemon made my face change."
+        },
+        {
+          "word": "salty",
+          "zh": "鹹的",
+          "explain": "Salty means it has a lot of salt.",
+          "example": "The soup is too salty."
+        },
+        {
+          "word": "bitter",
+          "zh": "苦的",
+          "explain": "Bitter means it tastes like black coffee with no sugar.",
+          "example": "The bitter tea needs sugar."
+        },
+        {
+          "word": "spicy",
+          "zh": "辣的",
+          "explain": "Spicy means it tastes hot, like chili.",
+          "example": "The spicy noodles made me drink water."
+        },
+        {
+          "word": "fresh",
+          "zh": "新鮮的",
+          "explain": "Fresh food was made or picked not long ago.",
+          "example": "We bought fresh bread."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "awful",
+          "b": "delicious"
+        },
+        {
+          "a": "bland",
+          "b": "tasty"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "Please add salt. The rice is ___.",
+          "answer": "bland",
+          "distractors": [
+            "delicious",
+            "tasty"
+          ]
+        },
+        {
+          "sentence": "The cake is ___. Everyone wants another piece.",
+          "answer": "delicious",
+          "distractors": [
+            "awful",
+            "bland"
+          ]
+        },
+        {
+          "sentence": "Do not eat that soup. It tastes ___.",
+          "answer": "awful",
+          "distractors": [
+            "tasty",
+            "delicious"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spicy",
+      "anchor": "spicy",
+      "category": "Senses/Taste",
+      "category_zh": "感覺／味道",
+      "title_zh": "不辣到很辣",
+      "scale_ends_zh": "不辣 → 很辣",
+      "note_zh": "先想 spicy（辣的）。bland 在這裡是不辣、味道淡。mild 是只有一點辣。",
+      "scale": [
+        {
+          "word": "bland",
+          "zh": "不辣的、味道淡的",
+          "explain": "Bland food is not spicy.",
+          "example": "The bland soup is good for the child."
+        },
+        {
+          "word": "mild",
+          "zh": "微辣的、溫和的",
+          "explain": "Mild food is only a little spicy.",
+          "example": "I like mild curry."
+        },
+        {
+          "word": "spicy",
+          "zh": "辣的",
+          "explain": "Spicy means it tastes hot, like chili.",
+          "example": "The spicy noodles are red."
+        },
+        {
+          "word": "very spicy",
+          "zh": "非常辣的",
+          "explain": "Very spicy means much hotter than spicy.",
+          "example": "The very spicy sauce made him cry."
+        }
+      ],
+      "related": [],
+      "opposites": [
+        {
+          "a": "bland",
+          "b": "spicy"
+        },
+        {
+          "a": "mild",
+          "b": "very spicy"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "The child cannot eat chili. Please make the soup ___.",
+          "answer": "bland",
+          "distractors": [
+            "spicy",
+            "very spicy"
+          ]
+        },
+        {
+          "sentence": "I like curry, but only a little hot. Please make it ___.",
+          "answer": "mild",
+          "distractors": [
+            "bland",
+            "very spicy"
+          ]
+        },
+        {
+          "sentence": "The sauce is ___. He drank three cups of water.",
+          "answer": "very spicy",
+          "distractors": [
+            "bland",
+            "mild"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cook",
+      "anchor": "cooked",
+      "category": "Senses/Taste",
+      "category_zh": "感覺／味道",
+      "title_zh": "生的到煮熟的",
+      "scale_ends_zh": "生 → 熟",
+      "note_zh": "raw 是生的，還沒煮。cooked 是煮熟的。crispy 是脆的，juicy 是多汁的，放在旁邊。",
+      "scale": [
+        {
+          "word": "raw",
+          "zh": "生的",
+          "explain": "Raw food is not cooked.",
+          "example": "Do not eat raw chicken."
+        },
+        {
+          "word": "cooked",
+          "zh": "煮熟的",
+          "explain": "Cooked food is ready to eat after heat.",
+          "example": "The cooked rice is ready."
+        },
+        {
+          "word": "well cooked",
+          "zh": "煮得很熟的",
+          "explain": "Well cooked means cooked enough, not raw inside.",
+          "example": "The meat is well cooked."
+        },
+        {
+          "word": "overcooked",
+          "zh": "煮過頭的",
+          "explain": "Overcooked food stayed on the heat too long.",
+          "example": "The overcooked vegetables are too soft."
+        }
+      ],
+      "related": [
+        {
+          "word": "crispy",
+          "zh": "脆的",
+          "explain": "Crispy food breaks with a nice sound when you eat it.",
+          "example": "The crispy chips are good."
+        },
+        {
+          "word": "juicy",
+          "zh": "多汁的",
+          "explain": "Juicy fruit has a lot of juice.",
+          "example": "The juicy orange is sweet."
+        },
+        {
+          "word": "fresh",
+          "zh": "新鮮的",
+          "explain": "Fresh food is not old.",
+          "example": "Buy fresh fish today."
+        },
+        {
+          "word": "rotten",
+          "zh": "腐爛的",
+          "explain": "Rotten food is old and bad. Do not eat it.",
+          "example": "The rotten apple is brown."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "raw",
+          "b": "cooked"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "Do not eat the chicken. It is still ___.",
+          "answer": "raw",
+          "distractors": [
+            "cooked",
+            "overcooked"
+          ]
+        },
+        {
+          "sentence": "The rice is ___. You can eat it now.",
+          "answer": "cooked",
+          "distractors": [
+            "raw",
+            "overcooked"
+          ]
+        },
+        {
+          "sentence": "The vegetables stayed on the fire too long. They are ___.",
+          "answer": "overcooked",
+          "distractors": [
+            "raw",
+            "cooked"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "loud",
+      "anchor": "loud",
+      "category": "Senses/Sound",
+      "category_zh": "感覺／聲音",
+      "title_zh": "無聲到非常大聲",
+      "scale_ends_zh": "無聲 → 非常大聲",
+      "note_zh": "這條尺看聲音有多大：silent（沒有聲音）→ quiet（小聲）→ loud（大聲）→ very loud（非常大聲）。noisy 是「很吵、讓人不舒服」，不一定比 loud 更大，所以不放在這條尺上。",
+      "scale": [
+        {
+          "word": "silent",
+          "zh": "無聲的、寂靜的",
+          "explain": "Silent means there is no sound.",
+          "example": "The room was silent."
+        },
+        {
+          "word": "quiet",
+          "zh": "安靜的、小聲的",
+          "explain": "Quiet means there is only a little sound.",
+          "example": "Please be quiet."
+        },
+        {
+          "word": "loud",
+          "zh": "大聲的",
+          "explain": "Loud means the sound is strong. You can hear it easily.",
+          "example": "The music is loud."
+        },
+        {
+          "word": "very loud",
+          "zh": "非常大聲的",
+          "explain": "Very loud means the sound is so strong that it can hurt your ears.",
+          "example": "The plane is very loud."
+        }
+      ],
+      "related": [
+        {
+          "word": "noisy",
+          "zh": "吵鬧的",
+          "explain": "Noisy means there is a lot of sound, and it is often not nice.",
+          "example": "The street is noisy."
+        },
+        {
+          "word": "peaceful",
+          "zh": "平靜安靜的",
+          "explain": "A peaceful place is quiet and calm.",
+          "example": "The park is peaceful in the morning."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "silent",
+          "b": "loud"
+        },
+        {
+          "a": "quiet",
+          "b": "loud"
+        },
+        {
+          "a": "silent",
+          "b": "very loud"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "The room was ___. I could not hear any sound.",
+          "answer": "silent",
+          "distractors": [
+            "loud",
+            "very loud"
+          ]
+        },
+        {
+          "sentence": "Please be ___. The baby is sleeping.",
+          "answer": "quiet",
+          "distractors": [
+            "loud",
+            "very loud"
+          ]
+        },
+        {
+          "sentence": "The plane is ___. I must cover my ears.",
+          "answer": "very loud",
+          "distractors": [
+            "silent",
+            "quiet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "anchor": "sunny",
+      "category": "Senses/Weather",
+      "category_zh": "感覺／天氣",
+      "title_zh": "晴朗到有霧",
+      "scale_ends_zh": "晴 → 霧",
+      "note_zh": "這條尺說天空清不清楚：sunny 晴，cloudy 多雲，foggy 有霧。rainy、stormy、snowy、windy 是天氣的其他樣子，放在旁邊。",
+      "scale": [
+        {
+          "word": "sunny",
+          "zh": "晴朗的",
+          "explain": "Sunny means the sun is out.",
+          "example": "It is a sunny day."
+        },
+        {
+          "word": "cloudy",
+          "zh": "多雲的",
+          "explain": "Cloudy means there are many clouds.",
+          "example": "The cloudy sky has no sun."
+        },
+        {
+          "word": "foggy",
+          "zh": "有霧的",
+          "explain": "Foggy means you cannot see far.",
+          "example": "The foggy morning was slow for cars."
+        }
+      ],
+      "related": [
+        {
+          "word": "rainy",
+          "zh": "下雨的",
+          "explain": "Rainy means rain is falling.",
+          "example": "Take a coat on a rainy day."
+        },
+        {
+          "word": "stormy",
+          "zh": "有暴風雨的",
+          "explain": "Stormy means there is a storm, with wind and rain.",
+          "example": "The stormy night was loud."
+        },
+        {
+          "word": "snowy",
+          "zh": "下雪的",
+          "explain": "Snowy means snow is falling or on the ground.",
+          "example": "The snowy road was white."
+        },
+        {
+          "word": "windy",
+          "zh": "有風的",
+          "explain": "Windy means there is a lot of wind.",
+          "example": "The windy day moved the trees."
+        },
+        {
+          "word": "humid",
+          "zh": "潮濕的",
+          "explain": "Humid air feels wet.",
+          "example": "The humid afternoon was hot."
+        },
+        {
+          "word": "icy",
+          "zh": "結冰的",
+          "explain": "Icy means there is ice.",
+          "example": "The icy path is dangerous."
+        },
+        {
+          "word": "mild",
+          "zh": "溫和的",
+          "explain": "Mild weather is not hot and not cold.",
+          "example": "It is a mild day."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "sunny",
+          "b": "cloudy"
+        },
+        {
+          "a": "sunny",
+          "b": "foggy"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "The sun is out. It is a ___ day.",
+          "answer": "sunny",
+          "distractors": [
+            "cloudy",
+            "foggy"
+          ]
+        },
+        {
+          "sentence": "There are many clouds and no sun. The sky is ___.",
+          "answer": "cloudy",
+          "distractors": [
+            "sunny",
+            "foggy"
+          ]
+        },
+        {
+          "sentence": "Cars must go slowly. The morning is ___, and you cannot see far.",
+          "answer": "foggy",
+          "distractors": [
+            "sunny",
+            "cloudy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "old",
+      "anchor": "old",
+      "category": "Things/Condition",
+      "category_zh": "東西／狀況",
+      "title_zh": "新的到古代的",
+      "scale_ends_zh": "新 → 古代",
+      "note_zh": "這條尺是給東西用的：new → used → old → worn → ancient。說人年紀大，用 old 或 elderly，不用 ancient。worn 是用久了、看起來舊了。",
+      "scale": [
+        {
+          "word": "new",
+          "zh": "新的",
+          "explain": "New means you just got it, or it was just made.",
+          "example": "These shoes are new."
+        },
+        {
+          "word": "used",
+          "zh": "用過的、二手的",
+          "explain": "Used means not new. Someone had it before.",
+          "example": "I bought a used bike."
+        },
+        {
+          "word": "old",
+          "zh": "舊的",
+          "explain": "Old means it has been there for a long time. It is not new.",
+          "example": "This is an old book."
+        },
+        {
+          "word": "worn",
+          "zh": "用舊的、磨損的",
+          "explain": "Worn means old from a lot of use. It looks tired.",
+          "example": "My worn shoes have holes."
+        },
+        {
+          "word": "ancient",
+          "zh": "古代的",
+          "explain": "Ancient means from a very, very long time ago, like 1000 years.",
+          "example": "We saw an ancient city."
+        }
+      ],
+      "related": [
+        {
+          "word": "elderly",
+          "zh": "年長的（人）",
+          "explain": "Elderly is for people, not things. An elderly man is old.",
+          "example": "Please help the elderly man."
+        },
+        {
+          "word": "young",
+          "zh": "年輕的",
+          "explain": "Young means not old. Young is for people and animals.",
+          "example": "The young dog can run fast."
+        },
+        {
+          "word": "modern",
+          "zh": "現代的",
+          "explain": "Modern means of today, not old.",
+          "example": "The modern kitchen is new."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "new",
+          "b": "old"
+        },
+        {
+          "a": "new",
+          "b": "ancient"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "These shoes are ___. I bought them today, and no one has worn them.",
+          "answer": "new",
+          "distractors": [
+            "used",
+            "old"
+          ]
+        },
+        {
+          "sentence": "I bought a ___ bike. It is not new, because another boy had it last year.",
+          "answer": "used",
+          "distractors": [
+            "new",
+            "ancient"
+          ]
+        },
+        {
+          "sentence": "The ___ city has buildings from 2000 years ago.",
+          "answer": "ancient",
+          "distractors": [
+            "new",
+            "used"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clean",
+      "anchor": "clean",
+      "category": "Things/Condition",
+      "category_zh": "東西／狀況",
+      "title_zh": "髒的到整潔的",
+      "scale_ends_zh": "髒 → 整潔",
+      "note_zh": "先想 clean（乾淨的）。dirty 是髒。messy 是亂。tidy 和 neat 是整齊。",
+      "scale": [
+        {
+          "word": "dirty",
+          "zh": "髒的",
+          "explain": "Dirty means not clean.",
+          "example": "My shoes are dirty."
+        },
+        {
+          "word": "messy",
+          "zh": "亂七八糟的",
+          "explain": "Messy means things are not in the right place.",
+          "example": "The messy room has clothes on the floor."
+        },
+        {
+          "word": "clean",
+          "zh": "乾淨的",
+          "explain": "Clean means there is no dirt.",
+          "example": "The clean plate is ready."
+        },
+        {
+          "word": "tidy",
+          "zh": "整齊的",
+          "explain": "Tidy means things are in the right place.",
+          "example": "Her tidy desk is easy to use."
+        },
+        {
+          "word": "neat",
+          "zh": "整潔的",
+          "explain": "Neat means clean and tidy.",
+          "example": "He keeps his room neat."
+        }
+      ],
+      "related": [
+        {
+          "word": "dusty",
+          "zh": "滿是灰塵的",
+          "explain": "Dusty means there is dust on it.",
+          "example": "The dusty shelf needs a cloth."
+        },
+        {
+          "word": "untidy",
+          "zh": "不整齊的",
+          "explain": "Untidy means not tidy.",
+          "example": "The untidy bag has papers everywhere."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "dirty",
+          "b": "clean"
+        },
+        {
+          "a": "messy",
+          "b": "tidy"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "Wash your hands. They are ___.",
+          "answer": "dirty",
+          "distractors": [
+            "clean",
+            "tidy"
+          ]
+        },
+        {
+          "sentence": "Clothes are on the floor. The room is ___.",
+          "answer": "messy",
+          "distractors": [
+            "clean",
+            "neat"
+          ]
+        },
+        {
+          "sentence": "Every book is in the right place. The desk is ___.",
+          "answer": "tidy",
+          "distractors": [
+            "dirty",
+            "messy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full",
+      "anchor": "full",
+      "category": "Things/Condition",
+      "category_zh": "東西／狀況",
+      "title_zh": "空的到滿的",
+      "scale_ends_zh": "空 → 滿",
+      "note_zh": "先想 full（滿的）。empty 是空的。說地方很多人，用 crowded，放在旁邊。",
+      "scale": [
+        {
+          "word": "empty",
+          "zh": "空的",
+          "explain": "Empty means there is nothing inside.",
+          "example": "The empty cup is on the table."
+        },
+        {
+          "word": "half full",
+          "zh": "半滿的",
+          "explain": "Half full means some is inside, but not all.",
+          "example": "The glass is half full."
+        },
+        {
+          "word": "full",
+          "zh": "滿的",
+          "explain": "Full means there is no more space inside.",
+          "example": "The full bag is heavy."
+        },
+        {
+          "word": "too full",
+          "zh": "太滿的",
+          "explain": "Too full means more is inside than the thing can hold well.",
+          "example": "The too full cup will spill."
+        }
+      ],
+      "related": [
+        {
+          "word": "crowded",
+          "zh": "擁擠的",
+          "explain": "Crowded means a place has too many people.",
+          "example": "The crowded train has no seats."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "empty",
+          "b": "full"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "There is no water in the cup. It is ___.",
+          "answer": "empty",
+          "distractors": [
+            "full",
+            "half full"
+          ]
+        },
+        {
+          "sentence": "The glass is ___. You can still add a little water.",
+          "answer": "half full",
+          "distractors": [
+            "empty",
+            "too full"
+          ]
+        },
+        {
+          "sentence": "No more books can go in the bag. It is ___.",
+          "answer": "full",
+          "distractors": [
+            "empty",
+            "half full"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "broken",
+      "anchor": "broken",
+      "category": "Things/Condition",
+      "category_zh": "東西／狀況",
+      "title_zh": "壞掉到修好",
+      "scale_ends_zh": "壞掉 → 修好",
+      "note_zh": "broken 是破的、壞掉的。fixed 是修好了。intact 是完整、沒有壞。",
+      "scale": [
+        {
+          "word": "broken",
+          "zh": "破的、壞掉的",
+          "explain": "Broken means it does not work, or it is in pieces.",
+          "example": "The broken cup is on the floor."
+        },
+        {
+          "word": "damaged",
+          "zh": "受損的",
+          "explain": "Damaged means it is hurt, but it may still work a little.",
+          "example": "The damaged phone has a mark on the screen."
+        },
+        {
+          "word": "fixed",
+          "zh": "修好的",
+          "explain": "Fixed means someone made it work again.",
+          "example": "The fixed bike is ready."
+        },
+        {
+          "word": "intact",
+          "zh": "完整無缺的",
+          "explain": "Intact means it is whole, with nothing broken.",
+          "example": "The glass arrived intact."
+        }
+      ],
+      "related": [],
+      "opposites": [
+        {
+          "a": "broken",
+          "b": "fixed"
+        },
+        {
+          "a": "broken",
+          "b": "intact"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "The cup is in pieces. It is ___.",
+          "answer": "broken",
+          "distractors": [
+            "fixed",
+            "intact"
+          ]
+        },
+        {
+          "sentence": "Dad made the bike work again. Now it is ___.",
+          "answer": "fixed",
+          "distractors": [
+            "broken",
+            "damaged"
+          ]
+        },
+        {
+          "sentence": "The glass arrived ___. Nothing was broken.",
+          "answer": "intact",
+          "distractors": [
+            "broken",
+            "damaged"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safe",
+      "anchor": "safe",
+      "category": "Things/Condition",
+      "category_zh": "東西／狀況",
+      "title_zh": "危險到安全",
+      "scale_ends_zh": "危險 → 安全",
+      "note_zh": "先想 safe（安全的）。dangerous 是危險。risky 是有風險。secure 是很安全、穩固。",
+      "scale": [
+        {
+          "word": "dangerous",
+          "zh": "危險的",
+          "explain": "Dangerous means it can hurt you.",
+          "example": "The dangerous road has fast cars."
+        },
+        {
+          "word": "risky",
+          "zh": "有風險的",
+          "explain": "Risky means something bad may happen.",
+          "example": "It is risky to run on ice."
+        },
+        {
+          "word": "safe",
+          "zh": "安全的",
+          "explain": "Safe means it will not hurt you.",
+          "example": "The park is safe."
+        },
+        {
+          "word": "secure",
+          "zh": "穩固安全的",
+          "explain": "Secure means safe and not easy to move or open.",
+          "example": "The secure door is locked."
+        }
+      ],
+      "related": [],
+      "opposites": [
+        {
+          "a": "dangerous",
+          "b": "safe"
+        },
+        {
+          "a": "risky",
+          "b": "secure"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "Do not cross here. The road is ___.",
+          "answer": "dangerous",
+          "distractors": [
+            "safe",
+            "secure"
+          ]
+        },
+        {
+          "sentence": "The park is ___. Children can play here.",
+          "answer": "safe",
+          "distractors": [
+            "dangerous",
+            "risky"
+          ]
+        },
+        {
+          "sentence": "The door is locked and ___. Nobody can open it.",
+          "answer": "secure",
+          "distractors": [
+            "dangerous",
+            "risky"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heavy",
+      "anchor": "heavy",
+      "category": "Things/Weight",
+      "category_zh": "東西／重量",
+      "title_zh": "輕的到重的",
+      "scale_ends_zh": "輕 → 重",
+      "note_zh": "先想 heavy（重的）。light 在這裡是輕的，不是淺色。",
+      "scale": [
+        {
+          "word": "very light",
+          "zh": "非常輕的",
+          "explain": "Very light means much lighter than light.",
+          "example": "The very light feather moves in the wind."
+        },
+        {
+          "word": "light",
+          "zh": "輕的",
+          "explain": "Light means not heavy.",
+          "example": "The light bag is easy to carry."
+        },
+        {
+          "word": "heavy",
+          "zh": "重的",
+          "explain": "Heavy means it is hard to lift.",
+          "example": "The heavy box needs two people."
+        },
+        {
+          "word": "very heavy",
+          "zh": "非常重的",
+          "explain": "Very heavy means much heavier than heavy.",
+          "example": "The very heavy table cannot move."
+        }
+      ],
+      "related": [],
+      "opposites": [
+        {
+          "a": "light",
+          "b": "heavy"
+        },
+        {
+          "a": "very light",
+          "b": "very heavy"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "The bag is ___. I can carry it with one hand.",
+          "answer": "light",
+          "distractors": [
+            "heavy",
+            "very heavy"
+          ]
+        },
+        {
+          "sentence": "The box is ___. Two people must lift it.",
+          "answer": "heavy",
+          "distractors": [
+            "light",
+            "very light"
+          ]
+        },
+        {
+          "sentence": "The table is ___. We cannot move it.",
+          "answer": "very heavy",
+          "distractors": [
+            "light",
+            "very light"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fast",
+      "anchor": "fast",
+      "category": "Things/Speed",
+      "category_zh": "東西／速度",
+      "title_zh": "慢的到快速的",
+      "scale_ends_zh": "慢 → 快速",
+      "note_zh": "先想 fast（快的）。slow 是慢。quick 也是快。rapid 是很快，比較正式。",
+      "scale": [
+        {
+          "word": "very slow",
+          "zh": "非常慢的",
+          "explain": "Very slow means much slower than slow.",
+          "example": "The very slow bus stopped at every shop."
+        },
+        {
+          "word": "slow",
+          "zh": "慢的",
+          "explain": "Slow means not fast.",
+          "example": "The slow turtle is on the path."
+        },
+        {
+          "word": "fast",
+          "zh": "快的",
+          "explain": "Fast means it moves quickly.",
+          "example": "The fast train is here."
+        },
+        {
+          "word": "quick",
+          "zh": "快速的",
+          "explain": "Quick means fast, often for a short time.",
+          "example": "She gave a quick answer."
+        },
+        {
+          "word": "rapid",
+          "zh": "迅速的",
+          "explain": "Rapid means very fast.",
+          "example": "There was a rapid change in the weather."
+        }
+      ],
+      "related": [],
+      "opposites": [
+        {
+          "a": "slow",
+          "b": "fast"
+        },
+        {
+          "a": "very slow",
+          "b": "rapid"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "The turtle is ___. The rabbit is fast.",
+          "answer": "slow",
+          "distractors": [
+            "fast",
+            "rapid"
+          ]
+        },
+        {
+          "sentence": "The train is ___. We will arrive soon.",
+          "answer": "fast",
+          "distractors": [
+            "slow",
+            "very slow"
+          ]
+        },
+        {
+          "sentence": "She gave a ___ answer. She did not need much time.",
+          "answer": "quick",
+          "distractors": [
+            "slow",
+            "very slow"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strong",
+      "anchor": "strong",
+      "category": "Things/Strength",
+      "category_zh": "東西／強度",
+      "title_zh": "弱的到強大的",
+      "scale_ends_zh": "弱 → 強大",
+      "note_zh": "這裡的 strong 是東西或力量強。人的強壯放在身體那一組。",
+      "scale": [
+        {
+          "word": "weak",
+          "zh": "弱的",
+          "explain": "Weak means not strong.",
+          "example": "The weak rope may break."
+        },
+        {
+          "word": "strong",
+          "zh": "強的、堅固的",
+          "explain": "Strong means it does not break easily.",
+          "example": "The strong box can hold books."
+        },
+        {
+          "word": "powerful",
+          "zh": "強大的",
+          "explain": "Powerful means very strong.",
+          "example": "The powerful wind closed the door."
+        },
+        {
+          "word": "very powerful",
+          "zh": "非常強大的",
+          "explain": "Very powerful means much stronger than powerful.",
+          "example": "The very powerful storm closed the school."
+        }
+      ],
+      "related": [],
+      "opposites": [
+        {
+          "a": "weak",
+          "b": "strong"
+        },
+        {
+          "a": "weak",
+          "b": "powerful"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "Do not use that rope. It is ___.",
+          "answer": "weak",
+          "distractors": [
+            "strong",
+            "powerful"
+          ]
+        },
+        {
+          "sentence": "The box is ___. It can hold many books.",
+          "answer": "strong",
+          "distractors": [
+            "weak",
+            "very powerful"
+          ]
+        },
+        {
+          "sentence": "The wind is ___. It closed the door.",
+          "answer": "powerful",
+          "distractors": [
+            "weak",
+            "strong"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cheap",
+      "anchor": "cheap",
+      "category": "Things/Price",
+      "category_zh": "東西／價錢",
+      "title_zh": "便宜到昂貴",
+      "scale_ends_zh": "便宜 → 昂貴",
+      "note_zh": "先想 cheap（便宜的）。inexpensive 和 affordable 也是不貴。expensive 是貴。costly 是很貴，比較正式。",
+      "scale": [
+        {
+          "word": "cheap",
+          "zh": "便宜的",
+          "explain": "Cheap means it costs little money.",
+          "example": "The cheap pen is one dollar."
+        },
+        {
+          "word": "inexpensive",
+          "zh": "不貴的",
+          "explain": "Inexpensive means not expensive.",
+          "example": "The inexpensive lunch is good."
+        },
+        {
+          "word": "affordable",
+          "zh": "負擔得起的",
+          "explain": "Affordable means you have enough money for it.",
+          "example": "The affordable bag is right for us."
+        },
+        {
+          "word": "expensive",
+          "zh": "昂貴的",
+          "explain": "Expensive means it costs a lot of money.",
+          "example": "The expensive coat is for winter."
+        },
+        {
+          "word": "costly",
+          "zh": "很貴的",
+          "explain": "Costly means very expensive.",
+          "example": "The costly trip needs a lot of money."
+        }
+      ],
+      "related": [
+        {
+          "word": "valuable",
+          "zh": "貴重的",
+          "explain": "Valuable means it is worth a lot.",
+          "example": "The valuable ring is in the box."
+        },
+        {
+          "word": "precious",
+          "zh": "珍貴的",
+          "explain": "Precious means very valuable, often because you love it.",
+          "example": "The precious photo is of Grandma."
+        },
+        {
+          "word": "free",
+          "zh": "免費的",
+          "explain": "Free can mean you do not pay.",
+          "example": "The museum is free today."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "cheap",
+          "b": "expensive"
+        },
+        {
+          "a": "inexpensive",
+          "b": "costly"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "The pen is ___. It costs one dollar.",
+          "answer": "cheap",
+          "distractors": [
+            "expensive",
+            "costly"
+          ]
+        },
+        {
+          "sentence": "The coat is ___. We cannot buy it this month.",
+          "answer": "expensive",
+          "distractors": [
+            "cheap",
+            "inexpensive"
+          ]
+        },
+        {
+          "sentence": "The trip is ___. It needs a lot of money.",
+          "answer": "costly",
+          "distractors": [
+            "cheap",
+            "inexpensive"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clothes",
+      "anchor": "tight",
+      "category": "Things/Clothes",
+      "category_zh": "東西／衣服",
+      "title_zh": "鬆的到緊的",
+      "scale_ends_zh": "鬆 → 緊",
+      "note_zh": "說衣服。loose 是鬆。tight 是緊。",
+      "scale": [
+        {
+          "word": "very loose",
+          "zh": "非常鬆的",
+          "explain": "Very loose clothes are much bigger than your body.",
+          "example": "The very loose shirt falls off my shoulder."
+        },
+        {
+          "word": "loose",
+          "zh": "鬆的",
+          "explain": "Loose means not tight.",
+          "example": "These loose trousers are comfortable."
+        },
+        {
+          "word": "tight",
+          "zh": "緊的",
+          "explain": "Tight means the clothes hold your body closely.",
+          "example": "These tight shoes hurt."
+        },
+        {
+          "word": "very tight",
+          "zh": "非常緊的",
+          "explain": "Very tight means much tighter than tight.",
+          "example": "The very tight coat is hard to close."
+        }
+      ],
+      "related": [],
+      "opposites": [
+        {
+          "a": "loose",
+          "b": "tight"
+        },
+        {
+          "a": "very loose",
+          "b": "very tight"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "These trousers are ___. They are comfortable and not close to my legs.",
+          "answer": "loose",
+          "distractors": [
+            "tight",
+            "very tight"
+          ]
+        },
+        {
+          "sentence": "These shoes are ___. They hurt my feet.",
+          "answer": "tight",
+          "distractors": [
+            "loose",
+            "very loose"
+          ]
+        },
+        {
+          "sentence": "The coat is ___. I cannot close it.",
+          "answer": "very tight",
+          "distractors": [
+            "loose",
+            "very loose"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crowded",
+      "anchor": "crowded",
+      "category": "Things/Places",
+      "category_zh": "東西／地方",
+      "title_zh": "空蕩到擁擠",
+      "scale_ends_zh": "空 → 擁擠",
+      "note_zh": "說地方有多少人。empty 是沒有人。busy 是很多人在做事。crowded 是擁擠。quiet 是安靜，放在旁邊。",
+      "scale": [
+        {
+          "word": "empty",
+          "zh": "空的、沒人的",
+          "explain": "An empty place has no people.",
+          "example": "The empty classroom is quiet."
+        },
+        {
+          "word": "busy",
+          "zh": "熱鬧忙碌的",
+          "explain": "A busy place has many people doing things.",
+          "example": "The busy market is full of bags."
+        },
+        {
+          "word": "crowded",
+          "zh": "擁擠的",
+          "explain": "Crowded means too many people.",
+          "example": "The crowded train has no seats."
+        }
+      ],
+      "related": [
+        {
+          "word": "quiet",
+          "zh": "人少安靜的",
+          "explain": "A quiet place has few people or little sound.",
+          "example": "The quiet library has a few readers."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "empty",
+          "b": "crowded"
+        },
+        {
+          "a": "empty",
+          "b": "busy"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "There are no students. The classroom is ___.",
+          "answer": "empty",
+          "distractors": [
+            "crowded",
+            "busy"
+          ]
+        },
+        {
+          "sentence": "The market is ___. Many people are buying food.",
+          "answer": "busy",
+          "distractors": [
+            "empty",
+            "crowded"
+          ]
+        },
+        {
+          "sentence": "The train is ___. There are no seats.",
+          "answer": "crowded",
+          "distractors": [
+            "empty",
+            "busy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modern",
+      "anchor": "modern",
+      "category": "Things/Places",
+      "category_zh": "東西／地方",
+      "title_zh": "舊式到現代",
+      "scale_ends_zh": "舊式 → 現代",
+      "note_zh": "modern 是現代的。old-fashioned 是舊式的。traditional 是傳統的。fashionable 是時髦的。",
+      "scale": [
+        {
+          "word": "old-fashioned",
+          "zh": "舊式的",
+          "explain": "Old-fashioned means from an older time, not modern.",
+          "example": "The old-fashioned phone has a round dial."
+        },
+        {
+          "word": "traditional",
+          "zh": "傳統的",
+          "explain": "Traditional means it follows old ways.",
+          "example": "We ate a traditional meal."
+        },
+        {
+          "word": "modern",
+          "zh": "現代的",
+          "explain": "Modern means of today.",
+          "example": "The modern kitchen has a new fridge."
+        },
+        {
+          "word": "fashionable",
+          "zh": "時髦的",
+          "explain": "Fashionable means popular now.",
+          "example": "The fashionable shop sells new clothes."
+        }
+      ],
+      "related": [],
+      "opposites": [
+        {
+          "a": "old-fashioned",
+          "b": "modern"
+        },
+        {
+          "a": "traditional",
+          "b": "fashionable"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "The phone has a round dial. It is ___.",
+          "answer": "old-fashioned",
+          "distractors": [
+            "modern",
+            "fashionable"
+          ]
+        },
+        {
+          "sentence": "The kitchen has a new fridge. It is ___.",
+          "answer": "modern",
+          "distractors": [
+            "old-fashioned",
+            "traditional"
+          ]
+        },
+        {
+          "sentence": "The shop sells clothes that are popular now. It is ___.",
+          "answer": "fashionable",
+          "distractors": [
+            "old-fashioned",
+            "traditional"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "near",
+      "anchor": "near",
+      "category": "Things/Places",
+      "category_zh": "東西／地方",
+      "title_zh": "近到遙遠",
+      "scale_ends_zh": "近 → 遙遠",
+      "note_zh": "near 是近。far 是遠。distant 和 remote 是遙遠。",
+      "scale": [
+        {
+          "word": "near",
+          "zh": "近的",
+          "explain": "Near means not far.",
+          "example": "The shop is near my house."
+        },
+        {
+          "word": "far",
+          "zh": "遠的",
+          "explain": "Far means not near.",
+          "example": "The station is far from here."
+        },
+        {
+          "word": "distant",
+          "zh": "遙遠的",
+          "explain": "Distant means far away.",
+          "example": "We saw a distant mountain."
+        },
+        {
+          "word": "remote",
+          "zh": "遙遠偏僻的",
+          "explain": "Remote means far away, with few people.",
+          "example": "The remote village has one shop."
+        }
+      ],
+      "related": [
+        {
+          "word": "nearby",
+          "zh": "附近的",
+          "explain": "Nearby means near.",
+          "example": "The nearby shop is open."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "near",
+          "b": "far"
+        },
+        {
+          "a": "near",
+          "b": "remote"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "The shop is ___ my house. I can walk.",
+          "answer": "near",
+          "distractors": [
+            "far",
+            "remote"
+          ]
+        },
+        {
+          "sentence": "The station is ___ from here. We need a bus.",
+          "answer": "far",
+          "distractors": [
+            "near",
+            "distant"
+          ]
+        },
+        {
+          "sentence": "The village is ___. It has one shop and few people.",
+          "answer": "remote",
+          "distractors": [
+            "near",
+            "far"
+          ]
         }
       ]
     },
@@ -439,26 +2660,1344 @@
           "example": "Mom is delighted."
         }
       ],
-      "related": [],
+      "related": [
+        {
+          "word": "glad",
+          "zh": "高興的",
+          "explain": "Glad means happy about something.",
+          "example": "I am glad to see you."
+        },
+        {
+          "word": "cheerful",
+          "zh": "開朗的",
+          "explain": "Cheerful means happy and smiling a lot.",
+          "example": "She is a cheerful girl."
+        },
+        {
+          "word": "unhappy",
+          "zh": "不快樂的",
+          "explain": "Unhappy means not happy.",
+          "example": "He looks unhappy today."
+        },
+        {
+          "word": "pleased",
+          "zh": "高興的",
+          "explain": "Pleased means happy about something.",
+          "example": "I am pleased with your work."
+        }
+      ],
       "opposites": [
-        {"a": "miserable", "b": "delighted"},
-        {"a": "sad", "b": "happy"}
+        {
+          "a": "miserable",
+          "b": "delighted"
+        },
+        {
+          "a": "sad",
+          "b": "happy"
+        }
       ],
       "practice": [
         {
           "sentence": "He lost his dog, his bag, and then he got sick. He feels ___.",
           "answer": "miserable",
-          "distractors": ["okay", "happy"]
+          "distractors": [
+            "okay",
+            "happy"
+          ]
         },
         {
           "sentence": "How are you? I am ___. Not good, and not bad.",
           "answer": "okay",
-          "distractors": ["miserable", "delighted"]
+          "distractors": [
+            "miserable",
+            "delighted"
+          ]
         },
         {
           "sentence": "Mom is ___. She got the job she wanted for years, and she cannot stop smiling.",
           "answer": "delighted",
-          "distractors": ["sad", "okay"]
+          "distractors": [
+            "sad",
+            "okay"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "angry",
+      "anchor": "angry",
+      "category": "People/Feelings",
+      "category_zh": "人／心情",
+      "title_zh": "平靜到狂怒",
+      "scale_ends_zh": "平靜 → 狂怒",
+      "note_zh": "先想 angry（生氣的）。calm 是平靜。annoyed 是有點不高興。furious 是非常生氣。",
+      "scale": [
+        {
+          "word": "calm",
+          "zh": "平靜的、冷靜的",
+          "explain": "Calm means not angry and not afraid.",
+          "example": "Please stay calm."
+        },
+        {
+          "word": "annoyed",
+          "zh": "惱怒的",
+          "explain": "Annoyed means a little angry.",
+          "example": "I am annoyed because the bus is late."
+        },
+        {
+          "word": "angry",
+          "zh": "生氣的",
+          "explain": "Angry means you feel mad.",
+          "example": "The angry boy shouted."
+        },
+        {
+          "word": "furious",
+          "zh": "狂怒的",
+          "explain": "Furious means very, very angry.",
+          "example": "Mom was furious when the window broke."
+        }
+      ],
+      "related": [
+        {
+          "word": "mad",
+          "zh": "生氣的",
+          "explain": "Mad can mean angry.",
+          "example": "Dad was mad about the broken window."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "calm",
+          "b": "angry"
+        },
+        {
+          "a": "calm",
+          "b": "furious"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "Please stay ___. Do not shout.",
+          "answer": "calm",
+          "distractors": [
+            "angry",
+            "furious"
+          ]
+        },
+        {
+          "sentence": "I am ___ because the bus is late, but I am not shouting.",
+          "answer": "annoyed",
+          "distractors": [
+            "calm",
+            "furious"
+          ]
+        },
+        {
+          "sentence": "Mom was ___ when the window broke. She was very, very angry.",
+          "answer": "furious",
+          "distractors": [
+            "calm",
+            "annoyed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "afraid",
+      "anchor": "afraid",
+      "category": "People/Feelings",
+      "category_zh": "人／心情",
+      "title_zh": "放鬆到非常害怕",
+      "scale_ends_zh": "放鬆 → 非常害怕",
+      "note_zh": "先想 afraid（害怕的）。relaxed 是放鬆。nervous 是緊張。scared 也是害怕。terrified 是非常害怕。",
+      "scale": [
+        {
+          "word": "relaxed",
+          "zh": "放鬆的",
+          "explain": "Relaxed means calm, with no worry.",
+          "example": "I feel relaxed after the test."
+        },
+        {
+          "word": "nervous",
+          "zh": "緊張的",
+          "explain": "Nervous means a little afraid before something.",
+          "example": "She is nervous before the test."
+        },
+        {
+          "word": "afraid",
+          "zh": "害怕的",
+          "explain": "Afraid means you fear something.",
+          "example": "The child is afraid of the dark."
+        },
+        {
+          "word": "scared",
+          "zh": "害怕的",
+          "explain": "Scared means afraid.",
+          "example": "The scared cat hid under the bed."
+        },
+        {
+          "word": "terrified",
+          "zh": "非常害怕的",
+          "explain": "Terrified means very, very afraid.",
+          "example": "The terrified boy could not speak."
+        }
+      ],
+      "related": [
+        {
+          "word": "frightened",
+          "zh": "害怕的",
+          "explain": "Frightened means afraid.",
+          "example": "The frightened cat hid."
+        },
+        {
+          "word": "scary",
+          "zh": "嚇人的",
+          "explain": "Scary means it makes you afraid.",
+          "example": "The scary film was too much for him."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "relaxed",
+          "b": "afraid"
+        },
+        {
+          "a": "relaxed",
+          "b": "terrified"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "She is ___ before the test. Her hands are not still.",
+          "answer": "nervous",
+          "distractors": [
+            "relaxed",
+            "terrified"
+          ]
+        },
+        {
+          "sentence": "The child is ___ of the dark.",
+          "answer": "afraid",
+          "distractors": [
+            "relaxed",
+            "nervous"
+          ]
+        },
+        {
+          "sentence": "The boy was ___. He was very, very afraid and could not speak.",
+          "answer": "terrified",
+          "distractors": [
+            "relaxed",
+            "nervous"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bored",
+      "anchor": "interested",
+      "category": "People/Feelings",
+      "category_zh": "人／心情",
+      "title_zh": "無聊到非常興奮",
+      "scale_ends_zh": "無聊 → 非常興奮",
+      "note_zh": "bored 是覺得無聊。interested 是有興趣。excited 是興奮。thrilled 是非常興奮。",
+      "scale": [
+        {
+          "word": "bored",
+          "zh": "感到無聊的",
+          "explain": "Bored means you have no interest and time feels slow.",
+          "example": "The bored boy looked at the clock."
+        },
+        {
+          "word": "interested",
+          "zh": "感興趣的",
+          "explain": "Interested means you want to know more.",
+          "example": "I am interested in birds."
+        },
+        {
+          "word": "excited",
+          "zh": "興奮的",
+          "explain": "Excited means very happy about something that will happen.",
+          "example": "The children are excited about the trip."
+        },
+        {
+          "word": "thrilled",
+          "zh": "非常興奮的",
+          "explain": "Thrilled means extremely excited and happy.",
+          "example": "She was thrilled to win."
+        }
+      ],
+      "related": [
+        {
+          "word": "boring",
+          "zh": "無聊的、乏味的",
+          "explain": "Boring means it makes you feel bored.",
+          "example": "The boring film made me sleep."
+        },
+        {
+          "word": "exciting",
+          "zh": "令人興奮的",
+          "explain": "Exciting means it makes you feel excited.",
+          "example": "The exciting game ended 3 to 2."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "bored",
+          "b": "interested"
+        },
+        {
+          "a": "bored",
+          "b": "thrilled"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "The boy looked at the clock. He was ___.",
+          "answer": "bored",
+          "distractors": [
+            "interested",
+            "excited"
+          ]
+        },
+        {
+          "sentence": "I am ___ in birds. I want to know more.",
+          "answer": "interested",
+          "distractors": [
+            "bored",
+            "thrilled"
+          ]
+        },
+        {
+          "sentence": "She was ___ to win. She was extremely happy.",
+          "answer": "thrilled",
+          "distractors": [
+            "bored",
+            "interested"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kind",
+      "anchor": "kind",
+      "category": "People/Personality",
+      "category_zh": "人／個性",
+      "title_zh": "殘忍到友善",
+      "scale_ends_zh": "殘忍 → 友善",
+      "note_zh": "先想 kind（友善的）。cruel 是殘忍。unkind 是不友善。friendly 也是友善。",
+      "scale": [
+        {
+          "word": "cruel",
+          "zh": "殘忍的",
+          "explain": "Cruel means a person hurts others and does not care.",
+          "example": "The cruel man was not kind to the dog."
+        },
+        {
+          "word": "unkind",
+          "zh": "不友善的",
+          "explain": "Unkind means not kind.",
+          "example": "It is unkind to laugh at him."
+        },
+        {
+          "word": "kind",
+          "zh": "友善的",
+          "explain": "Kind means you help people and care.",
+          "example": "The kind teacher helped me."
+        },
+        {
+          "word": "friendly",
+          "zh": "友善的",
+          "explain": "Friendly means kind and easy to talk to.",
+          "example": "The friendly shopkeeper smiled."
+        }
+      ],
+      "related": [
+        {
+          "word": "nice",
+          "zh": "好的、友善的",
+          "explain": "Nice means kind and pleasant.",
+          "example": "She is a nice neighbor."
+        },
+        {
+          "word": "gentle",
+          "zh": "溫柔的",
+          "explain": "Gentle means kind and not rough.",
+          "example": "The gentle nurse held the baby."
+        },
+        {
+          "word": "thoughtful",
+          "zh": "體貼的",
+          "explain": "Thoughtful means you think about other people.",
+          "example": "The thoughtful boy brought water."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "cruel",
+          "b": "kind"
+        },
+        {
+          "a": "unkind",
+          "b": "friendly"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "It is ___ to laugh at him.",
+          "answer": "unkind",
+          "distractors": [
+            "kind",
+            "friendly"
+          ]
+        },
+        {
+          "sentence": "The ___ teacher helped me with my bag.",
+          "answer": "kind",
+          "distractors": [
+            "cruel",
+            "unkind"
+          ]
+        },
+        {
+          "sentence": "The ___ man was not kind to the dog.",
+          "answer": "cruel",
+          "distractors": [
+            "kind",
+            "friendly"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "honest",
+      "anchor": "honest",
+      "category": "People/Personality",
+      "category_zh": "人／個性",
+      "title_zh": "不誠實到真誠",
+      "scale_ends_zh": "不誠實 → 真誠",
+      "note_zh": "honest 是誠實。dishonest 是不誠實。sincere 是真誠，心裡也是這樣想。",
+      "scale": [
+        {
+          "word": "dishonest",
+          "zh": "不誠實的",
+          "explain": "Dishonest means not honest. The person does not tell the truth.",
+          "example": "The dishonest boy hid the money."
+        },
+        {
+          "word": "honest",
+          "zh": "誠實的",
+          "explain": "Honest means the person tells the truth.",
+          "example": "Please be honest."
+        },
+        {
+          "word": "sincere",
+          "zh": "真誠的",
+          "explain": "Sincere means the person really means what they say.",
+          "example": "Her sincere thanks made me happy."
+        },
+        {
+          "word": "very sincere",
+          "zh": "非常真誠的",
+          "explain": "Very sincere means the person means it with all their heart.",
+          "example": "His very sincere apology helped."
+        }
+      ],
+      "related": [
+        {
+          "word": "fair",
+          "zh": "公平的",
+          "explain": "Fair means right for everyone.",
+          "example": "The fair teacher gave everyone a turn."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "dishonest",
+          "b": "honest"
+        },
+        {
+          "a": "dishonest",
+          "b": "sincere"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "The boy hid the money and did not tell the truth. He was ___.",
+          "answer": "dishonest",
+          "distractors": [
+            "honest",
+            "sincere"
+          ]
+        },
+        {
+          "sentence": "Please be ___. Tell me what happened.",
+          "answer": "honest",
+          "distractors": [
+            "dishonest",
+            "very sincere"
+          ]
+        },
+        {
+          "sentence": "Her ___ thanks made me happy. She really meant it.",
+          "answer": "sincere",
+          "distractors": [
+            "dishonest",
+            "honest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lazy",
+      "anchor": "lazy",
+      "category": "People/Personality",
+      "category_zh": "人／個性",
+      "title_zh": "懶惰到勤勞",
+      "scale_ends_zh": "懶惰 → 勤勞",
+      "note_zh": "lazy 是懶惰。hard-working 是勤勞。busy 是忙碌，不一定等於勤勞，放在旁邊。",
+      "scale": [
+        {
+          "word": "very lazy",
+          "zh": "非常懶惰的",
+          "explain": "Very lazy means the person does not want to work at all.",
+          "example": "The very lazy cat sleeps all day."
+        },
+        {
+          "word": "lazy",
+          "zh": "懶惰的",
+          "explain": "Lazy means the person does not want to work.",
+          "example": "Do not be lazy. Please help."
+        },
+        {
+          "word": "hard-working",
+          "zh": "勤勞的",
+          "explain": "Hard-working means the person works a lot and well.",
+          "example": "The hard-working student finished first."
+        },
+        {
+          "word": "very hard-working",
+          "zh": "非常勤勞的",
+          "explain": "Very hard-working means the person works even more.",
+          "example": "The very hard-working farmer starts before the sun."
+        }
+      ],
+      "related": [
+        {
+          "word": "busy",
+          "zh": "忙碌的",
+          "explain": "Busy means the person has a lot to do.",
+          "example": "Mom is busy today."
+        },
+        {
+          "word": "active",
+          "zh": "活躍的",
+          "explain": "Active means the person moves and does things.",
+          "example": "The active children play outside."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "lazy",
+          "b": "hard-working"
+        },
+        {
+          "a": "very lazy",
+          "b": "very hard-working"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "Do not be ___. Please help with the bags.",
+          "answer": "lazy",
+          "distractors": [
+            "hard-working",
+            "very hard-working"
+          ]
+        },
+        {
+          "sentence": "The ___ student finished first.",
+          "answer": "hard-working",
+          "distractors": [
+            "lazy",
+            "very lazy"
+          ]
+        },
+        {
+          "sentence": "The farmer starts before the sun. He is ___.",
+          "answer": "very hard-working",
+          "distractors": [
+            "lazy",
+            "very lazy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shy",
+      "anchor": "shy",
+      "category": "People/Personality",
+      "category_zh": "人／個性",
+      "title_zh": "害羞到有自信",
+      "scale_ends_zh": "害羞 → 有自信",
+      "note_zh": "shy 是害羞。confident 是有自信。",
+      "scale": [
+        {
+          "word": "very shy",
+          "zh": "非常害羞的",
+          "explain": "Very shy means the person does not want to speak to people.",
+          "example": "The very shy girl hid behind her dad."
+        },
+        {
+          "word": "shy",
+          "zh": "害羞的",
+          "explain": "Shy means the person is not easy with new people.",
+          "example": "The shy boy did not say hello."
+        },
+        {
+          "word": "confident",
+          "zh": "有自信的",
+          "explain": "Confident means the person believes they can do it.",
+          "example": "The confident girl answered first."
+        },
+        {
+          "word": "very confident",
+          "zh": "非常有自信的",
+          "explain": "Very confident means the person is sure and not afraid to speak.",
+          "example": "The very confident speaker smiled at everyone."
+        }
+      ],
+      "related": [
+        {
+          "word": "quiet",
+          "zh": "安靜的",
+          "explain": "A quiet person does not talk much. This is not the same as shy.",
+          "example": "The quiet boy likes to read."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "shy",
+          "b": "confident"
+        },
+        {
+          "a": "very shy",
+          "b": "very confident"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "The boy did not say hello. He is ___.",
+          "answer": "shy",
+          "distractors": [
+            "confident",
+            "very confident"
+          ]
+        },
+        {
+          "sentence": "The girl answered first. She is ___.",
+          "answer": "confident",
+          "distractors": [
+            "shy",
+            "very shy"
+          ]
+        },
+        {
+          "sentence": "The girl hid behind her dad and would not speak. She is ___.",
+          "answer": "very shy",
+          "distractors": [
+            "confident",
+            "very confident"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polite",
+      "anchor": "polite",
+      "category": "People/Personality",
+      "category_zh": "人／個性",
+      "title_zh": "無禮到有禮貌",
+      "scale_ends_zh": "無禮 → 有禮貌",
+      "note_zh": "polite 是有禮貌。rude 是無禮。",
+      "scale": [
+        {
+          "word": "very rude",
+          "zh": "非常無禮的",
+          "explain": "Very rude means much worse than rude.",
+          "example": "The very rude man shouted at the waiter."
+        },
+        {
+          "word": "rude",
+          "zh": "無禮的",
+          "explain": "Rude means not polite.",
+          "example": "It is rude to push."
+        },
+        {
+          "word": "polite",
+          "zh": "有禮貌的",
+          "explain": "Polite means you speak and act in a nice way.",
+          "example": "The polite boy said thank you."
+        },
+        {
+          "word": "very polite",
+          "zh": "非常有禮貌的",
+          "explain": "Very polite means more polite than polite.",
+          "example": "The very polite girl opened the door for Grandma."
+        }
+      ],
+      "related": [],
+      "opposites": [
+        {
+          "a": "rude",
+          "b": "polite"
+        },
+        {
+          "a": "very rude",
+          "b": "very polite"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "It is ___ to push.",
+          "answer": "rude",
+          "distractors": [
+            "polite",
+            "very polite"
+          ]
+        },
+        {
+          "sentence": "The boy said thank you. He is ___.",
+          "answer": "polite",
+          "distractors": [
+            "rude",
+            "very rude"
+          ]
+        },
+        {
+          "sentence": "The man shouted at the waiter. He was ___.",
+          "answer": "very rude",
+          "distractors": [
+            "polite",
+            "very polite"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brave",
+      "anchor": "brave",
+      "category": "People/Personality",
+      "category_zh": "人／個性",
+      "title_zh": "膽小到勇敢",
+      "scale_ends_zh": "膽小 → 勇敢",
+      "note_zh": "brave 是勇敢。cowardly 是膽小、不敢。bold 是大膽。afraid 是害怕，害怕的人也可以勇敢，所以放在旁邊。",
+      "scale": [
+        {
+          "word": "cowardly",
+          "zh": "膽小的",
+          "explain": "Cowardly means not brave. The person runs from danger.",
+          "example": "The cowardly man ran away."
+        },
+        {
+          "word": "brave",
+          "zh": "勇敢的",
+          "explain": "Brave means you do the right thing even when you are afraid.",
+          "example": "The brave girl called for help."
+        },
+        {
+          "word": "bold",
+          "zh": "大膽的",
+          "explain": "Bold means not afraid to do something new or hard.",
+          "example": "The bold boy asked the first question."
+        }
+      ],
+      "related": [
+        {
+          "word": "afraid",
+          "zh": "害怕的",
+          "explain": "Afraid means you fear something. A person can be afraid and still be brave.",
+          "example": "I was afraid, but I still helped."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "cowardly",
+          "b": "brave"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "The man ran away. He was ___.",
+          "answer": "cowardly",
+          "distractors": [
+            "brave",
+            "bold"
+          ]
+        },
+        {
+          "sentence": "The girl called for help. She was ___.",
+          "answer": "brave",
+          "distractors": [
+            "cowardly",
+            "bold"
+          ]
+        },
+        {
+          "sentence": "The boy asked the first question. He was ___.",
+          "answer": "bold",
+          "distractors": [
+            "cowardly",
+            "brave"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generous",
+      "anchor": "generous",
+      "category": "People/Personality",
+      "category_zh": "人／個性",
+      "title_zh": "自私到慷慨",
+      "scale_ends_zh": "自私 → 慷慨",
+      "note_zh": "generous 是慷慨、願意分享。selfish 是自私。",
+      "scale": [
+        {
+          "word": "very selfish",
+          "zh": "非常自私的",
+          "explain": "Very selfish means the person never shares.",
+          "example": "The very selfish boy kept every sweet."
+        },
+        {
+          "word": "selfish",
+          "zh": "自私的",
+          "explain": "Selfish means the person thinks only of himself.",
+          "example": "It is selfish to take all the cake."
+        },
+        {
+          "word": "generous",
+          "zh": "慷慨的",
+          "explain": "Generous means the person likes to give and share.",
+          "example": "The generous aunt gave us fruit."
+        },
+        {
+          "word": "very generous",
+          "zh": "非常慷慨的",
+          "explain": "Very generous means the person gives a lot.",
+          "example": "The very generous neighbor brought dinner for everyone."
+        }
+      ],
+      "related": [],
+      "opposites": [
+        {
+          "a": "selfish",
+          "b": "generous"
+        },
+        {
+          "a": "very selfish",
+          "b": "very generous"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "It is ___ to take all the cake.",
+          "answer": "selfish",
+          "distractors": [
+            "generous",
+            "very generous"
+          ]
+        },
+        {
+          "sentence": "The aunt gave us fruit. She is ___.",
+          "answer": "generous",
+          "distractors": [
+            "selfish",
+            "very selfish"
+          ]
+        },
+        {
+          "sentence": "The boy kept every sweet and gave none. He was ___.",
+          "answer": "very selfish",
+          "distractors": [
+            "generous",
+            "very generous"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fat",
+      "anchor": "fat",
+      "category": "People/Body",
+      "category_zh": "人／身體",
+      "title_zh": "瘦的到胖的",
+      "scale_ends_zh": "瘦 → 胖",
+      "note_zh": "說人的胖瘦。thin 是瘦。slim 是苗條。fat 是胖。說紙的厚薄，用另一組 thick。",
+      "scale": [
+        {
+          "word": "very thin",
+          "zh": "非常瘦的",
+          "explain": "Very thin means much thinner than thin.",
+          "example": "The very thin cat needs more food."
+        },
+        {
+          "word": "thin",
+          "zh": "瘦的",
+          "explain": "Thin means not fat.",
+          "example": "The thin boy runs fast."
+        },
+        {
+          "word": "slim",
+          "zh": "苗條的",
+          "explain": "Slim means thin in a nice way.",
+          "example": "She is slim and healthy."
+        },
+        {
+          "word": "fat",
+          "zh": "胖的",
+          "explain": "Fat means the person has a heavy body.",
+          "example": "The fat cat sleeps on the chair."
+        }
+      ],
+      "related": [],
+      "opposites": [
+        {
+          "a": "thin",
+          "b": "fat"
+        },
+        {
+          "a": "very thin",
+          "b": "fat"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "The boy is ___. He is not fat.",
+          "answer": "thin",
+          "distractors": [
+            "fat",
+            "slim"
+          ]
+        },
+        {
+          "sentence": "The cat is ___. It sleeps on the chair and cannot run fast.",
+          "answer": "fat",
+          "distractors": [
+            "thin",
+            "very thin"
+          ]
+        },
+        {
+          "sentence": "The cat is ___. It needs more food.",
+          "answer": "very thin",
+          "distractors": [
+            "fat",
+            "slim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "body",
+      "anchor": "strong",
+      "category": "People/Body",
+      "category_zh": "人／身體",
+      "title_zh": "虛弱到強壯",
+      "scale_ends_zh": "虛弱 → 強壯",
+      "note_zh": "說人的身體。weak 是虛弱。strong 是強壯。feeble 也是虛弱，比較正式。fit 是健康有體力。",
+      "scale": [
+        {
+          "word": "feeble",
+          "zh": "虛弱的",
+          "explain": "Feeble means very weak.",
+          "example": "The feeble man needed help to walk."
+        },
+        {
+          "word": "weak",
+          "zh": "虛弱的",
+          "explain": "Weak means not strong.",
+          "example": "I feel weak after being sick."
+        },
+        {
+          "word": "strong",
+          "zh": "強壯的",
+          "explain": "Strong means the body has power.",
+          "example": "The strong girl carried the box."
+        },
+        {
+          "word": "fit",
+          "zh": "健康有體力的",
+          "explain": "Fit means the body is healthy and can do sport.",
+          "example": "He is fit because he runs every day."
+        }
+      ],
+      "related": [],
+      "opposites": [
+        {
+          "a": "weak",
+          "b": "strong"
+        },
+        {
+          "a": "feeble",
+          "b": "fit"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "I feel ___ after being sick.",
+          "answer": "weak",
+          "distractors": [
+            "strong",
+            "fit"
+          ]
+        },
+        {
+          "sentence": "The girl carried the box. She is ___.",
+          "answer": "strong",
+          "distractors": [
+            "weak",
+            "feeble"
+          ]
+        },
+        {
+          "sentence": "He runs every day, so he is ___.",
+          "answer": "fit",
+          "distractors": [
+            "weak",
+            "feeble"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "healthy",
+      "anchor": "healthy",
+      "category": "People/Body",
+      "category_zh": "人／身體",
+      "title_zh": "生病到健康",
+      "scale_ends_zh": "生病 → 健康",
+      "note_zh": "sick 和 ill 都是生病。unwell 是不舒服。healthy 是健康。well 也可以說身體好。",
+      "scale": [
+        {
+          "word": "sick",
+          "zh": "生病的",
+          "explain": "Sick means not well.",
+          "example": "I am sick today, so I stay home."
+        },
+        {
+          "word": "ill",
+          "zh": "生病的",
+          "explain": "Ill means sick.",
+          "example": "The ill child is in bed."
+        },
+        {
+          "word": "unwell",
+          "zh": "不舒服的",
+          "explain": "Unwell means not feeling well.",
+          "example": "She felt unwell after lunch."
+        },
+        {
+          "word": "healthy",
+          "zh": "健康的",
+          "explain": "Healthy means the body is well.",
+          "example": "Eat fruit to stay healthy."
+        },
+        {
+          "word": "well",
+          "zh": "健康的、身體好的",
+          "explain": "Well means not sick.",
+          "example": "I am well again."
+        }
+      ],
+      "related": [
+        {
+          "word": "fit",
+          "zh": "健康的",
+          "explain": "Fit means the body is healthy.",
+          "example": "He is fit because he runs."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "sick",
+          "b": "healthy"
+        },
+        {
+          "a": "ill",
+          "b": "well"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "I am ___ today, so I stay home.",
+          "answer": "sick",
+          "distractors": [
+            "healthy",
+            "well"
+          ]
+        },
+        {
+          "sentence": "Eat fruit to stay ___.",
+          "answer": "healthy",
+          "distractors": [
+            "sick",
+            "ill"
+          ]
+        },
+        {
+          "sentence": "She felt ___ after lunch, but she was not in bed.",
+          "answer": "unwell",
+          "distractors": [
+            "healthy",
+            "well"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tired",
+      "anchor": "tired",
+      "category": "People/Body",
+      "category_zh": "人／身體",
+      "title_zh": "筋疲力盡到有活力",
+      "scale_ends_zh": "筋疲力盡 → 有活力",
+      "note_zh": "tired 是累。exhausted 是筋疲力盡。sleepy 是想睡。energetic 是有活力。",
+      "scale": [
+        {
+          "word": "exhausted",
+          "zh": "筋疲力盡的",
+          "explain": "Exhausted means very, very tired.",
+          "example": "After the long walk I was exhausted."
+        },
+        {
+          "word": "tired",
+          "zh": "累的",
+          "explain": "Tired means you need rest.",
+          "example": "I am tired. I want to sit."
+        },
+        {
+          "word": "sleepy",
+          "zh": "想睡的",
+          "explain": "Sleepy means you want to sleep.",
+          "example": "The sleepy child closed his eyes."
+        },
+        {
+          "word": "awake",
+          "zh": "醒著的",
+          "explain": "Awake means not sleeping.",
+          "example": "I am awake now."
+        },
+        {
+          "word": "energetic",
+          "zh": "有活力的",
+          "explain": "Energetic means full of energy.",
+          "example": "The energetic children ran in the park."
+        }
+      ],
+      "related": [],
+      "opposites": [
+        {
+          "a": "tired",
+          "b": "energetic"
+        },
+        {
+          "a": "exhausted",
+          "b": "awake"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "I am ___. I want to sit.",
+          "answer": "tired",
+          "distractors": [
+            "energetic",
+            "awake"
+          ]
+        },
+        {
+          "sentence": "After the long walk I was ___. I could not walk more.",
+          "answer": "exhausted",
+          "distractors": [
+            "tired",
+            "sleepy"
+          ]
+        },
+        {
+          "sentence": "The children ran in the park. They were ___.",
+          "answer": "energetic",
+          "distractors": [
+            "tired",
+            "exhausted"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hungry",
+      "anchor": "hungry",
+      "category": "People/Body",
+      "category_zh": "人／身體",
+      "title_zh": "餓到飽",
+      "scale_ends_zh": "餓 → 飽",
+      "note_zh": "hungry 是餓。full 在這裡是吃飽，不是袋子滿了。thirsty 是渴，放在旁邊。",
+      "scale": [
+        {
+          "word": "very hungry",
+          "zh": "非常餓的",
+          "explain": "Very hungry means you need food now.",
+          "example": "The very hungry boy ate two bowls."
+        },
+        {
+          "word": "hungry",
+          "zh": "餓的",
+          "explain": "Hungry means you want food.",
+          "example": "I am hungry. Is dinner ready?"
+        },
+        {
+          "word": "full",
+          "zh": "吃飽的",
+          "explain": "Full means you have eaten enough.",
+          "example": "I am full. No more rice, please."
+        },
+        {
+          "word": "too full",
+          "zh": "太飽的",
+          "explain": "Too full means you ate more than you need.",
+          "example": "I am too full to eat cake."
+        }
+      ],
+      "related": [
+        {
+          "word": "thirsty",
+          "zh": "口渴的",
+          "explain": "Thirsty means you want a drink.",
+          "example": "I am thirsty. Please give me water."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "hungry",
+          "b": "full"
+        },
+        {
+          "a": "very hungry",
+          "b": "too full"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "I am ___. Is dinner ready?",
+          "answer": "hungry",
+          "distractors": [
+            "full",
+            "too full"
+          ]
+        },
+        {
+          "sentence": "I am ___. No more rice, please.",
+          "answer": "full",
+          "distractors": [
+            "hungry",
+            "very hungry"
+          ]
+        },
+        {
+          "sentence": "The boy ate two bowls. He was ___.",
+          "answer": "very hungry",
+          "distractors": [
+            "full",
+            "too full"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clever",
+      "anchor": "clever",
+      "category": "People/Intelligence",
+      "category_zh": "人／智力",
+      "title_zh": "愚蠢到聰明",
+      "scale_ends_zh": "愚蠢 → 聰明",
+      "note_zh": "clever 是聰明。foolish 和 stupid 是愚蠢。intelligent 也是聰明。brilliant 是非常聰明。wise 是有智慧。",
+      "scale": [
+        {
+          "word": "foolish",
+          "zh": "愚蠢的",
+          "explain": "Foolish means not clever. The person does a silly thing.",
+          "example": "It was foolish to run on the ice."
+        },
+        {
+          "word": "silly",
+          "zh": "傻傻的",
+          "explain": "Silly means foolish in a small way.",
+          "example": "The silly joke made us laugh."
+        },
+        {
+          "word": "stupid",
+          "zh": "愚蠢的",
+          "explain": "Stupid means not clever. It is a strong word.",
+          "example": "It was stupid to leave the door open."
+        },
+        {
+          "word": "clever",
+          "zh": "聰明的",
+          "explain": "Clever means the person can think well.",
+          "example": "The clever girl solved it."
+        },
+        {
+          "word": "intelligent",
+          "zh": "聰明的",
+          "explain": "Intelligent means clever.",
+          "example": "The intelligent student asked a good question."
+        },
+        {
+          "word": "brilliant",
+          "zh": "非常聰明的",
+          "explain": "Brilliant means extremely clever.",
+          "example": "The brilliant idea saved time."
+        },
+        {
+          "word": "wise",
+          "zh": "有智慧的",
+          "explain": "Wise means the person knows what is right from life.",
+          "example": "The wise grandmother gave good help."
+        }
+      ],
+      "related": [],
+      "opposites": [
+        {
+          "a": "foolish",
+          "b": "clever"
+        },
+        {
+          "a": "stupid",
+          "b": "brilliant"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "It was ___ to run on the ice.",
+          "answer": "foolish",
+          "distractors": [
+            "clever",
+            "brilliant"
+          ]
+        },
+        {
+          "sentence": "The girl solved it. She is ___.",
+          "answer": "clever",
+          "distractors": [
+            "foolish",
+            "silly"
+          ]
+        },
+        {
+          "sentence": "The idea saved a lot of time. It was ___.",
+          "answer": "brilliant",
+          "distractors": [
+            "foolish",
+            "silly"
+          ]
         }
       ]
     },
@@ -508,26 +4047,72 @@
           "example": "The concert was wonderful."
         }
       ],
-      "related": [],
+      "related": [
+        {
+          "word": "terrible",
+          "zh": "糟糕的",
+          "explain": "Terrible means very bad.",
+          "example": "The weather is terrible."
+        },
+        {
+          "word": "excellent",
+          "zh": "優秀的、極好的",
+          "explain": "Excellent means very, very good.",
+          "example": "Your work is excellent."
+        },
+        {
+          "word": "perfect",
+          "zh": "完美的",
+          "explain": "Perfect means there is nothing wrong.",
+          "example": "The day was perfect."
+        },
+        {
+          "word": "nice",
+          "zh": "好的",
+          "explain": "Nice means good and pleasant.",
+          "example": "It is a nice day."
+        },
+        {
+          "word": "horrible",
+          "zh": "糟透的",
+          "explain": "Horrible means very bad.",
+          "example": "The horrible noise kept me awake."
+        }
+      ],
       "opposites": [
-        {"a": "awful", "b": "wonderful"},
-        {"a": "bad", "b": "good"}
+        {
+          "a": "awful",
+          "b": "wonderful"
+        },
+        {
+          "a": "bad",
+          "b": "good"
+        }
       ],
       "practice": [
         {
           "sentence": "Do not drink the milk. It smells terrible. It is ___.",
           "answer": "awful",
-          "distractors": ["okay", "good"]
+          "distractors": [
+            "okay",
+            "good"
+          ]
         },
         {
           "sentence": "The movie was ___. I did not like it, and I did not hate it.",
           "answer": "okay",
-          "distractors": ["awful", "wonderful"]
+          "distractors": [
+            "awful",
+            "wonderful"
+          ]
         },
         {
           "sentence": "The concert was ___. It was the best night of my life.",
           "answer": "wonderful",
-          "distractors": ["bad", "okay"]
+          "distractors": [
+            "bad",
+            "okay"
+          ]
         }
       ]
     },
@@ -569,29 +4154,600 @@
         {
           "word": "simple",
           "zh": "簡單的、不複雜的",
-          "explain": "Simple means it has few parts. It is not difficult to see.",
+          "explain": "Simple means it has few parts.",
           "example": "This is a simple picture."
+        },
+        {
+          "word": "challenging",
+          "zh": "有挑戰性的",
+          "explain": "Challenging means difficult, but you can try.",
+          "example": "The test was challenging."
+        },
+        {
+          "word": "complicated",
+          "zh": "複雜的",
+          "explain": "Complicated means it has many parts and is hard to understand.",
+          "example": "The rules are complicated."
+        },
+        {
+          "word": "hard",
+          "zh": "困難的",
+          "explain": "Hard can mean difficult.",
+          "example": "The hard question took a long time."
+        },
+        {
+          "word": "straightforward",
+          "zh": "簡單明瞭的",
+          "explain": "Straightforward means easy to understand.",
+          "example": "The straightforward rule is easy to follow."
+        },
+        {
+          "word": "complex",
+          "zh": "複雜的",
+          "explain": "Complex means it has many parts.",
+          "example": "The complex plan took time."
         }
       ],
       "opposites": [
-        {"a": "easy", "b": "difficult"},
-        {"a": "easy", "b": "impossible"}
+        {
+          "a": "easy",
+          "b": "difficult"
+        },
+        {
+          "a": "easy",
+          "b": "impossible"
+        }
       ],
       "practice": [
         {
           "sentence": "2 + 2 is ___. A young child can do it.",
           "answer": "easy",
-          "distractors": ["difficult", "impossible"]
+          "distractors": [
+            "difficult",
+            "impossible"
+          ]
         },
         {
           "sentence": "This question is ___. I need help, but I can still try.",
           "answer": "difficult",
-          "distractors": ["easy", "impossible"]
+          "distractors": [
+            "easy",
+            "impossible"
+          ]
         },
         {
           "sentence": "It is ___ to jump to the moon. People cannot do it.",
           "answer": "impossible",
-          "distractors": ["easy", "difficult"]
+          "distractors": [
+            "easy",
+            "difficult"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "important",
+      "anchor": "important",
+      "category": "Judging",
+      "category_zh": "評價",
+      "title_zh": "不重要到極重要",
+      "scale_ends_zh": "不重要 → 極重要",
+      "note_zh": "important 是重要。unimportant 和 minor 是不重要、次要。vital、essential、crucial 是非常重要、必要。",
+      "scale": [
+        {
+          "word": "unimportant",
+          "zh": "不重要的",
+          "explain": "Unimportant means it does not matter much.",
+          "example": "The color of the bag is unimportant."
+        },
+        {
+          "word": "minor",
+          "zh": "次要的",
+          "explain": "Minor means small and not the main thing.",
+          "example": "It was a minor problem."
+        },
+        {
+          "word": "important",
+          "zh": "重要的",
+          "explain": "Important means it matters.",
+          "example": "This is an important test."
+        },
+        {
+          "word": "vital",
+          "zh": "極重要的",
+          "explain": "Vital means extremely important.",
+          "example": "Water is vital for life."
+        },
+        {
+          "word": "essential",
+          "zh": "必要的",
+          "explain": "Essential means you must have it.",
+          "example": "A ticket is essential."
+        },
+        {
+          "word": "crucial",
+          "zh": "關鍵的",
+          "explain": "Crucial means the most important part.",
+          "example": "The crucial moment was the last minute."
+        }
+      ],
+      "related": [
+        {
+          "word": "main",
+          "zh": "主要的",
+          "explain": "Main means the most important one.",
+          "example": "The main road is busy."
+        },
+        {
+          "word": "serious",
+          "zh": "嚴重的",
+          "explain": "Serious means important and bad, or not joking.",
+          "example": "It was a serious problem."
+        },
+        {
+          "word": "necessary",
+          "zh": "必要的",
+          "explain": "Necessary means you need it.",
+          "example": "Water is necessary."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "unimportant",
+          "b": "important"
+        },
+        {
+          "a": "minor",
+          "b": "vital"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "The color of the bag is ___. Any color is fine.",
+          "answer": "unimportant",
+          "distractors": [
+            "important",
+            "vital"
+          ]
+        },
+        {
+          "sentence": "This test is ___. Please study.",
+          "answer": "important",
+          "distractors": [
+            "unimportant",
+            "minor"
+          ]
+        },
+        {
+          "sentence": "Water is ___ for life. People cannot live without it.",
+          "answer": "vital",
+          "distractors": [
+            "unimportant",
+            "minor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interesting",
+      "anchor": "interesting",
+      "category": "Judging",
+      "category_zh": "評價",
+      "title_zh": "無聊到很有意思",
+      "scale_ends_zh": "無聊 → 很有意思",
+      "note_zh": "interesting 是有趣。boring 是無聊。fascinating 是非常有意思。exciting 是令人興奮。",
+      "scale": [
+        {
+          "word": "boring",
+          "zh": "無聊的",
+          "explain": "Boring means not interesting.",
+          "example": "The boring talk made me sleep."
+        },
+        {
+          "word": "interesting",
+          "zh": "有趣的",
+          "explain": "Interesting means you want to know more.",
+          "example": "The interesting book is about birds."
+        },
+        {
+          "word": "fascinating",
+          "zh": "很有意思的",
+          "explain": "Fascinating means very interesting.",
+          "example": "The fascinating film was about the sea."
+        },
+        {
+          "word": "exciting",
+          "zh": "令人興奮的",
+          "explain": "Exciting means it makes you feel excited.",
+          "example": "The exciting game ended late."
+        }
+      ],
+      "related": [
+        {
+          "word": "dull",
+          "zh": "乏味的",
+          "explain": "Dull means not interesting.",
+          "example": "The dull film made me sleep."
+        },
+        {
+          "word": "amusing",
+          "zh": "有趣的",
+          "explain": "Amusing means it makes you smile.",
+          "example": "The amusing story made us laugh."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "boring",
+          "b": "interesting"
+        },
+        {
+          "a": "boring",
+          "b": "fascinating"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "The talk was ___. I wanted to sleep.",
+          "answer": "boring",
+          "distractors": [
+            "interesting",
+            "fascinating"
+          ]
+        },
+        {
+          "sentence": "The book about birds is ___. I want to read more.",
+          "answer": "interesting",
+          "distractors": [
+            "boring",
+            "exciting"
+          ]
+        },
+        {
+          "sentence": "The film about the sea was ___. I could not stop watching.",
+          "answer": "fascinating",
+          "distractors": [
+            "boring",
+            "interesting"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strange",
+      "anchor": "strange",
+      "category": "Judging",
+      "category_zh": "評價",
+      "title_zh": "正常到怪異",
+      "scale_ends_zh": "正常 → 怪異",
+      "note_zh": "normal 是正常。ordinary 是普通。unusual 是不尋常。strange、weird、odd 都是奇怪。bizarre 是非常怪異。",
+      "scale": [
+        {
+          "word": "normal",
+          "zh": "正常的",
+          "explain": "Normal means usual, not strange.",
+          "example": "A normal day starts at seven."
+        },
+        {
+          "word": "ordinary",
+          "zh": "普通的",
+          "explain": "Ordinary means not special.",
+          "example": "It was an ordinary lunch."
+        },
+        {
+          "word": "unusual",
+          "zh": "不尋常的",
+          "explain": "Unusual means not usual.",
+          "example": "Snow in April is unusual here."
+        },
+        {
+          "word": "strange",
+          "zh": "奇怪的",
+          "explain": "Strange means unusual and hard to understand.",
+          "example": "I heard a strange sound."
+        },
+        {
+          "word": "weird",
+          "zh": "奇怪的",
+          "explain": "Weird means very strange.",
+          "example": "The weird hat had three tops."
+        },
+        {
+          "word": "odd",
+          "zh": "奇怪的",
+          "explain": "Odd means strange.",
+          "example": "It is odd that the shop is closed on Monday."
+        },
+        {
+          "word": "bizarre",
+          "zh": "怪異的",
+          "explain": "Bizarre means extremely strange.",
+          "example": "The bizarre story was hard to believe."
+        }
+      ],
+      "related": [],
+      "opposites": [
+        {
+          "a": "normal",
+          "b": "strange"
+        },
+        {
+          "a": "ordinary",
+          "b": "bizarre"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "A ___ day starts at seven.",
+          "answer": "normal",
+          "distractors": [
+            "strange",
+            "bizarre"
+          ]
+        },
+        {
+          "sentence": "I heard a ___ sound. I did not know what it was.",
+          "answer": "strange",
+          "distractors": [
+            "normal",
+            "ordinary"
+          ]
+        },
+        {
+          "sentence": "The story was ___. It was extremely strange and hard to believe.",
+          "answer": "bizarre",
+          "distractors": [
+            "normal",
+            "ordinary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "possible",
+      "anchor": "possible",
+      "category": "Judging",
+      "category_zh": "評價",
+      "title_zh": "不可能到可能",
+      "scale_ends_zh": "不可能 → 可能",
+      "note_zh": "possible 是可能。impossible 是不可能。更細的程度請看「確定程度」那一組。",
+      "scale": [
+        {
+          "word": "impossible",
+          "zh": "不可能的",
+          "explain": "Impossible means it cannot happen.",
+          "example": "It is impossible to jump to the moon."
+        },
+        {
+          "word": "possible",
+          "zh": "可能的",
+          "explain": "Possible means it can happen.",
+          "example": "It is possible to finish today."
+        },
+        {
+          "word": "very possible",
+          "zh": "很可能的",
+          "explain": "Very possible means it can easily happen.",
+          "example": "Rain is very possible this afternoon."
+        }
+      ],
+      "related": [],
+      "opposites": [
+        {
+          "a": "impossible",
+          "b": "possible"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "People cannot jump to the moon. It is ___.",
+          "answer": "impossible",
+          "distractors": [
+            "possible",
+            "very possible"
+          ]
+        },
+        {
+          "sentence": "We can finish today. It is ___.",
+          "answer": "possible",
+          "distractors": [
+            "impossible",
+            "very possible"
+          ]
+        },
+        {
+          "sentence": "Look at those black clouds. Rain is ___.",
+          "answer": "very possible",
+          "distractors": [
+            "impossible",
+            "possible"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "true",
+      "anchor": "true",
+      "category": "Judging",
+      "category_zh": "評價",
+      "title_zh": "假的到真的",
+      "scale_ends_zh": "假 → 真",
+      "note_zh": "true 是真的。false 是假的。right 和 correct 是對的。wrong 和 incorrect 是錯的。",
+      "scale": [
+        {
+          "word": "false",
+          "zh": "假的、錯的",
+          "explain": "False means not true.",
+          "example": "The false story was not true."
+        },
+        {
+          "word": "wrong",
+          "zh": "錯的",
+          "explain": "Wrong means not right.",
+          "example": "The wrong answer is 5."
+        },
+        {
+          "word": "incorrect",
+          "zh": "不正確的",
+          "explain": "Incorrect means not correct.",
+          "example": "The incorrect number is 9."
+        },
+        {
+          "word": "true",
+          "zh": "真實的",
+          "explain": "True means it really happened or it is right.",
+          "example": "The true story is in the book."
+        },
+        {
+          "word": "right",
+          "zh": "對的",
+          "explain": "Right means correct.",
+          "example": "Your answer is right."
+        },
+        {
+          "word": "correct",
+          "zh": "正確的",
+          "explain": "Correct means right, with no mistake.",
+          "example": "The correct answer is 8."
+        }
+      ],
+      "related": [
+        {
+          "word": "real",
+          "zh": "真的",
+          "explain": "Real means not false.",
+          "example": "Is that a real diamond?"
+        },
+        {
+          "word": "genuine",
+          "zh": "真正的",
+          "explain": "Genuine means real, not fake.",
+          "example": "This is a genuine leather bag."
+        },
+        {
+          "word": "fake",
+          "zh": "假的",
+          "explain": "Fake means not real.",
+          "example": "The fake money is not real."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "false",
+          "b": "true"
+        },
+        {
+          "a": "wrong",
+          "b": "right"
+        },
+        {
+          "a": "incorrect",
+          "b": "correct"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "The story is ___. It did not happen.",
+          "answer": "false",
+          "distractors": [
+            "true",
+            "correct"
+          ]
+        },
+        {
+          "sentence": "Your answer is ___. Well done.",
+          "answer": "right",
+          "distractors": [
+            "wrong",
+            "false"
+          ]
+        },
+        {
+          "sentence": "The answer is ___. There is no mistake. It is 8.",
+          "answer": "correct",
+          "distractors": [
+            "wrong",
+            "incorrect"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "useful",
+      "anchor": "useful",
+      "category": "Judging",
+      "category_zh": "評價",
+      "title_zh": "無用到有幫助",
+      "scale_ends_zh": "無用 → 有幫助",
+      "note_zh": "useful 是有用。useless 是無用。helpful 是有幫助。",
+      "scale": [
+        {
+          "word": "useless",
+          "zh": "無用的",
+          "explain": "Useless means it cannot help.",
+          "example": "The useless key does not open the door."
+        },
+        {
+          "word": "useful",
+          "zh": "有用的",
+          "explain": "Useful means it can help.",
+          "example": "A map is useful on a trip."
+        },
+        {
+          "word": "helpful",
+          "zh": "有幫助的",
+          "explain": "Helpful means it helps a person.",
+          "example": "The helpful note told me the way."
+        },
+        {
+          "word": "very useful",
+          "zh": "非常有用的",
+          "explain": "Very useful means it helps a lot.",
+          "example": "The very useful app shows the bus time."
+        }
+      ],
+      "related": [
+        {
+          "word": "practical",
+          "zh": "實用的",
+          "explain": "Practical means useful in real life.",
+          "example": "The practical bag has many pockets."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "useless",
+          "b": "useful"
+        },
+        {
+          "a": "useless",
+          "b": "helpful"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "The key does not open the door. It is ___.",
+          "answer": "useless",
+          "distractors": [
+            "useful",
+            "helpful"
+          ]
+        },
+        {
+          "sentence": "A map is ___ on a trip.",
+          "answer": "useful",
+          "distractors": [
+            "useless",
+            "very useful"
+          ]
+        },
+        {
+          "sentence": "The note told me the way. It was ___.",
+          "answer": "helpful",
+          "distractors": [
+            "useless",
+            "useful"
+          ]
         }
       ]
     },
@@ -641,26 +4797,289 @@
           "example": "I always brush my teeth at night."
         }
       ],
-      "related": [],
+      "related": [
+        {
+          "word": "frequent",
+          "zh": "頻繁的",
+          "explain": "Frequent means it happens often.",
+          "example": "There are frequent buses."
+        },
+        {
+          "word": "occasional",
+          "zh": "偶爾的",
+          "explain": "Occasional means sometimes, not often.",
+          "example": "We make an occasional trip."
+        }
+      ],
       "opposites": [
-        {"a": "never", "b": "always"},
-        {"a": "rarely", "b": "often"}
+        {
+          "a": "never",
+          "b": "always"
+        },
+        {
+          "a": "rarely",
+          "b": "often"
+        }
       ],
       "practice": [
         {
           "sentence": "I ___ eat meat. I do not eat it at any time.",
           "answer": "never",
-          "distractors": ["sometimes", "always"]
+          "distractors": [
+            "sometimes",
+            "always"
+          ]
         },
         {
           "sentence": "I ___ eat cake. Only on my birthday, about once a year.",
           "answer": "rarely",
-          "distractors": ["often", "always"]
+          "distractors": [
+            "often",
+            "always"
+          ]
         },
         {
           "sentence": "I ___ brush my teeth before bed. I do it every night.",
           "answer": "always",
-          "distractors": ["never", "rarely"]
+          "distractors": [
+            "never",
+            "rarely"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "early",
+      "anchor": "early",
+      "category": "Time/Amount",
+      "category_zh": "時間／數量",
+      "title_zh": "早到晚",
+      "scale_ends_zh": "早 → 晚",
+      "note_zh": "early 是早。late 是晚。",
+      "scale": [
+        {
+          "word": "very early",
+          "zh": "非常早的",
+          "explain": "Very early means much earlier than early.",
+          "example": "We left very early, before the sun."
+        },
+        {
+          "word": "early",
+          "zh": "早的",
+          "explain": "Early means before the usual time.",
+          "example": "I got up early."
+        },
+        {
+          "word": "late",
+          "zh": "晚的",
+          "explain": "Late means after the usual time.",
+          "example": "The bus is late."
+        },
+        {
+          "word": "very late",
+          "zh": "非常晚的",
+          "explain": "Very late means much later than late.",
+          "example": "We arrived very late, after midnight."
+        }
+      ],
+      "related": [],
+      "opposites": [
+        {
+          "a": "early",
+          "b": "late"
+        },
+        {
+          "a": "very early",
+          "b": "very late"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "I got up ___ today, at 6, before the usual time.",
+          "answer": "early",
+          "distractors": [
+            "late",
+            "very late"
+          ]
+        },
+        {
+          "sentence": "The bus is ___. We have waited twenty minutes.",
+          "answer": "late",
+          "distractors": [
+            "early",
+            "very early"
+          ]
+        },
+        {
+          "sentence": "We arrived ___, after midnight.",
+          "answer": "very late",
+          "distractors": [
+            "early",
+            "very early"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recent",
+      "anchor": "recent",
+      "category": "Time/Amount",
+      "category_zh": "時間／數量",
+      "title_zh": "古代到最近",
+      "scale_ends_zh": "古代 → 最近",
+      "note_zh": "recent 是最近的。ancient 是古代的。latest 是最新的。",
+      "scale": [
+        {
+          "word": "ancient",
+          "zh": "古代的",
+          "explain": "Ancient means from a very long time ago.",
+          "example": "We saw an ancient city."
+        },
+        {
+          "word": "old",
+          "zh": "舊的、老的",
+          "explain": "Old means from a long time ago, but not always ancient.",
+          "example": "This is an old photo."
+        },
+        {
+          "word": "recent",
+          "zh": "最近的",
+          "explain": "Recent means not long ago.",
+          "example": "The recent news is about the storm."
+        },
+        {
+          "word": "latest",
+          "zh": "最新的",
+          "explain": "Latest means the newest, the most recent.",
+          "example": "Have you heard the latest news?"
+        }
+      ],
+      "related": [
+        {
+          "word": "modern",
+          "zh": "現代的",
+          "explain": "Modern means of today, not old.",
+          "example": "The modern kitchen is new."
+        },
+        {
+          "word": "medieval",
+          "zh": "中世紀的",
+          "explain": "Medieval means from the middle ages, long ago.",
+          "example": "The medieval castle is on the hill."
+        }
+      ],
+      "opposites": [
+        {
+          "a": "ancient",
+          "b": "recent"
+        },
+        {
+          "a": "old",
+          "b": "latest"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "The city is ___. The buildings are 2000 years old.",
+          "answer": "ancient",
+          "distractors": [
+            "recent",
+            "latest"
+          ]
+        },
+        {
+          "sentence": "The news is ___. It happened yesterday.",
+          "answer": "recent",
+          "distractors": [
+            "ancient",
+            "old"
+          ]
+        },
+        {
+          "sentence": "Have you heard the ___ news? It is the newest.",
+          "answer": "latest",
+          "distractors": [
+            "ancient",
+            "old"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sudden",
+      "anchor": "sudden",
+      "category": "Time/Amount",
+      "category_zh": "時間／數量",
+      "title_zh": "逐漸到突然",
+      "scale_ends_zh": "逐漸 → 突然",
+      "note_zh": "sudden 是突然。gradual 是逐漸。immediate 和 instant 是立刻。",
+      "scale": [
+        {
+          "word": "gradual",
+          "zh": "逐漸的",
+          "explain": "Gradual means it happens slowly, little by little.",
+          "example": "There was a gradual change in the weather."
+        },
+        {
+          "word": "slow",
+          "zh": "慢的",
+          "explain": "Slow means not fast. A slow change takes time.",
+          "example": "The slow change took many years."
+        },
+        {
+          "word": "sudden",
+          "zh": "突然的",
+          "explain": "Sudden means it happens quickly, with no warning.",
+          "example": "The sudden rain made us run."
+        },
+        {
+          "word": "immediate",
+          "zh": "立即的",
+          "explain": "Immediate means now, with no wait.",
+          "example": "The immediate answer was yes."
+        },
+        {
+          "word": "instant",
+          "zh": "立刻的",
+          "explain": "Instant means right now.",
+          "example": "The instant reply came in one second."
+        }
+      ],
+      "related": [],
+      "opposites": [
+        {
+          "a": "gradual",
+          "b": "sudden"
+        },
+        {
+          "a": "slow",
+          "b": "instant"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "The change took many years. It was ___.",
+          "answer": "gradual",
+          "distractors": [
+            "sudden",
+            "instant"
+          ]
+        },
+        {
+          "sentence": "The rain started with no warning. It was ___.",
+          "answer": "sudden",
+          "distractors": [
+            "gradual",
+            "slow"
+          ]
+        },
+        {
+          "sentence": "The reply came in one second. It was ___.",
+          "answer": "instant",
+          "distractors": [
+            "gradual",
+            "slow"
+          ]
         }
       ]
     },
@@ -698,91 +5117,307 @@
           "example": "The sun is extremely hot today."
         }
       ],
-      "related": [],
+      "related": [
+        {
+          "word": "really",
+          "zh": "真的、非常",
+          "explain": "Really can mean very.",
+          "example": "The soup is really hot."
+        },
+        {
+          "word": "slightly",
+          "zh": "稍微",
+          "explain": "Slightly means a little.",
+          "example": "I am slightly tired."
+        },
+        {
+          "word": "fairly",
+          "zh": "相當",
+          "explain": "Fairly means more than a little, but not very.",
+          "example": "The test was fairly hard."
+        }
+      ],
       "opposites": [
-        {"a": "a little", "b": "extremely"},
-        {"a": "a little", "b": "very"}
+        {
+          "a": "a little",
+          "b": "extremely"
+        },
+        {
+          "a": "a little",
+          "b": "very"
+        }
       ],
       "practice": [
         {
           "sentence": "I am ___ tired. I can still walk home and finish my homework.",
           "answer": "a little",
-          "distractors": ["very", "extremely"]
+          "distractors": [
+            "very",
+            "extremely"
+          ]
         },
         {
           "sentence": "The soup is ___ hot. Steam is coming up, and I cannot eat it yet.",
           "answer": "very",
-          "distractors": ["a little", "quite"]
+          "distractors": [
+            "a little",
+            "quite"
+          ]
         },
         {
           "sentence": "The sun is ___ hot today. Stay inside, drink water, and do not play outside.",
           "answer": "extremely",
-          "distractors": ["a little", "quite"]
+          "distractors": [
+            "a little",
+            "quite"
+          ]
         }
       ]
     },
     {
-      "id": "loud",
-      "anchor": "loud",
-      "category": "Senses/Sound",
-      "category_zh": "感覺／聲音",
-      "title_zh": "無聲到非常大聲",
-      "scale_ends_zh": "無聲 → 非常大聲",
-      "note_zh": "這條尺看聲音有多大：silent（沒有聲音）→ quiet（小聲）→ loud（大聲）→ very loud（非常大聲）。noisy 是「很吵、讓人不舒服」，不一定比 loud 更大，所以不放在這條尺上。",
+      "id": "many",
+      "anchor": "many",
+      "category": "Time/Amount",
+      "category_zh": "時間／數量",
+      "title_zh": "很少到許多",
+      "scale_ends_zh": "很少 → 許多",
+      "note_zh": "few 是很少（可數）。many 是許多。numerous 是很多。countless 是多到數不清。",
       "scale": [
         {
-          "word": "silent",
-          "zh": "無聲的、寂靜的",
-          "explain": "Silent means there is no sound.",
-          "example": "The room was silent."
+          "word": "few",
+          "zh": "很少的",
+          "explain": "Few means not many.",
+          "example": "Few people came."
         },
         {
-          "word": "quiet",
-          "zh": "安靜的、小聲的",
-          "explain": "Quiet means there is only a little sound.",
-          "example": "Please be quiet."
+          "word": "some",
+          "zh": "一些",
+          "explain": "Some means more than few, but not many.",
+          "example": "Some children are in the park."
         },
         {
-          "word": "loud",
-          "zh": "大聲的",
-          "explain": "Loud means the sound is strong. You can hear it easily.",
-          "example": "The music is loud."
+          "word": "many",
+          "zh": "許多的",
+          "explain": "Many means a lot.",
+          "example": "Many people waited for the bus."
         },
         {
-          "word": "very loud",
-          "zh": "非常大聲的",
-          "explain": "Very loud means the sound is so strong that it can hurt your ears.",
-          "example": "The plane is very loud."
+          "word": "numerous",
+          "zh": "許多的",
+          "explain": "Numerous means many.",
+          "example": "There are numerous books on the shelf."
+        },
+        {
+          "word": "countless",
+          "zh": "無數的",
+          "explain": "Countless means too many to count.",
+          "example": "There are countless stars."
+        }
+      ],
+      "related": [],
+      "opposites": [
+        {
+          "a": "few",
+          "b": "many"
+        },
+        {
+          "a": "few",
+          "b": "countless"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "Only ___ people came. The room was almost empty.",
+          "answer": "few",
+          "distractors": [
+            "many",
+            "countless"
+          ]
+        },
+        {
+          "sentence": "The line was long because ___ people waited for the bus.",
+          "answer": "many",
+          "distractors": [
+            "few",
+            "some"
+          ]
+        },
+        {
+          "sentence": "There are ___ stars. You cannot count them.",
+          "answer": "countless",
+          "distractors": [
+            "few",
+            "some"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rare",
+      "anchor": "rare",
+      "category": "Time/Amount",
+      "category_zh": "時間／數量",
+      "title_zh": "稀有到常見",
+      "scale_ends_zh": "稀有 → 常見",
+      "note_zh": "rare 是稀有、少見。common 是常見。usual 是通常的。",
+      "scale": [
+        {
+          "word": "very rare",
+          "zh": "非常稀有的",
+          "explain": "Very rare means you almost never see it.",
+          "example": "The very rare bird comes once in many years."
+        },
+        {
+          "word": "rare",
+          "zh": "稀有的",
+          "explain": "Rare means not common.",
+          "example": "Snow is rare here."
+        },
+        {
+          "word": "common",
+          "zh": "常見的",
+          "explain": "Common means you see it often.",
+          "example": "A common cold is not serious."
+        },
+        {
+          "word": "usual",
+          "zh": "通常的",
+          "explain": "Usual means the normal thing.",
+          "example": "The usual bus comes at eight."
+        }
+      ],
+      "related": [],
+      "opposites": [
+        {
+          "a": "rare",
+          "b": "common"
+        },
+        {
+          "a": "very rare",
+          "b": "usual"
+        }
+      ],
+      "practice": [
+        {
+          "sentence": "Snow is ___ here. We see it only some winters.",
+          "answer": "rare",
+          "distractors": [
+            "common",
+            "usual"
+          ]
+        },
+        {
+          "sentence": "A ___ cold is not serious. Many people get it.",
+          "answer": "common",
+          "distractors": [
+            "rare",
+            "very rare"
+          ]
+        },
+        {
+          "sentence": "The bird comes once in many years. It is ___.",
+          "answer": "very rare",
+          "distractors": [
+            "common",
+            "usual"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "certain",
+      "anchor": "certain",
+      "category": "Time/Amount",
+      "category_zh": "時間／數量",
+      "title_zh": "不可能到確定",
+      "scale_ends_zh": "不可能 → 確定",
+      "note_zh": "這條尺說一件事有多可能。impossible 不可能。unlikely 不太可能。possible 可能。likely 很可能。certain 和 sure 是確定。",
+      "scale": [
+        {
+          "word": "impossible",
+          "zh": "不可能的",
+          "explain": "Impossible means it cannot happen.",
+          "example": "It is impossible to be in two places."
+        },
+        {
+          "word": "unlikely",
+          "zh": "不太可能的",
+          "explain": "Unlikely means it probably will not happen.",
+          "example": "Snow in July is unlikely here."
+        },
+        {
+          "word": "possible",
+          "zh": "可能的",
+          "explain": "Possible means it can happen.",
+          "example": "Rain is possible today."
+        },
+        {
+          "word": "likely",
+          "zh": "很可能的",
+          "explain": "Likely means it will probably happen.",
+          "example": "The likely winner is our team."
+        },
+        {
+          "word": "certain",
+          "zh": "確定的",
+          "explain": "Certain means you know it will happen.",
+          "example": "It is certain that night will come."
+        },
+        {
+          "word": "sure",
+          "zh": "確定的",
+          "explain": "Sure means certain.",
+          "example": "I am sure the shop is open."
         }
       ],
       "related": [
         {
-          "word": "noisy",
-          "zh": "吵鬧的",
-          "explain": "Noisy means there is a lot of sound, and it is often not nice.",
-          "example": "The street is noisy."
+          "word": "probable",
+          "zh": "很可能的",
+          "explain": "Probable means likely.",
+          "example": "The probable answer is yes."
+        },
+        {
+          "word": "unsure",
+          "zh": "不確定的",
+          "explain": "Unsure means not certain.",
+          "example": "I am unsure about the time."
         }
       ],
       "opposites": [
-        {"a": "silent", "b": "loud"},
-        {"a": "quiet", "b": "loud"},
-        {"a": "silent", "b": "very loud"}
+        {
+          "a": "impossible",
+          "b": "certain"
+        },
+        {
+          "a": "unlikely",
+          "b": "likely"
+        }
       ],
       "practice": [
         {
-          "sentence": "The room was ___. I could not hear any sound.",
-          "answer": "silent",
-          "distractors": ["loud", "very loud"]
+          "sentence": "Snow in July is ___ here. It probably will not happen.",
+          "answer": "unlikely",
+          "distractors": [
+            "certain",
+            "likely"
+          ]
         },
         {
-          "sentence": "Please be ___. The baby is sleeping.",
-          "answer": "quiet",
-          "distractors": ["loud", "very loud"]
+          "sentence": "Our team will probably win. That is ___.",
+          "answer": "likely",
+          "distractors": [
+            "impossible",
+            "unlikely"
+          ]
         },
         {
-          "sentence": "The plane is ___. I must cover my ears.",
-          "answer": "very loud",
-          "distractors": ["silent", "quiet"]
+          "sentence": "Night will come. That is ___.",
+          "answer": "certain",
+          "distractors": [
+            "impossible",
+            "unlikely"
+          ]
         }
       ]
     }
