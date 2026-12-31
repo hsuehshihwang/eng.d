@@ -1,6 +1,8 @@
 # core-words — 核心單字分層
 
-Page: `index.html` (static, reads `layers.json`). Checker: `check_layers.py`.
+Pages: `index.html` (layer list), `flashcards.html`, `describe.html`. Checker: `check_layers.py`.
+
+This folder is an installable PWA scoped to `/eng.d/core-words/` (`manifest.webmanifest`, `sw.js`, cache `engd-core-words-v1`). After changing cached files, bump the cache name in `sw.js` and `pwa.js`. The AB player PWA under `abplayer/` is separate. Opening the AB player can clear other caches, including this one; the next online visit to core-words fills the cache again.
 
 ## layers.json
 - `layers`: the layers (id 0, 1, 2 ...). Add a layer by adding an object here.
